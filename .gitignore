@@ -1,0 +1,10 @@
+/pixclia
+/pixclia.exe
+/samples/
+/dist/
+/bench/.tools/
+/bench/.work/
+/bench/results/raw/
+*.part
+*.prof
+*.test

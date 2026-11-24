@@ -1,0 +1,41 @@
+pixclia
+Copyright (c) 2026 pixclia authors. Licensed under the MIT License (LICENSE).
+
+Files derived from third-party code keep their own licence and are listed
+here. Files under CDDL-1.0 stay under CDDL-1.0 (a file-level licence; the
+full text is in LICENSE.CDDL); the rest of the project is MIT.
+
+internal/raw/crx.go
+  Canon CRX (CR3) decoder, a Go port of src/decoders/crx.cpp from
+  LibRaw 0.22.3, https://github.com/LibRaw/LibRaw.
+  Copyright (C) 2018-2019 Alexey Danilchenko,
+  Copyright (C) 2019 Alex Tutubalin, LibRaw LLC.
+  Used under LibRaw's CDDL-1.0 option.
+
+internal/raw/panasonic_c8.go
+  Panasonic RW2 RawFormat 8 decoder, ported to Go from LibRaw 0.22.3
+  (src/decoders/pana8.cpp and the RawFormat 8 tag parsing in
+  src/metadata/tiff.cpp), https://github.com/LibRaw/LibRaw.
+  Copyright (C) 2022 Alex Tutubalin, LibRaw LLC.
+  Used under LibRaw's CDDL-1.0 option.
+
+internal/develop/cameras_cddl.go
+  Camera colour matrices (XYZ D65 -> camera, from Adobe DNG Converter, as
+  collected in LibRaw's adobe_coeff table, src/tables/colordata.cpp) and
+  Panasonic model aliases (src/metadata/normalize_model.cpp), LibRaw
+  0.22.3, https://github.com/LibRaw/LibRaw.
+  Copyright 2019-2025 LibRaw LLC; LibRaw uses code from dcraw.c,
+  copyright 1997-2018 Dave Coffin.
+  Used under LibRaw's CDDL-1.0 option.
+
+internal/jpegx/dct.go, internal/jpegx/prog.go
+  Adapted from the Go standard library's image/jpeg (dct.go, scan.go).
+
+  Copyright 2012, 2025 The Go Authors. All rights reserved.
+  Licensed under the BSD 3-Clause License:
+  https://go.dev/LICENSE
+
+The rest of internal/jpegx is written from ITU-T T.81 and JFIF / EXIF.
+
+Test assets under standards/ keep their licence files; see
+standards/README.md.
