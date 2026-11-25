@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<SL Engine="1300">
+  <E K="Name" V="Synthetic Warm" />
+  <E K="UUID" V="00000000-0000-0000-0000-000000000000" />
+  <E K="Exposure" V="0.3" />
+  <E K="Contrast" V="12" />
+  <E K="Brightness" V="5" />
+  <E K="Saturation" V="-10" />
+  <E K="HighlightRecovery" V="30" />
+  <E K="ShadowRecovery" V="20" />
+  <E K="Clarity" V="15" />
+  <E K="ClarityStructure" V="0" />
+  <E K="ColorBalanceShadow" V="0.95;1;1.1" />
+  <E K="ColorBalanceMidtone" V="1;1;1" />
+  <E K="ColorBalanceHighlight" V="1.1;1.02;0.9" />
+  <E K="GradationCurve" V="0,0;0.25,0.2;0.75,0.8;1,1" />
+  <E K="GradationCurveBlue" V="0,0.05;1,1" />
+  <E K="LevelsInputLow" V="10" />
+  <E K="LevelsInputHigh" V="245" />
+  <E K="FilmGrainAmount" V="20" />
+  <E K="Rotation" V="0" />
+</SL>

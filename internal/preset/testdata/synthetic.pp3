@@ -1,0 +1,116 @@
+[Version]
+AppVersion=5.11
+Version=351
+
+[General]
+Rank=0
+ColorLabel=0
+InTrash=false
+
+[Exposure]
+Auto=false
+Clip=0.02
+Compensation=0.5
+Brightness=10
+Contrast=20
+Saturation=-15
+Black=0
+HighlightCompr=40
+HighlightComprThreshold=0
+ShadowCompr=50
+CurveMode=Standard
+CurveMode2=FilmLike
+Curve=1;0;0;0.25;0.2;0.75;0.8;1;1;
+Curve2=0;
+
+[White Balance]
+Enabled=true
+Setting=Custom
+Temperature=6500
+Green=1
+Equal=1
+
+[Vibrance]
+Enabled=true
+Pastels=30
+Saturated=10
+PSThreshold=0;75
+ProtectSkins=false
+AvoidColorShift=true
+PastSatTog=false
+
+[Shadows & Highlights]
+Enabled=true
+Highlights=40
+HighlightTonalWidth=70
+Shadows=25
+ShadowTonalWidth=30
+Radius=40
+
+[PCVignette]
+Enabled=true
+Strength=1.5
+Feather=60
+Roundness=50
+
+[Film Simulation]
+Enabled=true
+ClutFilename=Color/Fuji/Missing Film.png
+Strength=80
+
+[Sharpening]
+Enabled=true
+Contrast=20
+Method=usm
+Radius=0.8
+Amount=250
+Threshold=20;80;2000;1200;
+
+[Directional Pyramid Denoising]
+Enabled=true
+Luma=20
+Ldetail=0
+Chroma=30
+Method=Lab
+
+[Local Contrast]
+Enabled=true
+Radius=80
+Amount=0.3
+Darkness=1
+Lightness=1
+
+[Dehaze]
+Enabled=false
+Strength=50
+
+[HSV Equalizer]
+Enabled=true
+HCurve=0;
+SCurve=1;0;0.5;0.35;0.35;0.333333;0.75;0.35;0.35;0.666667;0.5;0.35;0.35;
+VCurve=0;
+
+[Channel Mixer]
+Enabled=false
+Red=1000;0;0
+Green=0;1000;0
+Blue=0;0;1000
+
+[Gradient]
+Enabled=true
+Degree=30
+Feather=25
+Strength=0.6
+CenterX=0
+CenterY=0
+
+[Black & White]
+Enabled=false
+
+[RAW Bayer]
+Method=amaze
+CcSteps=0
+
+[Color Management]
+InputProfile=(cameraICC)
+WorkingProfile=ProPhoto

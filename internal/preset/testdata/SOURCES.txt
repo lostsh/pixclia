@@ -1,0 +1,10 @@
+Presets copied unmodified (renamed) from:
+  peva3_*.xmp  https://github.com/peva3/Lightroom-Presets  (MIT, see LICENSE.peva3)
+     peva3_classic_chrome.xmp            <- Presets/Color-Negative/Fujifilm Classic Chrome.xmp
+     peva3_portra400_openfilmstocks.xmp  <- research/OpenFilmStocks/2.1.5_Kodak_Portra_400.xmp
+     peva3_trix400.xmp                   <- Presets/Black-White/Kodak Tri-X 400.xmp
+  clebert_example.xmp  https://github.com/clebert/lightroom-preset/blob/main/example.xmp  (MIT, see LICENSE.clebert)
+
+synthetic.pp3, synthetic.costyle, synthetic.dtstyle: written by hand for the
+unit tests (part of pixclia, MIT). The darktable op_params blobs were packed
+from the documented field lists with Python struct; no third-party preset.
