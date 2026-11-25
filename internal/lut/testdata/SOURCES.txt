@@ -1,0 +1,17 @@
+Test LUTs copied unmodified from:
+  Demo.cube, Colour_Correct.cube, Three_Dimensional_Table.cube, eotf_sRGB_3D.cube, ACES_Proxy_10_to_ACES.cube
+    https://github.com/colour-science/colour/tree/develop/colour/io/luts/tests/resources/iridas_cube
+    BSD-3-Clause, see LICENSE.colour-science
+    (Demo, Three_Dimensional_Table and ACES_Proxy_10_to_ACES are the samples of the Adobe Cube LUT Specification 1.0, Annex A)
+  iridas_1d.cube, iridas_3d.cube, resolve_1d3d.cube
+    https://github.com/AcademySoftwareFoundation/OpenColorIO/tree/main/tests/data/files
+    BSD-3-Clause, see LICENSE.opencolorio
+  discreet-3d-lut.3dl, lut1d_1.spi1d, lut3d_bizarre.spi3d, camera_to_aces.spimtx, lut3d_arbitrary.csp,
+  cdl_test1.cc, cdl_test1.ccc, cdl_test1.cdl (tests/data/files/) and multiple_ops.clf, log_all_styles.clf,
+  exponent_all_styles.clf, cdl_all_styles.clf, lut3d_17x17x17_10i_12i.clf, range.clf,
+  matrix_3x4_example.clf, lut1d_example.clf (tests/data/files/clf/)
+    https://github.com/AcademySoftwareFoundation/OpenColorIO, main branch, downloaded 2026-11-27, unmodified
+    BSD-3-Clause, see LICENSE.opencolorio
+Synthetic files written for pixclia by verify/ocio/ocio_ref.py --synth (MIT, like pixclia):
+  synth_prelut.csp, synth_1d.csp, synth.look, synth_3c.spi1d
+ocio_golden.tsv: OpenColorIO 2.6.0 outputs for the files above (verify/ocio/ocio_ref.py --golden)
