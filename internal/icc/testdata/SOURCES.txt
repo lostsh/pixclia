@@ -1,0 +1,4 @@
+*.icc: Compact ICC Profiles by Clinton Ingram (saucecontrol),
+https://github.com/saucecontrol/Compact-ICC-Profiles, profiles/ at commit
+bdd84663061bc4ae95ca70decff54f581e27f702, downloaded 2026-11-27, unmodified.
+Licence: CC0 1.0 (LICENSE.saucecontrol). Same files as standards/icc/saucecontrol/.
