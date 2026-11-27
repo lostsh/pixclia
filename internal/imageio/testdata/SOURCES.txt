@@ -1,0 +1,17 @@
+All files here are synthetic and made for pixclia (no third-party content;
+same licence as the project). They were written by ImageMagick 6.9.11-60
+Q16 from one generated image, `convert -seed 7 -size 40x30 plasma:fractal
+-depth 16 src16.png`:
+
+  lzw8.tif          -depth 8 -compress lzw
+  lzw16_pred.tif    -depth 16 -compress lzw -define tiff:predictor=2
+  zip16_tiled.tif   -depth 16 -compress zip -define tiff:tile-geometry=16x16
+  packbits8.tif     -depth 8 -compress rle
+  msb16_planar.tif  -depth 16 -endian MSB -interlace plane -compress zip
+  gray16_lzw.tif    -colorspace gray -depth 16 -compress lzw
+  rgba8_zip.tif     -alpha set (50 %) -depth 8 -compress zip -define tiff:predictor=2
+  none8_orient6.tif -depth 8 -compress none -orient RightTop
+
+Each X.ref.png is ImageMagick's own decode of X.tif
+(`convert X.tif -alpha off -colorspace sRGB -type TrueColor -depth 16 X.ref.png`),
+the reference for TestTIFFAgainstImageMagick.
