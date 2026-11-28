@@ -1,0 +1,27 @@
+# verify/icc/check.py, littlecms 2.19 via Pillow 13.0.0, 2026-11-27.
+# 52^3 lattice chart, profile embedded in PNG (iCCP) and TIFF (34675);
+# lcms 8-bit sRGB output (relative colorimetric) vs pixclia --depth 16.
+# |difference| in 8-bit levels.
+profile	container	mean	max
+pixclia-sRGB.icc	png	0.000	0.00
+pixclia-sRGB.icc	tif	0.000	0.00
+pixclia-DisplayP3.icc	png	0.186	1.00
+pixclia-DisplayP3.icc	tif	0.186	1.00
+sRGB-v4.icc	png	0.000	0.00
+sRGB-v4.icc	tif	0.000	0.00
+sRGB-v2-nano.icc	png	0.017	1.00
+sRGB-v2-nano.icc	tif	0.017	1.00
+DisplayP3-v4.icc	png	0.187	1.00
+DisplayP3-v4.icc	tif	0.187	1.00
+DisplayP3-v2-micro.icc	png	0.188	1.00
+DisplayP3-v2-micro.icc	tif	0.188	1.00
+AdobeCompat-v2.icc	png	0.225	1.00
+AdobeCompat-v2.icc	tif	0.225	1.00
+AdobeCompat-v4.icc	png	0.230	1.00
+AdobeCompat-v4.icc	tif	0.230	1.00
+ProPhoto-v4.icc	png	0.152	1.00
+ProPhoto-v4.icc	tif	0.152	1.00
+ProPhoto-v2-micro.icc	png	0.152	1.00
+ProPhoto-v2-micro.icc	tif	0.152	1.00
+Rec2020-v4.icc	png	0.167	1.00
+Rec2020-v4.icc	tif	0.167	1.00
