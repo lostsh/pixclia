@@ -1,0 +1,30 @@
+# RawTherapee partial profile for T4/T5: exposure +0.3 EV, contrast +10,
+# saturation +10, light USM sharpening, Lanczos resize to 2048 long edge.
+# Applied on top of RT's neutral profile (no -d for JPEG input).
+[Version]
+AppVersion=5.13
+Version=351
+
+[Exposure]
+Compensation=0.3
+Contrast=10
+Saturation=10
+
+[Sharpening]
+Enabled=true
+Method=usm
+Radius=0.5
+Amount=100
+Threshold=20;80;2000;1200;
+OnlyEdges=false
+HalocontrolEnabled=false
+
+[Resize]
+Enabled=true
+Scale=1
+AppliesTo=Cropped area
+Method=Lanczos
+DataSpecified=3
+Width=2048
+Height=2048
+AllowUpscaling=false

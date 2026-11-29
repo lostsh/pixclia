@@ -1,0 +1,17 @@
+# RawTherapee partial profile for T2 (preview): default raw development
+# (applied with -d first) plus a Lanczos resize to a 1024 long edge.
+# RT has no thumbnail/half-size path in the CLI; the whole pipeline runs at
+# full resolution and the resize happens at the end.
+[Version]
+AppVersion=5.13
+Version=351
+
+[Resize]
+Enabled=true
+Scale=1
+AppliesTo=Cropped area
+Method=Lanczos
+DataSpecified=3
+Width=1024
+Height=1024
+AllowUpscaling=false

@@ -1,0 +1,11 @@
+# RawTherapee partial profile for T3: Film Simulation with the HaldCLUT that
+# matches standards/cube/rawtherapee-33/fuji_provia_100f.cube (RT cannot load
+# .cube files). @HALD@ is replaced by an absolute path by run.sh.
+[Version]
+AppVersion=5.13
+Version=351
+
+[Film Simulation]
+Enabled=true
+ClutFilename=@HALD@
+Strength=100
