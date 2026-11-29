@@ -1,0 +1,1 @@
+{"task":"T6","case":"CR3","tool":"darktable","version":"5.6.2","notes":"","command":"no decode-only mode in darktable-cli","input":"bench/.work/inputs/CR3.CR3","runs":3,"status":"n/a"}

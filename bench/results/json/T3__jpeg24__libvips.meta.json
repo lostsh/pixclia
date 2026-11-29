@@ -1,0 +1,1 @@
+{"task":"T3","case":"jpeg24","tool":"libvips","version":"vips-8.14.1 + pyvips 3.2.0","notes":"","command":"no 3D LUT operation in libvips (maplut is 1D only)","input":"bench/.work/inputs/jpeg24.jpg","runs":5,"status":"n/a"}

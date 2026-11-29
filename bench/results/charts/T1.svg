@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="880" viewBox="0 0 760 880" font-family="sans-serif">
+<style>.t{font-size:14px;font-weight:bold;fill:#222}.case{font-size:12px;font-weight:bold;fill:#444}.lbl{font-size:12px;fill:#333}.val{font-size:11px;fill:#333}.ax{font-size:10px;fill:#777}.err{stroke:#222;stroke-width:1.2}.grid{stroke:#ddd;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="20" class="t">T1 — raw → full-size JPEG q90 (default development) — wall time, lower is better</text>
+<line x1="190.0" x2="190.0" y1="34" y2="856" class="grid"/>
+<text x="190.0" y="870" class="ax" text-anchor="middle">0 s</text>
+<line x1="310.0" x2="310.0" y1="34" y2="856" class="grid"/>
+<text x="310.0" y="870" class="ax" text-anchor="middle">3.4 s</text>
+<line x1="430.0" x2="430.0" y1="34" y2="856" class="grid"/>
+<text x="430.0" y="870" class="ax" text-anchor="middle">6.8 s</text>
+<line x1="550.0" x2="550.0" y1="34" y2="856" class="grid"/>
+<text x="550.0" y="870" class="ax" text-anchor="middle">10 s</text>
+<line x1="670.0" x2="670.0" y1="34" y2="856" class="grid"/>
+<text x="670.0" y="870" class="ax" text-anchor="middle">14 s</text>
+<text x="8" y="52" class="case">ARW</text>
+<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="58" width="39.2" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="225.2" x2="233.2" y1="67" y2="67" class="err"/>
+<text x="235.2" y="71" class="val">1.11 s</text>
+<text x="184" y="93" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="80" width="109.8" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="298.0" x2="301.6" y1="89" y2="89" class="err"/>
+<text x="305.8" y="93" class="val">3.10 s</text>
+<text x="184" y="115" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="102" width="160.2" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="348.1" x2="352.2" y1="111" y2="111" class="err"/>
+<text x="356.2" y="115" class="val">4.52 s</text>
+<text x="184" y="137" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="124" width="163.1" height="18" fill="#d9822b" rx="2"/>
+<line x1="344.1" x2="362.1" y1="133" y2="133" class="err"/>
+<text x="359.1" y="137" class="val">4.61 s</text>
+<text x="184" y="159" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="146" width="312.9" height="18" fill="#c94b4b" rx="2"/>
+<line x1="498.0" x2="507.8" y1="155" y2="155" class="err"/>
+<text x="508.9" y="159" class="val">8.84 s</text>
+<text x="8" y="188" class="case">CR2</text>
+<text x="184" y="207" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="194" width="53.7" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="242.7" x2="244.7" y1="203" y2="203" class="err"/>
+<text x="249.7" y="207" class="val">1.52 s</text>
+<text x="184" y="229" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="216" width="164.1" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="352.4" x2="355.7" y1="225" y2="225" class="err"/>
+<text x="360.1" y="229" class="val">4.63 s</text>
+<text x="184" y="251" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="238" width="179.8" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="368.1" x2="371.4" y1="247" y2="247" class="err"/>
+<text x="375.8" y="251" class="val">5.08 s</text>
+<text x="184" y="273" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="260" width="225.9" height="18" fill="#d9822b" rx="2"/>
+<line x1="372.1" x2="459.6" y1="269" y2="269" class="err"/>
+<text x="421.9" y="273" class="val">6.38 s</text>
+<text x="184" y="295" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="282" width="473.9" height="18" fill="#c94b4b" rx="2"/>
+<line x1="657.8" x2="670.0" y1="291" y2="291" class="err"/>
+<text x="669.9" y="295" class="val">13.39 s</text>
+<text x="8" y="324" class="case">CR3</text>
+<text x="184" y="343" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="330" width="33.4" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="222.4" x2="224.3" y1="339" y2="339" class="err"/>
+<text x="229.4" y="343" class="val">0.94 s</text>
+<text x="184" y="365" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="352" width="93.1" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="280.3" x2="285.9" y1="361" y2="361" class="err"/>
+<text x="289.1" y="365" class="val">2.63 s</text>
+<text x="184" y="387" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="374" width="121.4" height="18" fill="#d9822b" rx="2"/>
+<line x1="310.7" x2="312.2" y1="383" y2="383" class="err"/>
+<text x="317.4" y="387" class="val">3.43 s</text>
+<text x="184" y="409" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="396" width="132.8" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="321.7" x2="323.9" y1="405" y2="405" class="err"/>
+<text x="328.8" y="409" class="val">3.75 s</text>
+<text x="184" y="431" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="418" width="205.3" height="18" fill="#c94b4b" rx="2"/>
+<line x1="392.9" x2="397.7" y1="427" y2="427" class="err"/>
+<text x="401.3" y="431" class="val">5.80 s</text>
+<text x="8" y="460" class="case">DNG</text>
+<text x="184" y="479" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="466" width="47.1" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="236.2" x2="237.9" y1="475" y2="475" class="err"/>
+<text x="243.1" y="479" class="val">1.33 s</text>
+<text x="184" y="501" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="488" width="127.7" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="316.1" x2="319.2" y1="497" y2="497" class="err"/>
+<text x="323.7" y="501" class="val">3.61 s</text>
+<text x="184" y="523" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="510" width="165.0" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="353.8" x2="356.1" y1="519" y2="519" class="err"/>
+<text x="361.0" y="523" class="val">4.66 s</text>
+<text x="184" y="545" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="532" width="168.2" height="18" fill="#d9822b" rx="2"/>
+<line x1="357.6" x2="358.7" y1="541" y2="541" class="err"/>
+<text x="364.2" y="545" class="val">4.75 s</text>
+<text x="184" y="567" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="554" width="373.6" height="18" fill="#c94b4b" rx="2"/>
+<line x1="561.7" x2="565.5" y1="563" y2="563" class="err"/>
+<text x="569.6" y="567" class="val">10.55 s</text>
+<text x="8" y="596" class="case">RW2</text>
+<text x="184" y="615" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="602" width="31.2" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="221.0" x2="221.4" y1="611" y2="611" class="err"/>
+<text x="227.2" y="615" class="val">0.88 s</text>
+<text x="184" y="637" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="624" width="114.6" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="303.9" x2="305.2" y1="633" y2="633" class="err"/>
+<text x="310.6" y="637" class="val">3.24 s</text>
+<text x="184" y="659" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="646" width="140.9" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="328.1" x2="333.7" y1="655" y2="655" class="err"/>
+<text x="336.9" y="659" class="val">3.98 s</text>
+<text x="184" y="681" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="668" width="148.2" height="18" fill="#d9822b" rx="2"/>
+<line x1="333.7" x2="342.7" y1="677" y2="677" class="err"/>
+<text x="344.2" y="681" class="val">4.19 s</text>
+<text x="184" y="703" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="690" width="220.8" height="18" fill="#c94b4b" rx="2"/>
+<line x1="407.1" x2="414.4" y1="699" y2="699" class="err"/>
+<text x="416.8" y="703" class="val">6.23 s</text>
+<text x="8" y="732" class="case">RW2-GX80</text>
+<text x="184" y="751" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="738" width="26.9" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="216.2" x2="217.7" y1="747" y2="747" class="err"/>
+<text x="222.9" y="751" class="val">0.76 s</text>
+<text x="184" y="773" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="760" width="80.4" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="268.5" x2="272.4" y1="769" y2="769" class="err"/>
+<text x="276.4" y="773" class="val">2.27 s</text>
+<text x="184" y="795" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="782" width="104.9" height="18" fill="#d9822b" rx="2"/>
+<line x1="292.6" x2="297.3" y1="791" y2="791" class="err"/>
+<text x="300.9" y="795" class="val">2.96 s</text>
+<text x="184" y="817" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="804" width="124.4" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="310.7" x2="318.0" y1="813" y2="813" class="err"/>
+<text x="320.4" y="817" class="val">3.51 s</text>
+<text x="184" y="839" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="826" width="192.6" height="18" fill="#c94b4b" rx="2"/>
+<line x1="381.4" x2="383.9" y1="835" y2="835" class="err"/>
+<text x="388.6" y="839" class="val">5.44 s</text>
+</svg>

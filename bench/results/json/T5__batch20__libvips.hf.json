@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "command": "bash bench/.work/cmd/T5__batch20__libvips.sh",
+      "mean": 5.129134549,
+      "stddev": 0.0462346379215036,
+      "median": 5.129134549,
+      "user": 31.224949,
+      "system": 1.5504905,
+      "min": 5.096441723,
+      "max": 5.161827375,
+      "times": [
+        5.096441723,
+        5.161827375
+      ],
+      "exit_codes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

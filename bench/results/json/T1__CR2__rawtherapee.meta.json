@@ -1,0 +1,1 @@
+{"task":"T1","case":"CR2","tool":"rawtherapee","version":"5.13","notes":"built-in default raw profile (-d), AMaZE demosaic","command":"rawtherapee-cli -q -Y -o \"$OUT\" -j90 -js1 -d -c \"$IN\"","input":"bench/.work/inputs/CR2.CR2","runs":3,"status":"ok","rss_kb":1589768,"out_bytes":3471977,"out_dims":"6732x4492","out_files":1,"outdir":"bench/results/raw/T1/CR2/rawtherapee"}

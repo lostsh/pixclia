@@ -1,0 +1,35 @@
+{
+  "raw_core_scaling": {
+    "1": 5.1849846654,
+    "2": 2.8513636466,
+    "4": 1.5492363794,
+    "8": 1.047661954
+  },
+  "batch_jobs_scaling": {
+    "1": 7.5417083566,
+    "2": 4.7474387942,
+    "4": 4.2075532736,
+    "8": 4.3488872864
+  },
+  "info_raw": 0.0048021238,
+  "info_exiftool": 0.17511005780000002,
+  "analyze_raw": 0.430235018,
+  "analyze_jpeg": 0.6922803604,
+  "auto_jpeg": 2.7317804384,
+  "preview_raw": 0.128950838,
+  "contact_20": 0.9771898644,
+  "bytes_info": 904,
+  "bytes_analyze": 1840,
+  "bytes_auto": 1569,
+  "contact_px": [
+    1592,
+    1144
+  ],
+  "preview_px": [
+    1024,
+    684
+  ],
+  "batch_count": 20,
+  "cores": 8,
+  "cpu": "Intel(R) Core(TM) Ultra 7 258V"
+}

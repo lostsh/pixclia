@@ -1,0 +1,1 @@
+{"task":"T6","case":"CR3","tool":"rawtherapee","version":"5.13","notes":"","command":"no decode-only mode in rawtherapee-cli","input":"bench/.work/inputs/CR3.CR3","runs":3,"status":"n/a"}

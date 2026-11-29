@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="304" viewBox="0 0 760 304" font-family="sans-serif">
+<style>.t{font-size:14px;font-weight:bold;fill:#222}.case{font-size:12px;font-weight:bold;fill:#444}.lbl{font-size:12px;fill:#333}.val{font-size:11px;fill:#333}.ax{font-size:10px;fill:#777}.err{stroke:#222;stroke-width:1.2}.grid{stroke:#ddd;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="20" class="t">T6 — raw decode only (unpack CFA data) — wall time, lower is better</text>
+<line x1="190.0" x2="190.0" y1="34" y2="280" class="grid"/>
+<text x="190.0" y="294" class="ax" text-anchor="middle">0 s</text>
+<line x1="310.0" x2="310.0" y1="34" y2="280" class="grid"/>
+<text x="310.0" y="294" class="ax" text-anchor="middle">0.31 s</text>
+<line x1="430.0" x2="430.0" y1="34" y2="280" class="grid"/>
+<text x="430.0" y="294" class="ax" text-anchor="middle">0.62 s</text>
+<line x1="550.0" x2="550.0" y1="34" y2="280" class="grid"/>
+<text x="550.0" y="294" class="ax" text-anchor="middle">0.94 s</text>
+<line x1="670.0" x2="670.0" y1="34" y2="280" class="grid"/>
+<text x="670.0" y="294" class="ax" text-anchor="middle">1.2 s</text>
+<text x="8" y="52" class="case">ARW</text>
+<text x="184" y="71" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="58" width="125.0" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="313.2" x2="316.8" y1="67" y2="67" class="err"/>
+<text x="321.0" y="71" class="val">0.33 s</text>
+<text x="8" y="100" class="case">CR2</text>
+<text x="184" y="119" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="106" width="477.5" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="665.1" x2="670.0" y1="115" y2="115" class="err"/>
+<text x="673.5" y="119" class="val">1.24 s</text>
+<text x="8" y="148" class="case">CR3</text>
+<text x="184" y="167" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="154" width="164.5" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="350.3" x2="358.7" y1="163" y2="163" class="err"/>
+<text x="360.5" y="167" class="val">0.43 s</text>
+<text x="8" y="196" class="case">DNG</text>
+<text x="184" y="215" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="202" width="344.0" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="527.7" x2="540.3" y1="211" y2="211" class="err"/>
+<text x="540.0" y="215" class="val">0.89 s</text>
+<text x="8" y="244" class="case">RW2</text>
+<text x="184" y="263" class="lbl" text-anchor="end">libraw</text>
+<rect x="190" y="250" width="52.5" height="18" fill="#7a7a7a" rx="2"/>
+<line x1="241.3" x2="243.8" y1="259" y2="259" class="err"/>
+<text x="248.5" y="263" class="val">0.14 s</text>
+</svg>

@@ -1,0 +1,1 @@
+{"task":"T1","case":"DNG","tool":"imagemagick","version":"7.1.2-36 Q16-HDRI","notes":"IM7 built-in LibRaw coder, default settings","command":"magick \"$IN\" -sampling-factor 2x2 -quality 90 \"$OUT\"","input":"bench/.work/inputs/DNG.DNG","runs":3,"status":"ok","rss_kb":676364,"out_bytes":5752639,"out_dims":"6020x4024","out_files":1,"outdir":"bench/results/raw/T1/DNG/imagemagick"}

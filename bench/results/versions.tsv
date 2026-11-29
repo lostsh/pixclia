@@ -1,0 +1,10 @@
+darktable	5.6.2	AppImage 5.6.2 extracted
+rawtherapee	5.13	AppImage 5.13 extracted
+imagemagick7	7.1.2-36 Q16-HDRI x86_64 983df25e4:20261116	portable static build
+imagemagick6	6.9.11-60 Q16 x86_64 2021-01-25	Debian apt
+libvips	vips-8.14.1	Debian apt libvips-tools
+pyvips	3.2.0	ABI mode over apt libvips
+libraw	0.22.3-Release	/usr/local
+hyperfine	1.15.0	apt
+parallel	20221122	apt
+pixclia	v0.1.0	built from source

@@ -1,0 +1,1 @@
+{"task":"T1","case":"RW2-GX80","tool":"libvips","version":"vips-8.14.1 + pyvips 3.2.0","notes":"","command":"libvips 8.14 has no raw loader (dcrawload arrives in 8.17)","input":"bench/.work/inputs/RW2-GX80.RW2","runs":3,"status":"n/a"}

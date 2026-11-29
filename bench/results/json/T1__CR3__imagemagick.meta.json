@@ -1,0 +1,1 @@
+{"task":"T1","case":"CR3","tool":"imagemagick","version":"7.1.2-36 Q16-HDRI","notes":"IM7 built-in LibRaw coder, default settings","command":"magick \"$IN\" -sampling-factor 2x2 -quality 90 \"$OUT\"","input":"bench/.work/inputs/CR3.CR3","runs":3,"status":"ok","rss_kb":565640,"out_bytes":2592898,"out_dims":"5496x3670","out_files":1,"outdir":"bench/results/raw/T1/CR3/imagemagick"}

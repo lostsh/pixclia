@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" font-family="sans-serif">
+<style>.t{font-size:14px;font-weight:bold;fill:#222}.case{font-size:12px;font-weight:bold;fill:#444}.lbl{font-size:12px;fill:#333}.val{font-size:11px;fill:#333}.ax{font-size:10px;fill:#777}.err{stroke:#222;stroke-width:1.2}.grid{stroke:#ddd;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="20" class="t">T5n — batch: 20 JPEGs with the T4n edit (no resize) — wall time, lower is better</text>
+<line x1="190.0" x2="190.0" y1="34" y2="176" class="grid"/>
+<text x="190.0" y="190" class="ax" text-anchor="middle">0 s</text>
+<line x1="310.0" x2="310.0" y1="34" y2="176" class="grid"/>
+<text x="310.0" y="190" class="ax" text-anchor="middle">13 s</text>
+<line x1="430.0" x2="430.0" y1="34" y2="176" class="grid"/>
+<text x="430.0" y="190" class="ax" text-anchor="middle">26 s</text>
+<line x1="550.0" x2="550.0" y1="34" y2="176" class="grid"/>
+<text x="550.0" y="190" class="ax" text-anchor="middle">39 s</text>
+<line x1="670.0" x2="670.0" y1="34" y2="176" class="grid"/>
+<text x="670.0" y="190" class="ax" text-anchor="middle">53 s</text>
+<text x="8" y="52" class="case">batch20</text>
+<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="58" width="96.9" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="283.3" x2="290.5" y1="67" y2="67" class="err"/>
+<text x="292.9" y="71" class="val">10.61 s</text>
+<text x="184" y="93" class="lbl" text-anchor="end">libvips</text>
+<rect x="190" y="80" width="172.0" height="18" fill="#3a9e6b" rx="2"/>
+<line x1="360.0" x2="364.0" y1="89" y2="89" class="err"/>
+<text x="368.0" y="93" class="val">18.84 s</text>
+<text x="184" y="115" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="102" width="371.6" height="18" fill="#d9822b" rx="2"/>
+<line x1="554.1" x2="569.1" y1="111" y2="111" class="err"/>
+<text x="567.6" y="115" class="val">40.72 s</text>
+<text x="184" y="137" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="124" width="400.5" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="574.9" x2="606.0" y1="133" y2="133" class="err"/>
+<text x="596.5" y="137" class="val">43.88 s</text>
+<text x="184" y="159" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="146" width="470.1" height="18" fill="#c94b4b" rx="2"/>
+<line x1="650.3" x2="670.0" y1="155" y2="155" class="err"/>
+<text x="666.1" y="159" class="val">51.52 s</text>
+</svg>

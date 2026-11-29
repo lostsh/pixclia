@@ -1,0 +1,1 @@
+{"task":"T2","case":"CR2","tool":"libvips","version":"vips-8.14.1 + pyvips 3.2.0","notes":"","command":"vips thumbnail cannot read raw files in 8.14","input":"bench/.work/inputs/CR2.CR2","runs":3,"status":"n/a"}

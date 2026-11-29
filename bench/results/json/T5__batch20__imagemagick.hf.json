@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "command": "bash bench/.work/cmd/T5__batch20__imagemagick.sh",
+      "mean": 9.787175843,
+      "stddev": 0.15593728123349734,
+      "median": 9.787175843,
+      "user": 56.216223,
+      "system": 7.116887,
+      "min": 9.676911534,
+      "max": 9.897440152,
+      "times": [
+        9.676911534,
+        9.897440152
+      ],
+      "exit_codes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

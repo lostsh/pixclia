@@ -1,0 +1,1 @@
+{"task":"T6","case":"DNG","tool":"rawtherapee","version":"5.13","notes":"","command":"no decode-only mode in rawtherapee-cli","input":"bench/.work/inputs/DNG.DNG","runs":3,"status":"n/a"}

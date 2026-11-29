@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "command": "bash bench/.work/cmd/T5n__batch20__darktable.sh",
+      "mean": 43.8847563015,
+      "stddev": 1.7013835385388714,
+      "median": 43.8847563015,
+      "user": 159.5575855,
+      "system": 16.656545,
+      "min": 42.681696464,
+      "max": 45.087816139,
+      "times": [
+        42.681696464,
+        45.087816139
+      ],
+      "exit_codes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

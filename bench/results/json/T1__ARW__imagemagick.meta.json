@@ -1,0 +1,1 @@
+{"task":"T1","case":"ARW","tool":"imagemagick","version":"7.1.2-36 Q16-HDRI","notes":"IM7 built-in LibRaw coder, default settings","command":"magick \"$IN\" -sampling-factor 2x2 -quality 90 \"$OUT\"","input":"bench/.work/inputs/ARW.ARW","runs":3,"status":"ok","rss_kb":675284,"out_bytes":6902684,"out_dims":"6024x4024","out_files":1,"outdir":"bench/results/raw/T1/ARW/imagemagick"}

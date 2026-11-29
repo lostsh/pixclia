@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" font-family="sans-serif">
+<style>.t{font-size:14px;font-weight:bold;fill:#222}.case{font-size:12px;font-weight:bold;fill:#444}.lbl{font-size:12px;fill:#333}.val{font-size:11px;fill:#333}.ax{font-size:10px;fill:#777}.err{stroke:#222;stroke-width:1.2}.grid{stroke:#ddd;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="20" class="t">T4 — JPEG 24 MP → agent edit + resize 2048 → JPEG q90 — wall time, lower is better</text>
+<line x1="190.0" x2="190.0" y1="34" y2="176" class="grid"/>
+<text x="190.0" y="190" class="ax" text-anchor="middle">0 s</text>
+<line x1="310.0" x2="310.0" y1="34" y2="176" class="grid"/>
+<text x="310.0" y="190" class="ax" text-anchor="middle">0.86 s</text>
+<line x1="430.0" x2="430.0" y1="34" y2="176" class="grid"/>
+<text x="430.0" y="190" class="ax" text-anchor="middle">1.7 s</text>
+<line x1="550.0" x2="550.0" y1="34" y2="176" class="grid"/>
+<text x="550.0" y="190" class="ax" text-anchor="middle">2.6 s</text>
+<line x1="670.0" x2="670.0" y1="34" y2="176" class="grid"/>
+<text x="670.0" y="190" class="ax" text-anchor="middle">3.4 s</text>
+<text x="8" y="52" class="case">jpeg24</text>
+<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<rect x="190" y="58" width="78.6" height="18" fill="#2f6fdf" rx="2"/>
+<line x1="267.3" x2="269.9" y1="67" y2="67" class="err"/>
+<text x="274.6" y="71" class="val">0.56 s</text>
+<text x="184" y="93" class="lbl" text-anchor="end">libvips</text>
+<rect x="190" y="80" width="131.0" height="18" fill="#3a9e6b" rx="2"/>
+<line x1="318.2" x2="323.7" y1="89" y2="89" class="err"/>
+<text x="327.0" y="93" class="val">0.94 s</text>
+<text x="184" y="115" class="lbl" text-anchor="end">imagemagick</text>
+<rect x="190" y="102" width="217.4" height="18" fill="#d9822b" rx="2"/>
+<line x1="403.3" x2="411.5" y1="111" y2="111" class="err"/>
+<text x="413.4" y="115" class="val">1.56 s</text>
+<text x="184" y="137" class="lbl" text-anchor="end">rawtherapee</text>
+<rect x="190" y="124" width="315.4" height="18" fill="#c94b4b" rx="2"/>
+<line x1="501.3" x2="509.5" y1="133" y2="133" class="err"/>
+<text x="511.4" y="137" class="val">2.26 s</text>
+<text x="184" y="159" class="lbl" text-anchor="end">darktable</text>
+<rect x="190" y="146" width="471.6" height="18" fill="#8a5cc7" rx="2"/>
+<line x1="653.2" x2="670.0" y1="155" y2="155" class="err"/>
+<text x="667.6" y="159" class="val">3.38 s</text>
+</svg>

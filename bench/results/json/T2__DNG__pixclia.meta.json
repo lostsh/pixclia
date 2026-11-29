@@ -1,0 +1,1 @@
+{"task":"T2","case":"DNG","tool":"pixclia","version":"v0.1.0","notes":"half-size develop or embedded preview, whichever is valid","command":"\"$PIXCLIA\" preview \"$IN\" \"$OUT\" --max 1024 --quality 90","input":"bench/.work/inputs/DNG.DNG","runs":3,"status":"ok","rss_kb":449840,"out_bytes":259213,"out_dims":"1024x683","out_files":1,"outdir":"bench/results/raw/T2/DNG/pixclia"}
