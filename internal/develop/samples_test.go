@@ -78,7 +78,7 @@ func loadSample(t testing.TB, path string) *raw.Image {
 	if _, err := os.Stat(dump); err != nil {
 		bin, err := buildDumper()
 		if err != nil {
-			t.Fatal(err)
+			t.Skipf("LibRaw (headers and library, see PIXCLIA_LIBRAW) is needed as the reference decoder: %v", err)
 		}
 		cmd := exec.Command(bin, path, dump)
 		cmd.Env = append(os.Environ(), "LD_LIBRARY_PATH="+filepath.Join(librawDir(), "lib"))

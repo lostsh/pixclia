@@ -1,11 +1,13 @@
 package render
 
 import (
+	"encoding/json"
 	"fmt"
 	"image"
 	"image/png"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -97,7 +99,8 @@ func TestLUTAmountAndOrder(t *testing.T) {
 	// followed by the inverting LUT gives 0.8 at black (the other order
 	// would give 1.0 -> 1.0).
 	p := NewParams()
-	if err := p.SetJSON([]byte(`{"lut": "` + inv + `", "curves": {"rgb": [[0, 0.2], [1, 1]]}}`)); err != nil {
+	path, _ := json.Marshal(inv) // escapes the backslashes of Windows paths
+	if err := p.SetJSON([]byte(`{"lut": ` + string(path) + `, "curves": {"rgb": [[0, 0.2], [1, 1]]}}`)); err != nil {
 		t.Fatal(err)
 	}
 	black := image.NewRGBA(image.Rect(0, 0, 2, 2))
@@ -116,15 +119,19 @@ func TestLUTAmountAndOrder(t *testing.T) {
 func TestLUTParamErrors(t *testing.T) {
 	cube := writeCube(t, 2, func(r, g, b float64) (float64, float64, float64) { return r, g, b })
 	for set, want := range map[string]string{
-		"lut=/no/such.cube":             "no such file",
-		"hald=/no/such.png":             "no such file",
+		"lut=/no/such.cube":             "no such file|cannot find",
+		"hald=/no/such.png":             "no such file|cannot find",
 		"lutInterp=cubic":               "tetrahedral or trilinear",
 		"lut=" + cube + ",hald=" + cube: "cannot be used together",
 		"lutAmount=150":                 "out of range",
 		"hald=" + cube:                  "not a PNG",
 	} {
 		p := NewParams()
-		if err := p.SetString(set); err == nil || !strings.Contains(err.Error(), want) {
+		err := p.SetString(set)
+		// Alternatives separated by "|" cover OS-specific wording.
+		if err == nil || !slices.ContainsFunc(strings.Split(want, "|"), func(w string) bool {
+			return strings.Contains(err.Error(), w)
+		}) {
 			t.Errorf("%s: got %v, want %q", set, err, want)
 		}
 	}

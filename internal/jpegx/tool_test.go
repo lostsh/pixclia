@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -18,6 +19,12 @@ func needTool(t *testing.T, name string) {
 	t.Helper()
 	if _, err := exec.LookPath(name); err != nil {
 		t.Skipf("%s not installed", name)
+	}
+	// On Windows, "convert" is the system's FAT-to-NTFS tool, not ImageMagick.
+	if name == "convert" {
+		if out, _ := exec.Command(name, "-version").Output(); !strings.Contains(string(out), "ImageMagick") {
+			t.Skip("convert is not ImageMagick")
+		}
 	}
 }
 
