@@ -28,7 +28,7 @@ func (e *cliError) MarshalJSON() ([]byte, error) {
 	return json.Marshal(plain{e.Code, e.Message, e.Hint})
 }
 
-const mcpInstructions = `pixclia edits photos locally. Typical loop: info -> analyze (numbers, no pixels) -> auto (solved params for a look) -> preview with return_preview to look at a small render -> edit at full size -> contact_sheet to review a batch in one image.
+const mcpInstructions = `pixclia edits photos and camera RAW files (CR2, CR3, ARW, RW2, DNG) locally and fast. Typical loop: info -> analyze (numbers, no pixels) -> auto (solved params for a look) -> preview with return_preview to look at a small render -> edit at full size -> contact_sheet to review a batch in one image.
 Rules of thumb: do not sharpen camera JPEGs (already sharpened); set exposure from skin brightness, not walls (pass a face box to analyze/auto); keep some warmth under tungsten (neutral b* 7-10); check limits_hit in auto results; never overwrite originals.
 Paths are local files. Results are small JSON with output paths; images are only returned (as small JPEG previews) when return_preview is true.`
 
@@ -61,49 +61,49 @@ func newMCPServer() *mcp.Server {
 		Name: "pixclia", Version: versionInfo()["version"], Instructions: mcpInstructions,
 		Tools: []mcp.Tool{
 			{Name: "info", Title: "Image metadata", Annotations: ro,
-				Description: "Format, size, orientation, colour space/ICC, JPEG quality estimate, EXIF and raw metadata, read from headers (no pixel decoding).",
+				Description: "Use first on any photo or camera RAW file (CR2, CR3, ARW, RW2, DNG, JPEG, PNG, TIFF): format, size, orientation, colour space/ICC, JPEG quality estimate, EXIF and raw metadata, read from headers (no pixel decoding).",
 				InputSchema: schemaJSON(`"inputs":{"type":"array","items":{"type":"string"},"description":"files, globs or directories"}`, "inputs"),
 				Handler:     toolInfo},
 			{Name: "analyze", Title: "Measure a picture", Annotations: ro,
-				Description: "Exposure (luma percentiles, EV vs mid-grey), clipping, colour cast (grey-world, white-patch, neutral Lab a*/b*), saturation, sharpness, noise, dominant colours, skin, and actionable hints with param names. Decide edits without looking.",
+				Description: "Use to decide what a photo needs before editing (too dark, blown highlights, colour cast, noisy?): exposure (luma percentiles, EV vs mid-grey), clipping, colour cast (grey-world, white-patch, neutral Lab a*/b*), saturation, sharpness, noise, dominant colours, skin, and actionable hints with param names. Decide edits without looking.",
 				InputSchema: schemaJSON(`"input":{"type":"string"},"max_dim":{"type":"integer","description":"analysis size, default 1024; 0 = full (judging noise at 100%)"},`+pFace+`,"no_skin":{"type":"boolean"}`, "input"),
 				Handler:     toolAnalyze},
 			{Name: "auto", Title: "Solve a look", Annotations: wr,
-				Description: "Solve exposure, white balance, white/black points (and skin hue/sat when a face is known) so a render hits a look's targets. Looks: neutral, natural, crisp, moody, film. Returns the recipe; optionally saves it and renders the full-size result.",
+				Description: "Use to fix or grade a photo automatically (auto-correct, brighten, fix white balance, apply a natural, crisp, moody or film look): solves exposure, white balance, white/black points (and skin hue/sat when a face is known) so a render hits a look's targets. Looks: neutral, natural, crisp, moody, film. Returns the recipe; optionally saves it and renders the full-size result.",
 				InputSchema: schemaJSON(`"input":{"type":"string"},"look":{"type":"string","enum":["neutral","natural","crisp","moody","film"]},"targets":{"type":"object","description":"override targets: skinL, skinHue, skinSat, frameL, b, a, p99, p01, clip, spread"},`+pFace+`,"detect_skin":{"type":"boolean","description":"use the colour heuristic to find skin when no face box is given (off by default: it can mistake warm surfaces for skin)"},"style":{"type":["object","string"],"description":"recipe whose params add style (e.g. a lut) and whose geometry/output carry over"},"save_recipe":{"type":"string"},"render_output":{"type":"string","description":"also render the result here"},`+pPreview, "input"),
 				Handler:     toolAuto},
 			{Name: "edit", Title: "Edit one picture", Annotations: wr,
-				Description: "Apply a recipe (params, geometry: rotate/flip/angle/crop/resize, raw options, output options) to one picture and write the output. Validates first; dry_run only validates.",
+				Description: "Use to edit or convert one photo or RAW file (exposure, contrast, colour, HSL, curves, crop, rotate, straighten, resize, export JPEG/PNG/TIFF): applies a recipe (params, geometry: rotate/flip/angle/crop/resize, raw options, output options) to one picture and write the output. Validates first; dry_run only validates.",
 				InputSchema: schemaJSON(`"input":{"type":"string"},"output":{"type":"string"},`+pRecipe+`,"dry_run":{"type":"boolean"},`+pPreview, "input", "output"),
 				Handler:     toolEdit},
 			{Name: "batch", Title: "Edit many pictures", Annotations: wr,
-				Description: "Apply a shared recipe to inputs (files, globs, directories) written to out_dir with a name template ({name} {ext} {look} {index} {dir}), and/or explicit jobs [{in,out,recipe,params}]. All jobs are validated before any work; runs in parallel.",
+				Description: "Use to edit, resize or convert many photos the same way (a folder, a shoot, a whole batch): applies a shared recipe to inputs (files, globs, directories) written to out_dir with a name template ({name} {ext} {look} {index} {dir}), and/or explicit jobs [{in,out,recipe,params}]. All jobs are validated before any work; runs in parallel.",
 				InputSchema: schemaJSON(`"inputs":{"type":"array","items":{"type":"string"}},"out_dir":{"type":"string"},"name":{"type":"string"},"recipe":{"type":["object","string"]},"jobs":{"type":"array","items":{"type":"object"}},"parallel":{"type":"integer"},"dry_run":{"type":"boolean"}`),
 				Handler:     toolBatch},
 			{Name: "preview", Title: "Fast small render", Annotations: wr,
-				Description: "Render a small version (default long edge 1024) with an optional recipe, using the fastest decode path (embedded raw previews when there are no edits). Use with return_preview to see the result.",
+				Description: "Use to look at a photo or RAW file, or check an edit before rendering full size: renders a small version (default long edge 1024) with an optional recipe, using the fastest decode path (embedded raw previews when there are no edits). Use with return_preview to see the result.",
 				InputSchema: schemaJSON(`"input":{"type":"string"},"output":{"type":"string","description":"default: a temp file"},"max":{"type":"integer"},`+pRecipe+`,`+pPreview, "input"),
 				Handler:     toolPreview},
 			{Name: "contact_sheet", Title: "Contact sheet", Annotations: wr,
-				Description: "Lay out many pictures in one labelled grid image (1-based index + file name under each) so a batch can be reviewed in a single look. Cells map back to files in the result.",
+				Description: "Use to review a batch of photos or edits in one look: lays out many pictures in one labelled grid image (1-based index + file name under each) so a batch can be reviewed in a single look. Cells map back to files in the result.",
 				InputSchema: schemaJSON(`"inputs":{"type":"array","items":{"type":"string"}},"output":{"type":"string"},"cell":{"type":"integer","description":"cell size, default 256"},"cols":{"type":"integer"},"label":{"type":"string","enum":["name","index","none"]},"title":{"type":"string"},`+pRecipe+`,`+pPreview, "inputs", "output"),
 				Handler:     toolContact},
 			{Name: "compare", Title: "Compare two images", Annotations: ro,
-				Description: "MAE %, mean colours and difference, mean CIE76 ΔE and max channel difference between two same-size images.",
+				Description: "Use to check how different two versions of a picture are: MAE %, mean colours and difference, mean CIE76 ΔE and max channel difference between two same-size images.",
 				InputSchema: schemaJSON(`"a":{"type":"string"},"b":{"type":"string"}`, "a", "b"),
 				Handler:     toolCompare},
 			{Name: "list_params", Title: "Parameter list", Annotations: ro,
-				Description: "Every render parameter with range, default, unit, group and meaning.",
+				Description: "Use to look up which edit parameters exist and their ranges: every render parameter with range, default, unit, group and meaning.",
 				InputSchema: schemaJSON(``), Handler: func(context.Context, json.RawMessage) (*mcp.Result, error) {
 					return mcp.JSONResult(map[string]any{"params": render.Describe(), "looks": lookDocs()})
 				}},
 			{Name: "schema", Title: "Recipe JSON Schema", Annotations: ro,
-				Description: "JSON Schema of the recipe (params, geometry, raw, output) and of batch files.",
+				Description: "Use before writing a recipe or batch file by hand: JSON Schema of the recipe (params, geometry, raw, output) and of batch files.",
 				InputSchema: schemaJSON(``), Handler: func(context.Context, json.RawMessage) (*mcp.Result, error) {
 					return mcp.JSONResult(recipeSchema())
 				}},
 			{Name: "lut_apply", Title: "Apply a LUT", Annotations: wr,
-				Description: "Apply a colour LUT (.cube, HaldCLUT .png, or any LUT format this build reads) to a picture, with a blend amount.",
+				Description: "Use to apply a colour look-up table or film emulation: applies a colour LUT (.cube, .3dl, CLF, HaldCLUT .png, or any LUT format this build reads) to a picture, with a blend amount.",
 				InputSchema: schemaJSON(`"input":{"type":"string"},"output":{"type":"string"},"lut":{"type":"string"},"amount":{"type":"number","minimum":0,"maximum":100},"interp":{"type":"string","enum":["tetrahedral","trilinear"]},`+pPreview, "input", "output", "lut"),
 				Handler:     toolLUT},
 		},
