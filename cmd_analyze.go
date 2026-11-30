@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -188,7 +189,8 @@ func autoFile(path string, req autoRequest) (*AutoOutput, error) {
 }
 
 func cmdAuto(e *env, args []string) error {
-	p, err := newFlags().value("look", "target", "face", "style", "max-dim", "o", "out-dir", "render").
+	p, err := newFlags().value("look", "target", "face", "faces", "style", "max-dim", "o", "out-dir", "render",
+		"render-dir", "jobs").
 		bool("detect-skin").alias("output", "o").parse(args)
 	if err != nil {
 		return err
@@ -218,11 +220,22 @@ func cmdAuto(e *env, args []string) error {
 		}
 	}
 	if len(files) > 1 && (p.has("o") || p.has("render")) {
-		return usageErr("auto: -o and --render take one input; use --out-dir for several")
+		return usageErr("auto: -o and --render take one input; use --out-dir and --render-dir for several")
+	}
+	var faces map[string]*[4]float64
+	if s := p.str("faces"); s != "" {
+		if faces, err = loadFaces(s); err != nil {
+			return err
+		}
 	}
 	var outs []*AutoOutput
+	var renders []job
 	for i, f := range files {
-		o, err := autoFile(f, req)
+		rq := req
+		if b := faceFor(faces, f); b != nil {
+			rq.Face = b
+		}
+		o, err := autoFile(f, rq)
 		if err != nil {
 			return err
 		}
@@ -247,7 +260,27 @@ func cmdAuto(e *env, args []string) error {
 			}
 			o.Render = &r
 		}
+		if d := p.str("render-dir"); d != "" {
+			out := filepath.Join(d, expandName("{name}.jpg", f, ".jpg", o.Look, i, len(files)))
+			renders = append(renders, job{In: f, Out: out, Recipe: o.Recipe})
+		}
 		outs = append(outs, o)
+	}
+	if len(renders) > 0 {
+		// Render every photo with its own solved recipe, as one batch.
+		if err := prepare(renders); err != nil {
+			return err
+		}
+		workers, err := p.int("jobs", defaultJobs(len(renders)))
+		if err != nil {
+			return err
+		}
+		for i, r := range processAll(renders, max(workers, 1), func(EditResult) {}) {
+			if r.Error != nil {
+				return r.Error
+			}
+			outs[i].Render = &r
+		}
 	}
 	text := func(w io.Writer) {
 		for _, o := range outs {
@@ -279,4 +312,40 @@ func strictJSON(b []byte, v any) error {
 	d := json.NewDecoder(strings.NewReader(string(b)))
 	d.DisallowUnknownFields()
 	return d.Decode(v)
+}
+
+// loadFaces reads a face-box file for `auto --faces`: a JSON object that
+// maps a file (path, base name, or base name without extension) to its
+// face box [x0, y0, x1, y1] in fractions of the picture. Marking each
+// portrait's face once lets a whole batch be graded from the skin.
+func loadFaces(path string) (map[string]*[4]float64, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var raw map[string][4]float64
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return nil, invalidErr(fmt.Errorf("%s: %w", path, err))
+	}
+	faces := make(map[string]*[4]float64, len(raw))
+	for k, b := range raw {
+		box, err := parseBox(fmt.Sprintf("%g,%g,%g,%g", b[0], b[1], b[2], b[3]))
+		if err != nil {
+			return nil, invalidErr(fmt.Errorf("%s: %s: %w", path, k, err))
+		}
+		faces[k] = box
+	}
+	return faces, nil
+}
+
+// faceFor finds the face box of file f, trying its path as given, its base
+// name, then its base name without extension.
+func faceFor(faces map[string]*[4]float64, f string) *[4]float64 {
+	base := filepath.Base(f)
+	for _, k := range []string{f, base, strings.TrimSuffix(base, filepath.Ext(base))} {
+		if b, ok := faces[k]; ok {
+			return b
+		}
+	}
+	return nil
 }

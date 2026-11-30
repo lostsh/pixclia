@@ -21,6 +21,11 @@ If `pixclia` is missing, install it with `go install github.com/lostsh/pixclia@l
    ```sh
    pixclia auto FILE --look natural --face x0,y0,x1,y1 -o recipe.json --json
    ```
+   For a batch of portraits, mark each face once in `faces.json` (`{"IMG_1.jpg": [x0,y0,x1,y1], ...}`) and solve and
+   render every photo with its own recipe in one call:
+   ```sh
+   pixclia auto photos/*.jpg --look natural --faces faces.json --out-dir recipes/ --render-dir out/ --json
+   ```
    Looks are `neutral`, `natural`, `crisp`, `moody` and `film`. If `limits_hit` is not empty, a target is unreachable:
    look at the photo and adjust it (`--target b=9,skinL=0.6`).
 4. **Look**: `pixclia preview FILE /tmp/p.jpg --recipe recipe.json` and view `/tmp/p.jpg`. Tweak with `--set k=v`.

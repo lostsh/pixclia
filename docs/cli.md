@@ -124,8 +124,9 @@ Noise and sharpness depend on the analysis scale. Use `--max-dim 0` to judge the
 ## auto
 
 ```
-pixclia auto FILE... [--look neutral|natural|crisp|moody|film] [--target k=v,...] [--face box | --detect-skin]
-             [--style R.json] [--max-dim 400] [-o recipe.json | --out-dir DIR] [--render OUT]
+pixclia auto FILE... [--look neutral|natural|crisp|moody|film] [--target k=v,...]
+             [--face box | --faces faces.json | --detect-skin] [--style R.json] [--max-dim 400]
+             [-o recipe.json | --out-dir DIR] [--render OUT | --render-dir DIR] [--jobs N]
 ```
 
 `auto` renders the image at a small size and solves the variables one at a time by bisection:
@@ -145,6 +146,18 @@ that stayed at the end of their range without reaching the target.
 The available targets are `skinL`, `skinHue`, `skinSat`, `frameL`, `b`, `a`, `p99`, `p01`, `clip` and `spread`. With
 `spread` (p95 − p05), contrast is solved too. `--style` adds style parameters, such as a LUT, that are included during
 the solve, and the style recipe's geometry and output settings carry over to the result.
+
+**A batch of portraits.** Each photo has its own face, so `--face` (one box for every file) is not enough. Mark each
+face once in a JSON file that maps a file (its path, its name, or its name without extension) to a box in fractions:
+
+```json
+{"IMG_0412.jpg": [0.40, 0.20, 0.60, 0.55], "IMG_0413": [0.35, 0.18, 0.52, 0.50]}
+```
+
+`--faces faces.json` grades each listed photo from its own skin; photos not in the file are solved on the frame.
+`--out-dir DIR` saves one recipe per photo (`DIR/{name}.json`), and `--render-dir DIR` renders every photo with its
+own recipe as one parallel batch (`DIR/{name}.jpg`, `--jobs N` as in `batch`). Solve, render, then review the result
+with `contact`.
 
 ## preview
 

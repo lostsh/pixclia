@@ -21,7 +21,7 @@ Or run it as an MCP server so Claude (or any MCP client) gets editing tools
 directly: `claude mcp add pixclia -- pixclia mcp`.
 
 **If you are an AI agent, read [AGENTS.md](AGENTS.md).** It is the operating
-manual: install, the five common workflows, the recipe format and the
+manual: install, the common workflows, the recipe format and the
 parameter ranges. A ready-made Claude Code skill is in
 [`skills/pixclia/`](skills/pixclia/SKILL.md).
 

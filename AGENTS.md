@@ -24,7 +24,7 @@ To use pixclia as an MCP server (tools instead of shell commands), see [docs/mcp
 4. `pixclia preview` renders a small (1024 px) result fast. Look at it.
 5. `pixclia edit` / `batch` renders at full size. Then `pixclia contact` builds one image for reviewing the whole batch.
 
-## Five workflows
+## Six workflows
 
 ```sh
 # 1. Correct one photo automatically, then check it
@@ -44,6 +44,10 @@ pixclia batch jobs.json --dry-run --json           # validate a job file without
 
 # 5. Review a batch in one image (1-based index + file name under each cell)
 pixclia contact out/*.jpg -o sheet.jpg --cell 320 --json   # .cells maps each index to its file
+
+# 6. One look on a batch of portraits, graded from each face (faces.json: {"IMG_1.jpg": [x0,y0,x1,y1], ...})
+pixclia auto photos/*.jpg --look film --faces faces.json --out-dir recipes/ --render-dir out/ --json
+pixclia contact out/*.jpg -o sheet.jpg --json      # check .limits_hit per photo, then review the sheet
 ```
 
 Style looks: apply a LUT with `--lut film.cube` (or `.3dl .csp .clf .cc .spi3d .look`, or a HaldCLUT `.png`) together
