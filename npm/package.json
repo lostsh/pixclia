@@ -1,0 +1,35 @@
+{
+  "name": "pixclia",
+  "version": "0.0.0",
+  "description": "Fast offline photo editor for AI agents: raw (CR2, CR3, ARW, RW2, DNG) and JPEG, LUTs, presets, JSON CLI and MCP server",
+  "mcpName": "io.github.lostsh/pixclia",
+  "bin": {
+    "pixclia": "bin/pixclia.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "photo-editor",
+    "raw",
+    "image-processing",
+    "lut",
+    "ai-agents",
+    "cli"
+  ],
+  "homepage": "https://github.com/lostsh/pixclia#readme",
+  "bugs": "https://github.com/lostsh/pixclia/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lostsh/pixclia.git",
+    "directory": "npm"
+  },
+  "license": "MIT"
+}
