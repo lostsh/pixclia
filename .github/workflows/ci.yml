@@ -42,3 +42,23 @@ jobs:
           key: samples-${{ hashFiles('scripts/samples.txt') }}
       - run: scripts/fetch-samples.sh
       - run: PIXCLIA_SAMPLES=$PWD/samples go test ./internal/raw/... ./internal/develop/...
+  packaging:
+    # Install script, npm launcher, MCP Registry entry and plugin manifests.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck -s sh install.sh
+      - run: node --check npm/bin/pixclia.js
+      - name: npm package contents
+        working-directory: npm
+        run: npm pack --dry-run
+      - name: server.json against the MCP Registry schema
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher validate
+      - name: name and version agree across manifests
+        run: |
+          test "$(jq -r .mcpName npm/package.json)" = "$(jq -r .name server.json)"
+          test "$(jq -r .name npm/package.json)" = "$(jq -r '.packages[0].identifier' server.json)"
+          jq -e '.mcpServers.pixclia.args == ["-y", "pixclia", "mcp"]' .claude-plugin/plugin.json
+
