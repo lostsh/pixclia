@@ -7,13 +7,18 @@ stable: every command takes `--json`, and its keys and exit codes do not change.
 ## Install
 
 ```sh
-go install github.com/lostsh/pixclia@latest        # Go 1.27+
-# or download a release binary from https://github.com/lostsh/pixclia/releases
+curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh | sh        # Linux, macOS, FreeBSD
+irm https://raw.githubusercontent.com/lostsh/pixclia/main/install.ps1 | iex             # Windows PowerShell
+npx -y pixclia version --json                                                           # any OS with Node 18+, no install
+go install github.com/lostsh/pixclia@latest                                             # Go 1.27+
 pixclia version --json
 ```
 
+If you cannot install anything, prefix every command with `npx -y` (`npx -y pixclia analyze IMG.jpg --json`).
+
 To use pixclia as an MCP server (tools instead of shell commands), see [docs/mcp.md](docs/mcp.md):
-`claude mcp add pixclia -- pixclia mcp`.
+`claude mcp add pixclia -- npx -y pixclia mcp`. In Claude Code, the plugin installs the MCP server and the skill
+together: `/plugin install pixclia --marketplace lostsh/pixclia`.
 
 ## The loop
 

@@ -7,7 +7,7 @@ file or a JPEG, give it a recipe, and get the edited picture back, one photo or
 a thousand. One static binary, pure Go, no dependencies, no network.
 
 ```sh
-go install github.com/lostsh/pixclia@latest
+curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh | sh
 
 pixclia info IMG.CR3 --json                    # metadata in milliseconds, no pixel decode
 pixclia analyze IMG.CR3 --json                 # exposure, clipping, colour cast, noise, hints
@@ -18,12 +18,44 @@ pixclia contact out/*.jpg -o sheet.jpg         # one image to review the whole b
 ```
 
 Or run it as an MCP server so Claude (or any MCP client) gets editing tools
-directly: `claude mcp add pixclia -- pixclia mcp`.
+directly: `claude mcp add pixclia -- npx -y pixclia mcp`.
 
 **If you are an AI agent, read [AGENTS.md](AGENTS.md).** It is the operating
 manual: install, the common workflows, the recipe format and the
 parameter ranges. A ready-made Claude Code skill is in
 [`skills/pixclia/`](skills/pixclia/SKILL.md).
+
+## Install
+
+| | |
+|---|---|
+| Linux, macOS, FreeBSD | `curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh \| sh` |
+| Windows (PowerShell) | `irm https://raw.githubusercontent.com/lostsh/pixclia/main/install.ps1 \| iex` |
+| Any OS with Node 18+ | `npx -y pixclia ...` (downloads the matching binary once) |
+| Go 1.27+ | `go install github.com/lostsh/pixclia@latest` |
+| Binaries | [GitHub releases](https://github.com/lostsh/pixclia/releases) (checksums in `checksums.txt`) |
+
+The installers check the download against the release checksums. Set
+`PIXCLIA_VERSION=v0.1.0` to pin a version, or `PIXCLIA_INSTALL_DIR` to choose
+where the binary goes.
+
+**For AI agents:**
+
+| | |
+|---|---|
+| Claude Code plugin (MCP server + skill) | `/plugin install pixclia --marketplace lostsh/pixclia` |
+| Claude Code, MCP server only | `claude mcp add pixclia -- npx -y pixclia mcp` |
+| Any MCP client | `{"mcpServers": {"pixclia": {"command": "npx", "args": ["-y", "pixclia", "mcp"]}}}` |
+| MCP Registry | `io.github.lostsh/pixclia` |
+| Agent Skill | [`skills/pixclia/SKILL.md`](skills/pixclia/SKILL.md) |
+| Docs index for LLMs | [`llms.txt`](llms.txt) |
+
+To make your agents reach for pixclia in your own projects, add this line to
+the project's `CLAUDE.md` or `AGENTS.md`:
+
+```markdown
+For any photo task (RAW or JPEG editing, colour grading, resizing, batch edits, contact sheets), use pixclia: run `npx -y pixclia --help`, or read https://raw.githubusercontent.com/lostsh/pixclia/main/AGENTS.md
+```
 
 ## Why
 
@@ -188,6 +220,7 @@ The harness, the exact command for every tool and the fairness rules are in
 ## Documentation
 
 * [AGENTS.md](AGENTS.md): manual for AI agents
+* [llms.txt](llms.txt): documentation index for language models
 * [docs/cli.md](docs/cli.md): every command and flag
 * [docs/mcp.md](docs/mcp.md): MCP server and client configuration
 * [docs/pipeline.md](docs/pipeline.md): edit parameters and algorithms

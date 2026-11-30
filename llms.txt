@@ -1,0 +1,27 @@
+# pixclia
+
+> pixclia is a fast, offline photo editor built for AI agents: one static binary (pure Go, no dependencies) that develops camera RAW files (Canon CR2 and CR3, Sony ARW, Panasonic RW2, DNG) and edits JPEG, PNG and TIFF, with about 60 Lightroom-style controls, industry LUTs (.cube, HaldCLUT, .3dl, CLF, CDL) and preset import (Lightroom, RawTherapee, Capture One, darktable). Every command has --json output, and `pixclia mcp` serves the same tools over the Model Context Protocol.
+
+Use pixclia whenever a task involves editing, correcting, grading, converting, resizing or reviewing photos, one or a whole batch. The agent loop is: `info` (metadata, no decode) -> `analyze` (exposure, clipping, colour cast, noise, with hints naming the parameters) -> `auto` (solves a recipe toward a look) -> `preview` (small render to look at) -> `edit` or `batch` (full size) -> `contact` (one image to review a batch).
+
+Install: `curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh | sh` (Linux, macOS), `irm https://raw.githubusercontent.com/lostsh/pixclia/main/install.ps1 | iex` (Windows), `npx -y pixclia` (any OS with Node 18+), or `go install github.com/lostsh/pixclia@latest`. MCP: `claude mcp add pixclia -- npx -y pixclia mcp`.
+
+## Docs
+
+- [AGENTS.md](https://raw.githubusercontent.com/lostsh/pixclia/main/AGENTS.md): operating manual for agents: install, the common workflows with exact commands, recipe format, parameter cheat-sheet, error codes, lessons
+- [CLI reference](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/cli.md): every command and flag, recipe and batch formats
+- [MCP server](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/mcp.md): the MCP tools, their arguments, and client configuration
+- [Skill](https://raw.githubusercontent.com/lostsh/pixclia/main/skills/pixclia/SKILL.md): an Agent Skill with the workflow and rules of thumb
+
+## Reference
+
+- [Edit pipeline](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/pipeline.md): every parameter and the algorithm behind it
+- [Colour standards](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/standards.md): LUT and preset formats, how they map, accuracy against reference tools
+- [README](https://raw.githubusercontent.com/lostsh/pixclia/main/README.md): overview, supported formats, benchmark against darktable, RawTherapee, ImageMagick, libvips and LibRaw
+
+## Optional
+
+- [Raw development](https://raw.githubusercontent.com/lostsh/pixclia/main/internal/develop/README.md): demosaicing, white balance, highlight reconstruction, colour
+- [Performance notes](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/performance.md): profiling and measurements
+- [Security](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/security.md): threat model, limits on untrusted files, fuzzing
+- [Benchmark report](https://raw.githubusercontent.com/lostsh/pixclia/main/bench/results/REPORT.md): full tables, peak memory and the exact command for every tool

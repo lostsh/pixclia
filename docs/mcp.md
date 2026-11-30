@@ -7,23 +7,34 @@ run concurrently, so a ping is answered even while a long batch is running.
 
 ## Configure
 
-Claude Code:
+`npx -y pixclia mcp` runs the server on any machine with Node 18+: the npm package downloads the matching pixclia
+binary once (checked against the release checksums) and starts it. With pixclia installed, `pixclia mcp` does the same.
 
-```sh
-claude mcp add pixclia -- pixclia mcp
+Claude Code, as a plugin (MCP server plus the pixclia skill):
+
+```text
+/plugin install pixclia --marketplace lostsh/pixclia
 ```
 
-Claude Desktop (`claude_desktop_config.json`), or a project `.mcp.json`:
+or the MCP server alone:
+
+```sh
+claude mcp add pixclia -- npx -y pixclia mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`), a project `.mcp.json`, or any other MCP client:
 
 ```json
 {
   "mcpServers": {
-    "pixclia": { "command": "pixclia", "args": ["mcp"] }
+    "pixclia": { "command": "npx", "args": ["-y", "pixclia", "mcp"] }
   }
 }
 ```
 
-If `pixclia` is not on the `PATH` the client uses, give the full path, for example `~/go/bin/pixclia`.
+With pixclia installed, use `"command": "pixclia", "args": ["mcp"]` instead (give the full path if it is not on the
+`PATH` the client uses). The server is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.lostsh/pixclia`.
 
 ## Tools
 
