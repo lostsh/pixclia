@@ -1,6 +1,6 @@
 ---
 name: pixclia
-description: Edit, correct, grade, crop, straighten, resize, convert or batch-process photos locally with the pixclia CLI (or its MCP server). Use when asked to brighten or fix exposure, fix white balance or a colour cast, apply a look, LUT (.cube, HaldCLUT, .3dl, CLF) or Lightroom / RawTherapee / Capture One / darktable preset, crop to an aspect ratio, resize for web or social media, shrink a JPEG under a size limit, inspect photo metadata or raw files, measure a picture, make a contact sheet, or review a batch of edited pictures.
+description: Edit, correct, grade, crop, straighten, resize, convert or batch-process photos locally with pixclia (CLI or MCP server), including camera RAW files (CR2, CR3, ARW, RW2, DNG). Use when asked to develop a RAW, brighten or fix exposure, fix white balance or a colour cast, apply a look, LUT (.cube, HaldCLUT, .3dl, CLF) or Lightroom / RawTherapee / Capture One / darktable preset, crop to an aspect ratio, resize for web or social media, shrink a JPEG under a size limit, inspect photo metadata, measure a picture, make a contact sheet, or review a batch of edited pictures.
 ---
 
 # pixclia
@@ -9,7 +9,11 @@ pixclia is a local photo editor for agents. Run `pixclia COMMAND ... --json`. Re
 `{"error":{code,message,hint}}` on stderr with exit codes 2 (usage), 3 (invalid recipe), 4 (not found),
 5 (unsupported) and 6 (batch partly failed). The full manual is `AGENTS.md`; the reference is `docs/cli.md`.
 
-If `pixclia` is missing, install it with `go install github.com/lostsh/pixclia@latest`.
+When the pixclia MCP tools are available (`info`, `analyze`, `auto`, `edit`, `batch`, `preview`, `contact_sheet`, ...),
+call them; otherwise use the CLI. If `pixclia` is not installed, run it with `npx -y pixclia ...` (Node 18+), or install
+it: `curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh | sh` (Linux, macOS),
+`irm https://raw.githubusercontent.com/lostsh/pixclia/main/install.ps1 | iex` (Windows) or
+`go install github.com/lostsh/pixclia@latest`.
 
 ## Workflow
 
