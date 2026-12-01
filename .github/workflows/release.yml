@@ -39,14 +39,23 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      # npm 11.5+ also supports trusted publishing (OIDC): once it is set up
+      # on npmjs.com for this repository, the NPM_TOKEN secret is not needed.
+      - run: npm install -g npm@latest
       - name: Set the package version from the tag
         working-directory: npm
         run: |
           npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
           cp ../LICENSE .
-      - name: Publish
+      - name: Publish (skipped when this version is already on npm)
         working-directory: npm
-        run: npm publish --provenance --access public
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          if [ "$(npm view "pixclia@$v" version 2>/dev/null)" = "$v" ]; then
+            echo "pixclia@$v is already on npm"
+          else
+            npm publish --provenance --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
