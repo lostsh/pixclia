@@ -21,9 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RES = os.path.join(ROOT, "bench", "results")
 OUT = os.path.join(ROOT, "docs", "assets")
 
-TOOLS = ["pixclia", "libraw", "libvips", "imagemagick", "darktable", "rawtherapee"]
+TOOLS = ["pixclia", "rawpy", "libraw", "libvips", "imagemagick", "darktable", "rawtherapee"]
 NAMES = {"pixclia": "pixclia", "libraw": "LibRaw", "libvips": "libvips",
-         "imagemagick": "ImageMagick", "darktable": "darktable", "rawtherapee": "RawTherapee"}
+         "imagemagick": "ImageMagick", "darktable": "darktable", "rawtherapee": "RawTherapee",
+         "rawpy": "rawpy"}
 FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 

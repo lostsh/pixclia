@@ -17,7 +17,7 @@ Install: `curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/insta
 
 - [Edit pipeline](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/pipeline.md): every parameter and the algorithm behind it
 - [Colour standards](https://raw.githubusercontent.com/lostsh/pixclia/main/docs/standards.md): LUT and preset formats, how they map, accuracy against reference tools
-- [README](https://raw.githubusercontent.com/lostsh/pixclia/main/README.md): overview, supported formats, benchmark against darktable, RawTherapee, ImageMagick, libvips and LibRaw
+- [README](https://raw.githubusercontent.com/lostsh/pixclia/main/README.md): overview, supported formats, benchmark against darktable, RawTherapee, ImageMagick, libvips, LibRaw and rawpy
 
 ## Optional
 

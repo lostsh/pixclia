@@ -1,6 +1,6 @@
 # pixclia
 
-<p align="center"><img src="docs/assets/hero.svg" alt="pixclia: 2.7–3.7× faster RAW to JPEG than the next-fastest tool, 5 ms RAW metadata, 129 ms RAW preview, 20 photos reviewed in one contact sheet" width="100%"></p>
+<p align="center"><img src="docs/assets/hero.svg" alt="pixclia: 1.3–1.9× faster RAW to JPEG than the next-fastest tool (rawpy), 5 ms RAW metadata, 129 ms RAW preview, 20 photos reviewed in one contact sheet" width="100%"></p>
 
 **A fast, offline photo editor built for AI agents.** Point it at a camera raw
 file or a JPEG, give it a recipe, and get the edited picture back, one photo or
@@ -97,19 +97,19 @@ agent can check in a single look:
 What each tool gives an AI agent out of the box (as benchmarked; "—" means
 not available without writing your own glue):
 
-| | pixclia | darktable-cli | RawTherapee-cli | ImageMagick | libvips | LibRaw |
-|---|---|---|---|---|---|---|
-| Structured output (JSON) for every command | **yes** | — | — | `identify` only (`json:`) | — | — |
-| Machine-readable errors and exit codes | **yes** | — | — | — | — | — |
-| MCP server (tools for Claude and other clients) | **built in** | — | — | — | — | — |
-| Measurements to decide an edit (exposure, cast, clipping, noise) | **`analyze`, with hints** | — | — | `identify -verbose` stats | `stats` | — |
-| Solve settings toward a target look | **`auto`** | GUI only | GUI only | — | — | — |
-| One review image for a batch | **`contact`** | — | — | `montage` | `arrayjoin` | — |
-| Edit as one replayable JSON recipe | **yes** | XMP sidecar | `.pp3` profile | command line | code | — |
-| Reads CR2, CR3, ARW, RW2, DNG | **yes** | yes (not iPhone ProRAW) | yes | yes (via LibRaw) | no (8.14) | yes |
-| Imports Lightroom, RawTherapee, Capture One, darktable presets | **all four** | darktable (+ Lightroom XMP in the GUI) | RawTherapee | — | — | — |
-| Industry LUTs (.cube, .3dl, CLF, CDL, .spi3d, HaldCLUT) | **all** | .cube, .3dl, HaldCLUT | HaldCLUT | .cube, HaldCLUT | — | — |
-| Install | **one static binary** | AppImage / packages | AppImage / packages | packages | packages | library + tools |
+| | pixclia | darktable-cli | RawTherapee-cli | ImageMagick | libvips | LibRaw | rawpy |
+|---|---|---|---|---|---|---|---|
+| Structured output (JSON) for every command | **yes** | — | — | `identify` only (`json:`) | — | — | Python objects |
+| Machine-readable errors and exit codes | **yes** | — | — | — | — | — | Python exceptions |
+| MCP server (tools for Claude and other clients) | **built in** | — | — | — | — | — | — |
+| Measurements to decide an edit (exposure, cast, clipping, noise) | **`analyze`, with hints** | — | — | `identify -verbose` stats | `stats` | — | — |
+| Solve settings toward a target look | **`auto`** | GUI only | GUI only | — | — | — | — |
+| One review image for a batch | **`contact`** | — | — | `montage` | `arrayjoin` | — | — |
+| Edit as one replayable JSON recipe | **yes** | XMP sidecar | `.pp3` profile | command line | code | — | code |
+| Reads CR2, CR3, ARW, RW2, DNG | **yes** | yes (not iPhone ProRAW) | yes | yes (via LibRaw) | no (8.14) | yes | yes |
+| Imports Lightroom, RawTherapee, Capture One, darktable presets | **all four** | darktable (+ Lightroom XMP in the GUI) | RawTherapee | — | — | — | — |
+| Industry LUTs (.cube, .3dl, CLF, CDL, .spi3d, HaldCLUT) | **all** | .cube, .3dl, HaldCLUT | HaldCLUT | .cube, HaldCLUT | — | — | — |
+| Install | **one static binary** | AppImage / packages | AppImage / packages | packages | packages | library + tools | Python + `pip` |
 
 ## Parallel by design
 
@@ -160,35 +160,42 @@ sharded across machines and give identical pixels.
 
 ## Benchmark
 
-<p align="center"><img src="docs/assets/speedup-matrix.svg" alt="Speed-up of pixclia over each tool for 15 tasks; every cell is above 1×, from 1.2× (libvips batch) to 58× (RawTherapee preview)" width="92%"></p>
+<p align="center"><img src="docs/assets/speedup-matrix.svg" alt="Speed-up of pixclia over each tool for 15 tasks; every cell is above 1×, from 1.1× (rawpy, CR3 preview) to 61× (RawTherapee preview)" width="92%"></p>
 
 Measured with [`bench/run.sh`](bench/README.md) on an 8-core Intel Core Ultra 7
 258V laptop (30 GB, Linux), idle, against **darktable 5.6.2, RawTherapee 5.13,
-ImageMagick 7.1.2, libvips 8.14 and LibRaw 0.22.3**. Each cell is the mean wall
+ImageMagick 7.1.2, libvips 8.14, LibRaw 0.22.3 and rawpy 0.28** (LibRaw for
+Python). Each cell is the mean wall
 time of the whole command (process start to file written), hyperfine with warm-up.
 Full tables, peak memory, contact sheets and every command are in
 [`bench/results/REPORT.md`](bench/results/REPORT.md).
 
-| task | pixclia | LibRaw¹ | libvips | ImageMagick | darktable | RawTherapee |
-|---|---:|---:|---:|---:|---:|---:|
-| RAW → full-size JPEG, Sony ARW 24 MP | **1.11 s** | 3.10 s | n/a | 4.61 s | 4.52 s | 8.84 s |
-| RAW → full-size JPEG, Canon CR3 20 MP | **0.94 s** | 2.63 s | n/a | 3.43 s | 3.75 s | 5.80 s |
-| RAW → full-size JPEG, Canon CR2 30 MP | **1.52 s** | 4.63 s | n/a | 6.38 s | 5.08 s | 13.39 s |
-| RAW → full-size JPEG, DNG 24 MP | **1.33 s** | 3.61 s | n/a | 4.75 s | 4.66 s | 10.55 s |
-| RAW → full-size JPEG, Panasonic GX80 16 MP | **0.76 s** | 2.27 s | n/a | 2.96 s | 3.51 s | 5.44 s |
-| RAW → 1024 px preview, Sony ARW | **0.13 s** | 0.59 s | n/a | 3.69 s | 2.32 s | 7.34 s |
-| RAW → 1024 px preview, Canon CR3 | **0.53 s** | 0.69 s | n/a | 3.09 s | 2.12 s | 4.78 s |
-| 24 MP JPEG + 33³ `.cube` LUT | **1.23 s** | | n/a | 13.12 s | 3.98 s | 3.98 s² |
-| 24 MP JPEG, edit + resize to 2048 px | **0.56 s** | | 0.94 s | 1.56 s | 3.38 s | 2.26 s |
-| batch of 20 × 24 MP JPEGs, edit + resize | **4.27 s** | | 5.13 s | 9.79 s | 30.80 s | 31.63 s |
-| batch of 20 × 24 MP JPEGs, edit at full size | **10.61 s** | | 18.85 s | 40.72 s | 43.88 s | 51.52 s |
+| task | pixclia | rawpy³ | LibRaw¹ | libvips | ImageMagick | darktable | RawTherapee |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RAW → full-size JPEG, Sony ARW 24 MP | **1.06 s** | 1.41 s | 2.95 s | n/a | 4.61 s | 4.52 s | 8.84 s |
+| RAW → full-size JPEG, Canon CR3 20 MP | **0.86 s** | 1.14 s | 2.59 s | n/a | 3.43 s | 3.75 s | 5.80 s |
+| RAW → full-size JPEG, Canon CR2 30 MP | **1.51 s** | 2.57 s | 4.44 s | n/a | 6.38 s | 5.08 s | 13.39 s |
+| RAW → full-size JPEG, DNG 24 MP | **1.29 s** | 1.91 s | 3.90 s | n/a | 4.75 s | 4.66 s | 10.55 s |
+| RAW → full-size JPEG, Panasonic GX80 16 MP | **0.68 s** | 1.27 s | 2.25 s | n/a | 2.96 s | 3.51 s | 5.44 s |
+| RAW → 1024 px preview, Sony ARW | **0.12 s** | 0.75 s | 0.57 s | n/a | 3.69 s | 2.32 s | 7.34 s |
+| RAW → 1024 px preview, Canon CR3 | **0.50 s** | 0.55 s | 0.65 s | n/a | 3.09 s | 2.12 s | 4.78 s |
+| 24 MP JPEG + 33³ `.cube` LUT | **1.23 s** | n/a | | n/a | 13.12 s | 3.98 s | 3.98 s² |
+| 24 MP JPEG, edit + resize to 2048 px | **0.56 s** | n/a | | 0.94 s | 1.56 s | 3.38 s | 2.26 s |
+| batch of 20 × 24 MP JPEGs, edit + resize | **4.27 s** | n/a | | 5.13 s | 9.79 s | 30.80 s | 31.63 s |
+| batch of 20 × 24 MP JPEGs, edit at full size | **10.61 s** | n/a | | 18.85 s | 40.72 s | 43.88 s | 51.52 s |
 
 ¹ `dcraw_emu` (AHD demosaic, single-threaded) piped to vips for the JPEG
 encode; preview with `-h` half-size decode. ² RawTherapee cannot read `.cube`,
-so it uses the equivalent HaldCLUT.
+so it uses the equivalent HaldCLUT. ³ A Python script
+([`bench/lib/rawpy_dev.py`](bench/lib/rawpy_dev.py)): rawpy `postprocess`
+(LibRaw defaults, camera white balance) and Pillow for the JPEG; preview with
+half-size develop and a Lanczos resize. Its times include starting Python
+(about 0.15 s). rawpy develops raw files only. The RAW rows of pixclia, rawpy and
+LibRaw were measured together, the other rows two days earlier on the same
+idle machine.
 
-All 20 raw samples (5 formats, 15 bodies) open in pixclia, RawTherapee,
-ImageMagick and LibRaw; darktable fails on the iPhone ProRAW DNG.
+All 20 raw samples (5 formats, 15 bodies) open in pixclia, rawpy,
+RawTherapee, ImageMagick and LibRaw; darktable fails on the iPhone ProRAW DNG.
 
 What the table does not show, so you can judge it fairly:
 
@@ -196,7 +203,7 @@ What the table does not show, so you can judge it fairly:
   tone curve, colour), so T1 compares speed, not output. Compare the looks in
   the contact sheets.
 * **Memory.** pixclia trades memory for speed: about 0.5–0.8 GB for one 24 MP
-  raw or JPEG, and up to 7.4 GB for the full-size 20-image batch (it keeps
+  raw or JPEG (rawpy uses about 0.34 GB for the same 24 MP raw), and up to 7.4 GB for the full-size 20-image batch (it keeps
   several images in flight; libvips streams and stays under 100 MB per
   process). Reducing the peak is the next performance task
   (see [docs/performance.md](docs/performance.md)).
@@ -209,7 +216,7 @@ What the table does not show, so you can judge it fairly:
 <p align="center"><img src="docs/assets/bench-raw.svg" alt="RAW to full-size JPEG times per format and tool" width="100%"></p>
 <p align="center"><img src="docs/assets/bench-preview.svg" alt="RAW to 1024 px preview times per format and tool" width="100%"></p>
 <p align="center"><img src="docs/assets/bench-jpeg.svg" alt="JPEG LUT, edit and batch times per tool" width="100%"></p>
-<p align="center"><img src="docs/assets/memory-vs-time.svg" alt="Time against peak memory for a 24 MP Sony ARW: pixclia 1.11 s and 651 MB; LibRaw 3.10 s and 249 MB; ImageMagick 4.61 s and 675 MB; darktable 4.52 s and 1039 MB; RawTherapee 8.84 s and 1185 MB" width="80%"></p>
+<p align="center"><img src="docs/assets/memory-vs-time.svg" alt="Time against peak memory for a 24 MP Sony ARW: pixclia 1.06 s and 650 MB; rawpy 1.41 s and 340 MB; LibRaw 2.95 s and 249 MB; ImageMagick 4.61 s and 675 MB; darktable 4.52 s and 1039 MB; RawTherapee 8.84 s and 1185 MB" width="80%"></p>
 
 The charts are generated from the result files by `bench/viz/make.py`
 (`bench/viz/measure.sh` records the scaling and agent-loop numbers).
