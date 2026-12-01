@@ -18,7 +18,7 @@ try() { # name outfile cmd...
 	valid "$o" && printf '✓' || printf '✗'
 }
 
-printf 'sample\tformat\tpixclia\tdarktable\trawtherapee\timagemagick\tlibraw\n' >"$out"
+printf 'sample\tformat\tpixclia\tdarktable\trawtherapee\timagemagick\tlibraw\trawpy\n' >"$out"
 for f in "$samples"/*; do
 	[[ -f $f ]] || continue
 	n=$(basename "$f")
@@ -31,5 +31,6 @@ for f in "$samples"/*; do
 	rt=$(try rawtherapee "$tmp/rt.jpg" rawtherapee-cli -q -Y -o "$tmp/rt.jpg" -d -p "$B/profiles/rt-t2-preview.pp3" -c "$f")
 	im=$(try imagemagick "$tmp/im.jpg" magick "$f" -resize 512x512 "$tmp/im.jpg")
 	lr=$(try libraw "$tmp/lr.jpg" bash -c 'dcraw_emu -h -w -Z - "$1" | vips thumbnail_source "[descriptor=0]" "$2" 512' _ "$f" "$tmp/lr.jpg")
-	printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$n" "$ext" "$px" "$dt" "$rt" "$im" "$lr" >>"$out"
+	rp=$(try rawpy "$tmp/rp.jpg" rawpy-dev preview "$f" "$tmp/rp.jpg")
+	printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$n" "$ext" "$px" "$dt" "$rt" "$im" "$lr" "$rp" >>"$out"
 done

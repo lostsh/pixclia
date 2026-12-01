@@ -24,6 +24,9 @@ DT_VERSION=${DT_VERSION:-5.6.2}
 RT_VERSION=${RT_VERSION:-5.13}
 IM_VERSION=${IM_VERSION:-7.1.2-36}
 PYVIPS_VERSION=${PYVIPS_VERSION:-3.2.0}
+RAWPY_VERSION=${RAWPY_VERSION:-0.28.0}
+PILLOW_VERSION=${PILLOW_VERSION:-13.0.0}
+RAWPY_ENV=$TOOLS/rawpy-$RAWPY_VERSION
 LIBRAW_DIR=${LIBRAW_DIR:-/usr/local}
 CHECK_ONLY=0
 [[ ${1:-} == --check ]] && CHECK_ONLY=1
@@ -130,6 +133,18 @@ if [[ $CHECK_ONLY == 0 ]]; then
 		rm -rf "$TOOLS/pyvips.tmp"
 		echo "$PYVIPS_VERSION" >"$TOOLS/pyvips/VERSION"
 	fi
+
+	# rawpy: Python bindings to LibRaw (its wheels bundle their own LibRaw),
+	# with Pillow for the JPEG, in a private virtual environment per version.
+	if [[ ! -x $RAWPY_ENV/bin/python ]]; then
+		if command -v uv >/dev/null 2>&1; then
+			uv venv -q "$RAWPY_ENV"
+			uv pip install -q --python "$RAWPY_ENV/bin/python" "rawpy==$RAWPY_VERSION" "pillow==$PILLOW_VERSION" numpy
+		else
+			python3 -m venv "$RAWPY_ENV"
+			"$RAWPY_ENV/bin/pip" install -q "rawpy==$RAWPY_VERSION" "pillow==$PILLOW_VERSION" numpy
+		fi
+	fi
 fi
 
 # --- wrappers: stable entry points used by tasks.tsv -----------------------
@@ -168,6 +183,10 @@ cat >"$TOOLS/bin/vips-edit" <<EOF
 export PYTHONPATH="$TOOLS/pyvips\${PYTHONPATH:+:\$PYTHONPATH}"
 exec python3 -I -c 'import sys; sys.path.insert(0, "$TOOLS/pyvips"); sys.argv = sys.argv[1:]; exec(open(sys.argv[0]).read())' "$BENCH/lib/vips_edit.py" "\$@"
 EOF
+cat >"$TOOLS/bin/rawpy-dev" <<EOF
+#!/usr/bin/env bash
+exec "$RAWPY_ENV/bin/python" -I "$BENCH/lib/rawpy_dev.py" "\$@"
+EOF
 chmod +x "$TOOLS/bin/"*
 
 # --- verify + record versions ----------------------------------------------
@@ -191,6 +210,8 @@ pv=$(cat "$TOOLS/pyvips/VERSION" 2>/dev/null || true)
 lrv=$(strings "$LIBRAW_DIR/lib/libraw_r.so"* 2>/dev/null | grep -m1 -E '^0\.[0-9]+\.[0-9]+' || true)
 [[ -z $lrv ]] && lrv=$(ls "$LIBRAW_DIR/lib" 2>/dev/null | sed -n 's/libraw_r\.so\.\([0-9.]*\)$/\1/p' | head -1)
 [[ -x $LIBRAW_DIR/bin/dcraw_emu ]] && rec libraw "${lrv:-0.22.3}" "$LIBRAW_DIR" || rec libraw MISSING "$LIBRAW_DIR"
+rpv=$("$RAWPY_ENV/bin/python" -I -c 'import rawpy, PIL; print(rawpy.__version__, "(LibRaw", ".".join(map(str, rawpy.libraw_version)) + ", Pillow", PIL.__version__ + ")")' 2>/dev/null || true)
+[[ -n $rpv ]] && rec rawpy "$rpv" "PyPI wheels in a virtual environment" || rec rawpy MISSING "run bench/setup.sh"
 rec hyperfine "$(hyperfine --version | awk '{print $2}')" apt
 rec parallel "$(parallel --version 2>/dev/null | head -1 | awk '{print $3}')" apt
 log "versions written to $V"

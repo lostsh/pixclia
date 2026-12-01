@@ -52,7 +52,7 @@ var taskInfo = []struct{ id, title, desc string }{
 
 var toolColor = map[string]string{
 	"pixclia": "#2f6fdf", "imagemagick": "#d9822b", "libvips": "#3a9e6b",
-	"darktable": "#8a5cc7", "rawtherapee": "#c94b4b", "libraw": "#7a7a7a",
+	"darktable": "#8a5cc7", "rawtherapee": "#c94b4b", "libraw": "#7a7a7a", "rawpy": "#3f8f6f",
 }
 
 func main() {
@@ -239,7 +239,7 @@ func writeTable(b *strings.Builder, rows []*meta) {
 }
 
 func writeSummary(b *strings.Builder, ms []*meta) {
-	tools := []string{"pixclia", "imagemagick", "libvips", "darktable", "rawtherapee", "libraw"}
+	tools := []string{"pixclia", "imagemagick", "libvips", "darktable", "rawtherapee", "libraw", "rawpy"}
 	fmt.Fprintf(b, "| task / case |")
 	for _, t := range tools {
 		fmt.Fprintf(b, " %s |", t)

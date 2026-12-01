@@ -1,7 +1,7 @@
 # pixclia benchmark harness
 
 Compares pixclia with **darktable-cli, rawtherapee-cli, ImageMagick 7, libvips
-and LibRaw** on equivalent tasks. One command:
+and LibRaw** (plus **rawpy**, LibRaw for Python) on equivalent tasks. One command:
 
 ```sh
 bench/run.sh                      # setup → support matrix → T1..T6 → results/REPORT.md
@@ -51,6 +51,10 @@ fetch with `scripts/fetch-samples.sh`), `RUNS` (default 5), `RUNS_RAW` (3),
 * **libvips** 8.14 from apt (CLI) + **pyvips** (pure-Python ABI mode, from PyPI
   sdist, needs apt `python3-cffi`) for multi-op pipelines.
 * **LibRaw** 0.22.3 tools (`dcraw_emu`, `unprocessed_raw`) from a LibRaw build in `LIBRAW_DIR` (default `/usr/local`).
+* **rawpy** 0.28.0 (Python bindings to LibRaw; its wheels bundle LibRaw 0.22.2) with
+  Pillow 13.0.0, from PyPI, in a virtual environment under `.tools/`. It is what a
+  Python script or agent would use to develop raw files; `lib/rawpy_dev.py` is the
+  whole script.
 * `hyperfine`, GNU `time`, GNU `parallel` from apt.
 
 ## Tasks
@@ -132,6 +136,9 @@ ARW (6024×4024) and the iPhone 12 Pro DNG (3024×4032).
   efficient user writes); darktable (`--hq true`) and RT process at full size
   then downscale. That is a real implementation advantage, kept on purpose and
   noted here.
+* **rawpy** timings include starting Python and importing rawpy, NumPy and
+  Pillow (about 0.15 s), as running a script does. rawpy only develops raw
+  files, so it is n/a for the JPEG tasks (T3 to T5).
 * **T6**: LibRaw `unprocessed_raw` writes a 16-bit PGM (the write is included);
   pixclia's decode-only command is a placeholder (`pending`).
 * darktable has no CPU/OpenCL choice to make here (no GPU in the container).

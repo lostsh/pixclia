@@ -247,7 +247,7 @@ input_for() {
 
 WANT_TASKS=" $* "
 [[ -z ${*:-} ]] && WANT_TASKS=" support T1 T2 T3 T4 T4n T5 T5n T6 "
-WANT_TOOLS=" ${ONLY_TOOLS:-pixclia imagemagick libvips darktable rawtherapee libraw} "
+WANT_TOOLS=" ${ONLY_TOOLS:-pixclia imagemagick libvips darktable rawtherapee libraw rawpy} "
 
 if [[ $WANT_TASKS == *" support "* ]]; then
 	log "raw support matrix (all samples x all raw tools)"
@@ -267,7 +267,7 @@ done <"$B/tasks.tsv"
 for task in T1 T3 T4n; do
 	for c in $(cases_for "$task"); do
 		args=()
-		for tool in pixclia darktable rawtherapee imagemagick libraw libvips; do
+		for tool in pixclia darktable rawtherapee imagemagick libraw rawpy libvips; do
 			f=$R/raw/$task/$c/$tool/out.jpg
 			[[ -s $f ]] && args+=(-label "$tool" "$f")
 		done
