@@ -12,13 +12,6 @@ internal/raw/crx.go
   Copyright (C) 2019 Alex Tutubalin, LibRaw LLC.
   Used under LibRaw's CDDL-1.0 option.
 
-internal/raw/panasonic_c8.go
-  Panasonic RW2 RawFormat 8 decoder, ported to Go from LibRaw 0.22.3
-  (src/decoders/pana8.cpp and the RawFormat 8 tag parsing in
-  src/metadata/tiff.cpp), https://github.com/LibRaw/LibRaw.
-  Copyright (C) 2022 Alex Tutubalin, LibRaw LLC.
-  Used under LibRaw's CDDL-1.0 option.
-
 internal/develop/cameras_cddl.go
   Camera colour matrices (XYZ D65 -> camera, from Adobe DNG Converter, as
   collected in LibRaw's adobe_coeff table, src/tables/colordata.cpp) and

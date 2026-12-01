@@ -50,10 +50,11 @@ func rawSeeds() [][]byte {
 	// ARW: uncompressed, ARW2 and lossless JPEG tiles.
 	seeds = append(seeds, arwSeed(1, rng), arwSeed(sonyCompressionARW2, rng), arwSeed(7, rng))
 
-	// RW2: RawFormat 4, 5, 7.
+	// RW2: RawFormat 4, 5, 7 and 8.
 	for _, f := range []int{4, 5, 7} {
 		seeds = append(seeds, rw2Seed(f, rng))
 	}
+	seeds = append(seeds, panaC8Seeds()...)
 	return seeds
 }
 
