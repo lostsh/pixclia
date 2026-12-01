@@ -65,7 +65,20 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 echo "Downloading $archive ($version)..." >&2
-fetch "$base/$archive" "$tmp/$archive" || fail "download failed: $base/$archive"
+if ! fetch "$base/$archive" "$tmp/$archive" 2>/dev/null; then
+	# Releases before v0.1.1 put the version in the archive name
+	# (pixclia_0.1.0_linux_amd64.tar.gz). Find the release's version (for
+	# "latest", from the redirect to its tag) and try that name.
+	tag="$version"
+	if [ "$tag" = latest ] && [ -z "${PIXCLIA_DOWNLOAD_URL:-}" ] && command -v curl >/dev/null 2>&1; then
+		tag=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest" | sed 's#.*/tag/##')
+	fi
+	case "$tag" in
+	v[0-9]*) archive="pixclia_${tag#v}_${os}_${arch}.tar.gz" ;;
+	*) fail "download failed: $base/$archive" ;;
+	esac
+	fetch "$base/$archive" "$tmp/$archive" || fail "download failed: $base/$archive"
+fi
 fetch "$base/checksums.txt" "$tmp/checksums.txt" || fail "download failed: $base/checksums.txt"
 
 want=$(awk -v f="$archive" '$2 == f { print $1 }' "$tmp/checksums.txt")

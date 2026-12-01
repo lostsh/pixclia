@@ -34,7 +34,22 @@ $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("pixclia-" + [System.Guid]::
 New-Item -ItemType Directory -Path $tmp | Out-Null
 try {
     Write-Host "Downloading $archive ($version)..."
-    Invoke-WebRequest -UseBasicParsing "$base/$archive" -OutFile (Join-Path $tmp $archive)
+    try {
+        Invoke-WebRequest -UseBasicParsing "$base/$archive" -OutFile (Join-Path $tmp $archive)
+    } catch {
+        # Releases before v0.1.1 put the version in the archive name
+        # (pixclia_0.1.0_windows_amd64.zip). Find the release's version (for
+        # "latest", from the redirect to its tag) and try that name.
+        $tag = $version
+        if ($tag -eq 'latest' -and -not $env:PIXCLIA_DOWNLOAD_URL) {
+            $r = Invoke-WebRequest -UseBasicParsing -Method Head "https://github.com/$repo/releases/latest"
+            $uri = if ($r.BaseResponse.ResponseUri) { $r.BaseResponse.ResponseUri } else { $r.BaseResponse.RequestMessage.RequestUri }
+            $tag = ($uri.AbsoluteUri -split '/tag/')[-1]
+        }
+        if ($tag -notmatch '^v[0-9]') { throw }
+        $archive = "pixclia_$($tag.Substring(1))_windows_$arch.zip"
+        Invoke-WebRequest -UseBasicParsing "$base/$archive" -OutFile (Join-Path $tmp $archive)
+    }
     Invoke-WebRequest -UseBasicParsing "$base/checksums.txt" -OutFile (Join-Path $tmp 'checksums.txt')
 
     $line = Get-Content (Join-Path $tmp 'checksums.txt') | Where-Object { ($_ -split '\s+')[1] -eq $archive }
