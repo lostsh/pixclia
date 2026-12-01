@@ -5,13 +5,6 @@ Files derived from third-party code keep their own licence and are listed
 here. Files under CDDL-1.0 stay under CDDL-1.0 (a file-level licence; the
 full text is in LICENSE.CDDL); the rest of the project is MIT.
 
-internal/raw/crx.go
-  Canon CRX (CR3) decoder, a Go port of src/decoders/crx.cpp from
-  LibRaw 0.22.3, https://github.com/LibRaw/LibRaw.
-  Copyright (C) 2018-2019 Alexey Danilchenko,
-  Copyright (C) 2019 Alex Tutubalin, LibRaw LLC.
-  Used under LibRaw's CDDL-1.0 option.
-
 internal/develop/cameras_cddl.go
   Camera colour matrices (XYZ D65 -> camera, from Adobe DNG Converter, as
   collected in LibRaw's adobe_coeff table, src/tables/colordata.cpp) and

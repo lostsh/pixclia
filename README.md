@@ -253,9 +253,9 @@ are strict.
 
 ## Licence
 
-MIT (see [LICENSE](LICENSE)). Two files are ported from LibRaw and stay
-under LibRaw's CDDL-1.0 option, a file-level licence: the Canon CRX codec and
-the camera colour-matrix table. Two JPEG
-files are adapted from Go's BSD-licensed `image/jpeg`. All of them are listed
-in [NOTICE](NOTICE). Test assets keep their own open licences (see
+MIT (see [LICENSE](LICENSE)). One file, the camera colour-matrix table, comes
+from LibRaw and stays under LibRaw's CDDL-1.0 option, a file-level licence.
+The raw decoders are MIT, including the Canon CRX and Panasonic RawFormat 8
+codecs, written from format descriptions. Two JPEG files are adapted from Go's
+BSD-licensed `image/jpeg`. All of them are listed in [NOTICE](NOTICE). Test assets keep their own open licences (see
 [`standards/README.md`](standards/README.md)).
