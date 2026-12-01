@@ -85,7 +85,19 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.lostsh%2Fpixclia/versions/$v")
           if [ "$code" = 200 ]; then
             echo "io.github.lostsh/pixclia $v is already in the MCP Registry"
-          else
-            ./mcp-publisher login github-oidc
-            ./mcp-publisher publish
+            exit 0
           fi
+          # The registry checks that the npm version exists, and a version
+          # npm has just accepted takes a moment to be served: wait for it.
+          for i in $(seq 60); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/pixclia/$v")" = 200 ] && break
+            echo "waiting for pixclia@$v on npm ($i)"
+            sleep 10
+          done
+          ./mcp-publisher login github-oidc
+          for i in 1 2 3 4 5; do
+            ./mcp-publisher publish && exit 0
+            echo "publish attempt $i failed; retrying in 30 s"
+            sleep 30
+          done
+          exit 1
