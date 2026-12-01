@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30T09:27:51Z",
+  "date": "2026-12-01T11:07:01Z",
   "cpu": "Intel(R) Core(TM) Ultra 7 258V",
   "cpus": 8,
   "ram_gb": 30.8,
   "os": "Debian GNU/Linux 12 (bookworm)",
   "kernel": "7.3.0",
   "go": "go1.27.4",
-  "loadavg_start": "2.27 6.50 10.08",
-  "pixclia": "v0.1.0",
+  "loadavg_start": "0.93 1.32 1.18",
+  "pixclia": "679f703",
   "runs": {"jpeg": 5, "raw": 3, "batch": 2, "warmup": 1}
 }

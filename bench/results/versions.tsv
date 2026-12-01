@@ -5,6 +5,7 @@ imagemagick6	6.9.11-60 Q16 x86_64 2021-01-25	Debian apt
 libvips	vips-8.14.1	Debian apt libvips-tools
 pyvips	3.2.0	ABI mode over apt libvips
 libraw	0.22.3-Release	/usr/local
+rawpy	0.28.0 (LibRaw 0.22.2, Pillow 13.0.0)	PyPI wheels in a virtual environment
 hyperfine	1.15.0	apt
 parallel	20221122	apt
-pixclia	v0.1.0	built from source
+pixclia	679f703	built from source

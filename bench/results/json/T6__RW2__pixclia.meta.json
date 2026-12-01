@@ -1,1 +1,1 @@
-{"task":"T6","case":"RW2","tool":"pixclia","version":"v0.1.0","notes":"no decode-only command; raw decode is timed inside T1","command":"\"$PIXCLIA\" rawdecode \"$IN\" \"$OUT\"","input":"bench/.work/inputs/RW2.RW2","runs":3,"status":"n/a"}
+{"task":"T6","case":"RW2","tool":"pixclia","version":"679f703","notes":"no decode-only command; raw decode is timed inside T1","command":"\"$PIXCLIA\" rawdecode \"$IN\" \"$OUT\"","input":"bench/.work/inputs/RW2.RW2","runs":3,"status":"n/a"}
