@@ -136,6 +136,7 @@ type solver struct {
 	style   map[string]json.RawMessage
 	v       map[string]float64
 	skin    []int
+	neutral []int // fixed neutral pixels of src (see NeutralIndex)
 	renders int
 }
 
@@ -185,6 +186,9 @@ func (s *solver) measure(v map[string]float64) (Measure, error) {
 	}
 	s.renders++
 	m := Measure{Frame: MeasureFrame(out)}
+	if s.neutral != nil {
+		m.Frame.A, m.Frame.B = MeasureNeutral(out, s.neutral)
+	}
 	if s.skin != nil {
 		sk := MeasureSkin(out, s.skin)
 		m.Skin = &sk
@@ -275,6 +279,7 @@ func Auto(img *raster.Image, opt AutoOptions) (*AutoResult, error) {
 		proxy = geom.Fit(img, autoProxyDim, "")
 	}
 	s := &solver{src: proxy, style: style, v: map[string]float64{}}
+	s.neutral = NeutralIndex(ToRGBA(proxy))
 	rgba := ToRGBA(img)
 	var fullSkin []int
 	res := &AutoResult{Look: name, Targets: T, LimitsHit: []string{}}
@@ -363,13 +368,15 @@ func Auto(img *raster.Image, opt AutoOptions) (*AutoResult, error) {
 	}
 	// Second round for what interacts: white balance, skin, exposure.
 	for _, st := range steps {
-		if slices.Contains([]string{"temp", "tint", "skinHue", "skinSat", "exposure"}, st.name) {
+		// Highlights too: whites and blacks, solved after them, can push
+		// highlights back into clipping.
+		if slices.Contains([]string{"temp", "tint", "highlights", "skinHue", "skinSat", "exposure"}, st.name) {
 			if err := run(st); err != nil {
 				return nil, err
 			}
 		}
 	}
-	s.src, s.skin = img, fullSkin
+	s.src, s.skin, s.neutral = img, fullSkin, NeutralIndex(rgba)
 	after, err := s.measure(s.v)
 	if err != nil {
 		return nil, err

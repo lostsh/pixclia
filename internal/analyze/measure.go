@@ -78,11 +78,6 @@ func MeasureFrame(img *image.RGBA) Frame {
 	w, h := img.Rect.Dx(), img.Rect.Dy()
 	n := w * h
 	var hist [1024]int
-	type cand struct {
-		s       float64
-		r, g, b uint8
-	}
-	cands := make([]cand, 0, n/4)
 	clip := 0
 	for i := 0; i < n; i++ {
 		p := img.Pix[4*i : 4*i+3]
@@ -91,14 +86,6 @@ func MeasureFrame(img *image.RGBA) Frame {
 		hist[min(int(l*1023+0.5), 1023)]++
 		if max(r, g, b) >= 250 {
 			clip++
-		}
-		if l > 0.15 && l < 0.9 && i%2 == 0 {
-			mx, mn := max(r, g, b), min(r, g, b)
-			s := 0.0
-			if mx > 0 {
-				s = float64(mx-mn) / float64(mx)
-			}
-			cands = append(cands, cand{s, r, g, b})
 		}
 	}
 	pct := func(p float64) float64 {
@@ -114,10 +101,41 @@ func MeasureFrame(img *image.RGBA) Frame {
 	}
 	f := Frame{P01: pct(0.01), P50: pct(0.5), P99: pct(0.99), Clip: float64(clip) / float64(max(n, 1))}
 	f.Spread = pct(0.95) - pct(0.05)
+	f.A, f.B = MeasureNeutral(img, NeutralIndex(img))
+	return f
+}
+
+// NeutralIndex returns the pixel indices of the image's neutrals: the
+// least saturated quarter of the midtones (every other pixel, luma
+// 0.15..0.9). The colour cast is measured on them.
+//
+// The auto solver selects them once, on the original picture, and then
+// measures the same pixels in every candidate render. Selecting them
+// again on each render would let the set follow the correction (warming
+// a picture makes other pixels the least saturated) and drive the white
+// balance too far.
+func NeutralIndex(img *image.RGBA) []int {
+	n := img.Rect.Dx() * img.Rect.Dy()
+	type cand struct {
+		s float64
+		i int
+	}
+	cands := make([]cand, 0, n/4)
+	for i := 0; i < n; i += 2 {
+		p := img.Pix[4*i : 4*i+3]
+		r, g, b := p[0], p[1], p[2]
+		if l := luma8(r, g, b); l > 0.15 && l < 0.9 {
+			mx, mn := max(r, g, b), min(r, g, b)
+			s := 0.0
+			if mx > 0 {
+				s = float64(mx-mn) / float64(mx)
+			}
+			cands = append(cands, cand{s, i})
+		}
+	}
 	// The least saturated quarter, selected with a counting pass over
-	// quantised saturation instead of a sort: this runs once per solver
-	// render, and a sort dominated the solver's time. Ties keep pixel
-	// order, like a stable sort.
+	// quantised saturation instead of a sort. Ties keep pixel order, like
+	// a stable sort.
 	const nb = 1024
 	var cnt [nb]int
 	bucket := func(s float64) int { return min(int(s*(nb-1)+0.5), nb-1) }
@@ -131,8 +149,7 @@ func MeasureFrame(img *image.RGBA) Frame {
 		thr++
 	}
 	takeAtThr := m - below
-	var sa, sb float64
-	k := 0
+	idx := make([]int, 0, m)
 	for _, c := range cands {
 		bk := bucket(c.s)
 		if bk > thr || (bk == thr && takeAtThr <= 0) {
@@ -141,15 +158,24 @@ func MeasureFrame(img *image.RGBA) Frame {
 		if bk == thr {
 			takeAtThr--
 		}
-		_, a, b := lab8(c.r, c.g, c.b)
-		sa += a
-		sb += b
-		k++
+		idx = append(idx, c.i)
 	}
-	if k > 0 {
-		f.A, f.B = sa/float64(k), sb/float64(k)
+	return idx
+}
+
+// MeasureNeutral returns the mean Lab a* and b* of the pixels idx.
+func MeasureNeutral(img *image.RGBA, idx []int) (a, b float64) {
+	if len(idx) == 0 {
+		return 0, 0
 	}
-	return f
+	var sa, sb float64
+	for _, i := range idx {
+		p := img.Pix[4*i:]
+		_, pa, pb := lab8(p[0], p[1], p[2])
+		sa += pa
+		sb += pb
+	}
+	return sa / float64(len(idx)), sb / float64(len(idx))
 }
 
 // SkinIndex returns the pixel indices (into a w×h image) of the skin in
