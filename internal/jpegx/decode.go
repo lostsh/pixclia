@@ -607,7 +607,10 @@ func (d *decoder) decodeSequential(sc []scanComp, buf []byte, n int) {
 	if d.ri > 0 {
 		nIntervals = (total + d.ri - 1) / d.ri
 	}
-	if nIntervals > 1 && d.workers > 1 {
+	// With restart markers, always take the interval-aware path, even on
+	// one worker: decodePipelined reads the stream in one go and does not
+	// reset the predictors or skip the markers between intervals.
+	if nIntervals > 1 {
 		d.decodeRestartParallel(layout, mcusX, total, buf, n)
 		return
 	}
