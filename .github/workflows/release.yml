@@ -5,10 +5,15 @@ name: release
 on:
   push:
     tags: ['v*']
+  # Re-run every step for an existing tag: Actions > release > Run workflow,
+  # and pick the tag under "Use workflow from". Each step skips or replaces
+  # what is already published.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/v') # a manual run must pick a tag
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -74,5 +79,13 @@ jobs:
         run: |
           v="${GITHUB_REF_NAME#v}"
           jq --arg v "$v" '.version = $v | .packages[0].version = $v' server.json > server.tmp && mv server.tmp server.json
-      - run: ./mcp-publisher login github-oidc
-      - run: ./mcp-publisher publish
+      - name: Publish (skipped when this version is already listed)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.lostsh%2Fpixclia/versions/$v")
+          if [ "$code" = 200 ]; then
+            echo "io.github.lostsh/pixclia $v is already in the MCP Registry"
+          else
+            ./mcp-publisher login github-oidc
+            ./mcp-publisher publish
+          fi

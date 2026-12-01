@@ -23,5 +23,9 @@ archives:
     formats: [binary]
 checksum:
   name_template: checksums.txt
+release:
+  # Re-running a release (or its workflow) replaces the files instead of
+  # failing on names that already exist.
+  replace_existing_artifacts: true
 changelog:
   sort: asc
