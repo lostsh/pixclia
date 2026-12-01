@@ -3,7 +3,7 @@ package develop
 import (
 	"math"
 
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // DNG camera profiles, written from the Adobe DNG Specification 1.7,

@@ -1,19 +1,19 @@
 # Performance
 
-How pixclia's speed is measured, what has changed, and what is still slow.
+How rawroom's speed is measured, what has changed, and what is still slow.
 
 ## How to measure
 
 ```sh
 # whole command: wall time, CPU time (user+sys), peak RSS
-/usr/bin/time -v pixclia edit X.ARW -o out.jpg --quality 90
+/usr/bin/time -v rawroom edit X.ARW -o out.jpg --quality 90
 
 # CPU / allocation profile of any command (environment only; the CLI surface is unchanged)
-PIXCLIA_CPUPROFILE=cpu.prof pixclia edit X.ARW -o out.jpg && go tool pprof -top pixclia cpu.prof
-PIXCLIA_MEMPROFILE=mem.prof pixclia edit X.ARW -o out.jpg
+RAWROOM_CPUPROFILE=cpu.prof rawroom edit X.ARW -o out.jpg && go tool pprof -top rawroom cpu.prof
+RAWROOM_MEMPROFILE=mem.prof rawroom edit X.ARW -o out.jpg
 
 # stage benchmarks (bench_test.go): raw decode vs develop, edit raw/JPEG, preview, auto, analyze
-PIXCLIA_SAMPLES=/path/to/samples-raw PIXCLIA_BENCH_JPEG=/path/to/24mp.jpg \
+RAWROOM_SAMPLES=/path/to/samples-raw RAWROOM_BENCH_JPEG=/path/to/24mp.jpg \
   go test -run '^$' -bench . -benchtime 3x .
 ```
 
@@ -26,7 +26,7 @@ Each cell is the best of 3 to 5 runs. These were taken on a busy machine,
 so compare CPU time and peak RSS; idle-machine wall times are in
 [`bench/results/REPORT.md`](../bench/results/REPORT.md).
 
-`pixclia edit IN -o out.jpg --quality 90`:
+`rawroom edit IN -o out.jpg --quality 90`:
 
 | input | before: wall / CPU / RSS | after: wall / CPU / RSS |
 |---|---|---|
@@ -67,7 +67,7 @@ develop's colour/curve pass (`finishRow` + base curve) 25 %, JPEG encode
 2. **Identity exposure stage skipped.** With temp, tint and exposure at 0
    the white balance and exposure stage is not run at all (it was a full
    read-modify-write pass that left the pixels unchanged).
-3. **Profiling hooks.** `PIXCLIA_CPUPROFILE` and `PIXCLIA_MEMPROFILE`
+3. **Profiling hooks.** `RAWROOM_CPUPROFILE` and `RAWROOM_MEMPROFILE`
    (environment variables, so the stable CLI contract is unchanged).
 4. **Benchmarks.** `bench_test.go` in the main package: `BenchmarkEditRaw`
    (reports decode, render and encode seconds), `BenchmarkRawPhases`

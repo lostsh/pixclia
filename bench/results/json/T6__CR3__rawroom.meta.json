@@ -1,0 +1,1 @@
+{"task":"T6","case":"CR3","tool":"rawroom","version":"679f703","notes":"no decode-only command; raw decode is timed inside T1","command":"\"$RAWROOM\" rawdecode \"$IN\" \"$OUT\"","input":"bench/.work/inputs/CR3.CR3","runs":3,"status":"n/a"}

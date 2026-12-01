@@ -1,5 +1,5 @@
 version: 2
-project_name: pixclia
+project_name: rawroom
 builds:
   - env: [CGO_ENABLED=0]
     goos: [linux, darwin, windows, freebsd]
@@ -7,7 +7,7 @@ builds:
     flags: [-trimpath]
     ldflags: ["-s -w -X main.version=v{{.Version}}"]
 archives:
-  # Version-free names, so .../releases/latest/download/pixclia_linux_amd64.tar.gz
+  # Version-free names, so .../releases/latest/download/rawroom_linux_amd64.tar.gz
   # always points at the newest release (install.sh and install.ps1 rely on it).
   - id: archive
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
@@ -16,7 +16,7 @@ archives:
       - goos: windows
         formats: [zip]
     files: [LICENSE, LICENSE.CDDL, NOTICE, README.md, AGENTS.md]
-  # Bare executables for the npm launcher (npm/bin/pixclia.js), which
+  # Bare executables for the npm launcher (npm/bin/rawroom.js), which
   # downloads exactly one file and checks it against checksums.txt.
   - id: binary
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"

@@ -1,6 +1,6 @@
 name: release
 # On a v* tag: build and publish the binaries (GitHub release), then the npm
-# launcher (npx -y pixclia), then the MCP Registry entry (server.json). The
+# launcher (npx -y rawroom), then the MCP Registry entry (server.json). The
 # order matters: the registry checks that the npm version exists.
 on:
   push:
@@ -56,8 +56,8 @@ jobs:
         working-directory: npm
         run: |
           v="${GITHUB_REF_NAME#v}"
-          if [ "$(npm view "pixclia@$v" version 2>/dev/null)" = "$v" ]; then
-            echo "pixclia@$v is already on npm"
+          if [ "$(npm view "rawroom@$v" version 2>/dev/null)" = "$v" ]; then
+            echo "rawroom@$v is already on npm"
           else
             npm publish --provenance --access public
           fi
@@ -82,16 +82,16 @@ jobs:
       - name: Publish (skipped when this version is already listed)
         run: |
           v="${GITHUB_REF_NAME#v}"
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.lostsh%2Fpixclia/versions/$v")
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.lostsh%2Frawroom/versions/$v")
           if [ "$code" = 200 ]; then
-            echo "io.github.lostsh/pixclia $v is already in the MCP Registry"
+            echo "io.github.lostsh/rawroom $v is already in the MCP Registry"
             exit 0
           fi
           # The registry checks that the npm version exists, and a version
           # npm has just accepted takes a moment to be served: wait for it.
           for i in $(seq 60); do
-            [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/pixclia/$v")" = 200 ] && break
-            echo "waiting for pixclia@$v on npm ($i)"
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/rawroom/$v")" = 200 ] && break
+            echo "waiting for rawroom@$v on npm ($i)"
             sleep 10
           done
           ./mcp-publisher login github-oidc

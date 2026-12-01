@@ -2,8 +2,8 @@
 // (ICC.1:2001-04 "v2" and ICC.1:2022 "v4"): the RGB display profiles that
 // cameras, phones and editors embed in JPEG, PNG and TIFF files (sRGB,
 // Display P3, Adobe RGB, ProPhoto, Rec. 2020) and grey profiles. It turns
-// them into a conversion to pixclia's working space, linear sRGB (D65),
-// and provides the colour-space matrices pixclia needs. LUT-based
+// them into a conversion to rawroom's working space, linear sRGB (D65),
+// and provides the colour-space matrices rawroom needs. LUT-based
 // profiles (A2B0/B2A0 only), CMYK and Lab profiles are rejected with an
 // error saying so; callers then fall back to assuming sRGB.
 package icc
@@ -107,7 +107,7 @@ type Profile struct {
 // headers: s15Fixed16 0x0000F6D6, 0x00010000, 0x0000D32D.
 var pcsD50 = [3]float64{0.9642, 1.0, 0.8249}
 
-// ErrNotMatrixTRC is returned for profiles pixclia cannot use.
+// ErrNotMatrixTRC is returned for profiles rawroom cannot use.
 var ErrNotMatrixTRC = errors.New("icc: not an RGB or grey matrix/TRC profile")
 
 func s15(b []byte) float64 { return float64(int32(binary.BigEndian.Uint32(b))) / 65536 }

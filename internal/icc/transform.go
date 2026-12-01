@@ -1,8 +1,8 @@
 package icc
 
 import (
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Transform converts encoded RGB in a profile's space to linear sRGB:
@@ -47,7 +47,7 @@ func (t *Transform) Table(c, max int) []float32 {
 // ApplyMatrix multiplies every pixel of img (linear values in the
 // profile's primaries) by the matrix. Negative results (colours outside
 // the sRGB gamut, such as saturated Display P3 reds) are clipped to 0:
-// pixclia's sliders assume non-negative light and the encoder would clip
+// rawroom's sliders assume non-negative light and the encoder would clip
 // them anyway; values above 1 are kept as highlights.
 func (t *Transform) ApplyMatrix(img *raster.Image) {
 	if t.MatrixIdentity {

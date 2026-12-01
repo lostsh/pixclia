@@ -1,23 +1,23 @@
-# pixclia benchmark harness
+# rawroom benchmark harness
 
-Compares pixclia with **darktable-cli, rawtherapee-cli, ImageMagick 7, libvips
+Compares rawroom with **darktable-cli, rawtherapee-cli, ImageMagick 7, libvips
 and LibRaw** (plus **rawpy**, LibRaw for Python) on equivalent tasks. One command:
 
 ```sh
 bench/run.sh                      # setup → support matrix → T1..T6 → results/REPORT.md
 PRELIMINARY=1 bench/run.sh        # same, report labelled preliminary
 bench/run.sh T3 T4n               # only some tasks (REPORT.md covers every result on disk)
-ONLY_TOOLS="pixclia imagemagick" bench/run.sh T3
+ONLY_TOOLS="rawroom imagemagick" bench/run.sh T3
 QUICK=1 SKIP_SETUP=1 bench/run.sh # 1 run per measurement, no downloads (smoke test)
-PIXCLIA_BIN=/path/to/pixclia bench/run.sh   # use a prebuilt binary (default: go build the repo)
+RAWROOM_BIN=/path/to/rawroom bench/run.sh   # use a prebuilt binary (default: go build the repo)
 ```
 
 A full run takes about **1 hour** on the 8-CPU reference container (about 43 min of
 timed measurements, plus darktable/RT batches, the support matrix and the first-time
-tool download). It will take longer once pixclia's raw rows stop being `pending`.
+tool download). It will take longer once rawroom's raw rows stop being `pending`.
 `results/machine.json` describes the most recent invocation.
 
-Other knobs: `PIXCLIA_SAMPLES` (raw samples, default `samples/` at the repository root,
+Other knobs: `RAWROOM_SAMPLES` (raw samples, default `samples/` at the repository root,
 fetch with `scripts/fetch-samples.sh`), `RUNS` (default 5), `RUNS_RAW` (3),
 `RUNS_BATCH` (2), `WARMUP` (1).
 
@@ -26,12 +26,12 @@ fetch with `scripts/fetch-samples.sh`), `RUNS` (default 5), `RUNS_RAW` (3),
 | path | what |
 |---|---|
 | `setup.sh` | installs tools into `.tools/` (gitignored), writes `.tools/versions.tsv`. Pinned versions; `LATEST=1` resolves the newest GitHub releases. `--check` only verifies. |
-| `tasks.tsv` | **the** task table: one command template per task × tool, with status (`run` / `pending` / `na`) and notes. **pixclia's CLI syntax lives only here.** |
+| `tasks.tsv` | **the** task table: one command template per task × tool, with status (`run` / `pending` / `na`) and notes. **rawroom's CLI syntax lives only here.** |
 | `run.sh` | runner: inputs, per-measurement scripts, probe run (+peak RSS, output validation), hyperfine timing, contact sheets, report |
 | `report.go` | `go run ./bench`: `results/REPORT.md`, `results/charts/*.svg` (hand-written SVG), MAE vs reference |
 | `lib/dt_xmp.py` | writes darktable XMP sidecars (lut3d / exposure+colisa+sharpen) from the C param structs |
 | `lib/vips_edit.py` | the T4 edit as one pyvips pipeline |
-| `lib/mkjobs.sh` | writes a pixclia `--batch` jobs file |
+| `lib/mkjobs.sh` | writes a rawroom `--batch` jobs file |
 | `lib/support.sh` | raw support matrix: every sample × every raw tool |
 | `profiles/*.pp3` | RawTherapee partial profiles |
 | `results/` | `json/` (hyperfine + meta per measurement), `REPORT.md`, `charts/`, `contact/`, `support.tsv`, `machine.json`, `versions.tsv`. Output images go to `results/raw/` (gitignored). |
@@ -65,7 +65,7 @@ fetch with `scripts/fetch-samples.sh`), `RUNS` (default 5), `RUNS_RAW` (3),
 | T2 | raw → preview JPEG, long edge 1024, fastest legit path | same |
 | T3 | JPEG → 33³ `.cube` (`fuji_provia_100f.cube`) → JPEG q90 | 24 MP + 12 MP JPEG |
 | T4 | JPEG → exposure +0.3 EV, contrast +10, saturation +10, Lanczos resize 2048, light sharpen → q90 | 24 MP JPEG |
-| T4n | T4 without resize (pixclia can do this today) | 24 MP JPEG |
+| T4n | T4 without resize (rawroom can do this today) | 24 MP JPEG |
 | T5 / T5n | 20 JPEGs with the T4 / T4n edit, all cores | 10×24 MP + 10×12 MP |
 | T6 | raw decode only (unpack CFA) | CR2 CR3 ARW RW2 DNG |
 | support | every raw sample × every raw tool → ✓/✗ matrix | all 20 samples |
@@ -101,12 +101,12 @@ ARW (6024×4024) and the iPhone 12 Pro DNG (3024×4032).
    crops differ by a few pixels between decoders).
 3. **Threads**: every tool runs with its default threading on all 8 CPUs for
    single-image tasks (IM OpenMP, vips thread pool, darktable/RT OpenMP,
-   pixclia goroutines). Exception: `dcraw_emu` is single-threaded by design.
+   rawroom goroutines). Exception: `dcraw_emu` is single-threaded by design.
    For batches each tool uses the cores the way a user would: `parallel -j8`
    with `MAGICK_THREAD_LIMIT=1` / `VIPS_CONCURRENCY=1` for IM and vips (one
    single-threaded process per core); darktable folder mode and RT batch mode
    (one process, images in sequence, each image multi-threaded — that is how
-   those CLIs work); pixclia `--batch --jobs 8`.
+   those CLIs work); rawroom `--batch --jobs 8`.
 4. **Start-up is included**: darktable-cli pays ~1–1.5 s of start-up (module
    loading, in-memory library) per invocation, RT ~0.3 s, pyvips ~0.1 s. That
    is the real cost an agent pays per call.
@@ -140,15 +140,15 @@ ARW (6024×4024) and the iPhone 12 Pro DNG (3024×4032).
   Pillow (about 0.15 s), as running a script does. rawpy only develops raw
   files, so it is n/a for the JPEG tasks (T3 to T5).
 * **T6**: LibRaw `unprocessed_raw` writes a 16-bit PGM (the write is included);
-  pixclia's decode-only command is a placeholder (`pending`).
+  rawroom's decode-only command is a placeholder (`pending`).
 * darktable has no CPU/OpenCL choice to make here (no GPU in the container).
-* The JPEG decoders differ (libjpeg-turbo in IM/vips/RT/darktable vs pixclia's own).
+* The JPEG decoders differ (libjpeg-turbo in IM/vips/RT/darktable vs rawroom's own).
 
 ## Updating the results
 
 1. Every tool's command is one row of `tasks.tsv`. A row's status is `run`,
    `pending` (measured if it works, never fails the run) or `na`.
-2. `PIXCLIA_BIN=/path/to/pixclia bench/run.sh` (or let it `go build`).
+2. `RAWROOM_BIN=/path/to/rawroom bench/run.sh` (or let it `go build`).
 3. Commit `bench/results/` (json, REPORT.md, charts, contact sheets; the
    images under `results/raw/` stay ignored), then regenerate the README
    charts with `bench/viz/measure.sh` and `python3 bench/viz/make.py`.

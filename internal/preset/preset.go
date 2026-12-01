@@ -1,5 +1,5 @@
 // Package preset imports Adobe Camera Raw / Lightroom develop presets
-// (.xmp, crs: namespace, and the older Lua-based .lrtemplate) into pixclia
+// (.xmp, crs: namespace, and the older Lua-based .lrtemplate) into rawroom
 // parameters. Every setting is either mapped, or reported as a warning;
 // only preset metadata (name, UUID, support flags, ...) is skipped
 // silently.
@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // Settings is the raw content of a preset: scalar fields as text, list
@@ -200,7 +200,7 @@ func isNeutral(k, v string) bool {
 	return v == "" || strings.EqualFold(v, "false")
 }
 
-// Convert maps preset settings to pixclia parameters.
+// Convert maps preset settings to rawroom parameters.
 func Convert(s *Settings) *Result {
 	res := &Result{Params: map[string]any{}, Name: s.Fields["Name"]}
 	warn := func(f string, a ...any) { res.Warnings = append(res.Warnings, fmt.Sprintf(f, a...)) }
@@ -212,7 +212,7 @@ func Convert(s *Settings) *Result {
 		}
 		if v < lo || v > hi {
 			c := math.Min(math.Max(v, lo), hi)
-			warn("%s=%g is outside pixclia's %s range [%g, %g]; clamped to %g", from, v, param, lo, hi, c)
+			warn("%s=%g is outside rawroom's %s range [%g, %g]; clamped to %g", from, v, param, lo, hi, c)
 			v = c
 		}
 		v = math.Round(v*1000) / 1000
@@ -245,7 +245,7 @@ func Convert(s *Settings) *Result {
 		set(m.param, n*m.scale, m.field)
 	}
 
-	// Absolute white balance (raw files): pixclia only has relative
+	// Absolute white balance (raw files): rawroom only has relative
 	// sliders. Approximate as a shift from 5500 K, 1 unit per mired.
 	wb := fields["WhiteBalance"]
 	k, hasK := parseNum(fields["Temperature"])
@@ -255,7 +255,7 @@ func Convert(s *Settings) *Result {
 	if hasK && k > 0 {
 		t := 1e6/5500 - 1e6/k
 		set("temp", t, "Temperature")
-		warn("absolute white balance %s (%.0f K) approximated as temp=%.0f, assuming the photo was shot at 5500 K (pixclia has relative sliders only)", orDefault(wb, "Custom"), k, t)
+		warn("absolute white balance %s (%.0f K) approximated as temp=%.0f, assuming the photo was shot at 5500 K (rawroom has relative sliders only)", orDefault(wb, "Custom"), k, t)
 	} else if wb != "" && wb != "As Shot" && wb != "Custom" && wb != "Auto" {
 		warn("WhiteBalance=%q not supported", wb)
 	} else if wb == "Auto" {
@@ -328,7 +328,7 @@ func Convert(s *Settings) *Result {
 		if s.Look["HasTable"] != "" {
 			warn("profile/look %q contains an embedded Adobe RGB table (proprietary binary); not applied — export it as a .cube or HaldCLUT and use lut/hald", name)
 		} else {
-			warn("profile/look %q not applied (pixclia renders the JPEG's own colours; camera profiles are not supported)", name)
+			warn("profile/look %q not applied (rawroom renders the JPEG's own colours; camera profiles are not supported)", name)
 		}
 	}
 	for _, e := range s.Extra {

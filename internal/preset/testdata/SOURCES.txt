@@ -6,5 +6,5 @@ Presets copied unmodified (renamed) from:
   clebert_example.xmp  https://github.com/clebert/lightroom-preset/blob/main/example.xmp  (MIT, see LICENSE.clebert)
 
 synthetic.pp3, synthetic.costyle, synthetic.dtstyle: written by hand for the
-unit tests (part of pixclia, MIT). The darktable op_params blobs were packed
+unit tests (part of rawroom, MIT). The darktable op_params blobs were packed
 from the documented field lists with Python struct; no third-party preset.

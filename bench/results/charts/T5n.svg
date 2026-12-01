@@ -13,7 +13,7 @@
 <line x1="670.0" x2="670.0" y1="34" y2="176" class="grid"/>
 <text x="670.0" y="190" class="ax" text-anchor="middle">53 s</text>
 <text x="8" y="52" class="case">batch20</text>
-<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="71" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="58" width="96.9" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="283.3" x2="290.5" y1="67" y2="67" class="err"/>
 <text x="292.9" y="71" class="val">10.61 s</text>

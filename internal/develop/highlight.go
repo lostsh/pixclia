@@ -1,6 +1,6 @@
 package develop
 
-import "github.com/lostsh/pixclia/internal/raster"
+import "github.com/lostsh/rawroom/internal/raster"
 
 // Highlight reconstruction ("reconstruct", the default).
 //

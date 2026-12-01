@@ -160,7 +160,7 @@ const (
 	MaxSide   = 65535   // pixels per side
 	MaxPixels = 1 << 30 // pixels per image
 	// maxSamplesPerByte bounds the number of decoded samples per byte of
-	// input. The densest coding pixclia reads is deflate (at most about
+	// input. The densest coding rawroom reads is deflate (at most about
 	// 1032:1 in bytes); lossless JPEG needs at least one bit per sample.
 	maxSamplesPerByte = 1024
 )

@@ -14,16 +14,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lostsh/pixclia/internal/analyze"
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/geom"
-	"github.com/lostsh/pixclia/internal/imageio"
-	"github.com/lostsh/pixclia/internal/raw"
-	"github.com/lostsh/pixclia/internal/recipe"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/analyze"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/geom"
+	"github.com/lostsh/rawroom/internal/imageio"
+	"github.com/lostsh/rawroom/internal/raw"
+	"github.com/lostsh/rawroom/internal/recipe"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
-// PreviewResult is the outcome of `pixclia preview`.
+// PreviewResult is the outcome of `rawroom preview`.
 type PreviewResult struct {
 	EditResult
 	// Source is "embedded" (a raw file's built-in JPEG preview, no

@@ -5,7 +5,7 @@ import (
 	"image"
 	"math"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // DNG OpcodeList3, written from the Adobe DNG Specification 1.7, chapter 7

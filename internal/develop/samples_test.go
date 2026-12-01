@@ -2,15 +2,15 @@ package develop
 
 // Tests on real raw files. They need LibRaw (used as a black-box decoder
 // through testdata/librawdump/librawdump.c, so develop is tested
-// independently of pixclia's own decoders) and the CC0 samples from scripts/fetch-samples.sh, and
-// are skipped unless PIXCLIA_SAMPLES names the samples directory.
+// independently of rawroom's own decoders) and the CC0 samples from scripts/fetch-samples.sh, and
+// are skipped unless RAWROOM_SAMPLES names the samples directory.
 //
-//	PIXCLIA_SAMPLES=/path/to/samples-raw \
-//	PIXCLIA_LIBRAW=/usr/local \
-//	PIXCLIA_DEVELOP_OUT=/tmp/out PIXCLIA_DUMP_CACHE=/tmp/dumps \
+//	RAWROOM_SAMPLES=/path/to/samples-raw \
+//	RAWROOM_LIBRAW=/usr/local \
+//	RAWROOM_DEVELOP_OUT=/tmp/out RAWROOM_DUMP_CACHE=/tmp/dumps \
 //	go test ./internal/develop -run Samples -v
 //
-// PIXCLIA_DEVELOP_OUT, if set, receives JPEGs of the developed images and
+// RAWROOM_DEVELOP_OUT, if set, receives JPEGs of the developed images and
 // of LibRaw's dcraw_emu rendering for visual comparison.
 
 import (
@@ -31,20 +31,20 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lostsh/pixclia/internal/raster"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/raster"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 func samplesDir(t testing.TB) string {
-	d := os.Getenv("PIXCLIA_SAMPLES")
+	d := os.Getenv("RAWROOM_SAMPLES")
 	if d == "" {
-		t.Skip("PIXCLIA_SAMPLES not set")
+		t.Skip("RAWROOM_SAMPLES not set")
 	}
 	return d
 }
 
 func librawDir() string {
-	if d := os.Getenv("PIXCLIA_LIBRAW"); d != "" {
+	if d := os.Getenv("RAWROOM_LIBRAW"); d != "" {
 		return d
 	}
 	return "/usr/local"
@@ -66,19 +66,19 @@ var buildDumper = sync.OnceValues(func() (string, error) {
 })
 
 // loadSample decodes a raw file through LibRaw into a raw.Image. Dumps are
-// cached in PIXCLIA_DUMP_CACHE (default: a directory under the system temp
+// cached in RAWROOM_DUMP_CACHE (default: a directory under the system temp
 // dir), as LibRaw decoding is slow.
 func loadSample(t testing.TB, path string) *raw.Image {
-	cache := os.Getenv("PIXCLIA_DUMP_CACHE")
+	cache := os.Getenv("RAWROOM_DUMP_CACHE")
 	if cache == "" {
-		cache = filepath.Join(os.TempDir(), "pixclia-rawdump")
+		cache = filepath.Join(os.TempDir(), "rawroom-rawdump")
 	}
 	os.MkdirAll(cache, 0o755)
 	dump := filepath.Join(cache, filepath.Base(path)+".rawdump")
 	if _, err := os.Stat(dump); err != nil {
 		bin, err := buildDumper()
 		if err != nil {
-			t.Skipf("LibRaw (headers and library, see PIXCLIA_LIBRAW) is needed as the reference decoder: %v", err)
+			t.Skipf("LibRaw (headers and library, see RAWROOM_LIBRAW) is needed as the reference decoder: %v", err)
 		}
 		cmd := exec.Command(bin, path, dump)
 		cmd.Env = append(os.Environ(), "LD_LIBRARY_PATH="+filepath.Join(librawDir(), "lib"))
@@ -166,7 +166,7 @@ func sampleFiles(t testing.TB) []string {
 	}
 	var files []string
 	for _, e := range ents {
-		if f := os.Getenv("PIXCLIA_SAMPLE_FILTER"); f != "" && !strings.Contains(e.Name(), f) {
+		if f := os.Getenv("RAWROOM_SAMPLE_FILTER"); f != "" && !strings.Contains(e.Name(), f) {
 			continue
 		}
 		switch strings.ToLower(filepath.Ext(e.Name())) {
@@ -234,7 +234,7 @@ func boxDown(img *raster.Image, f int) *raster.Image {
 // TestSamplesDevelop develops every sample with the default options and
 // half size, reports timings and writes JPEGs.
 func TestSamplesDevelop(t *testing.T) {
-	outDir := os.Getenv("PIXCLIA_DEVELOP_OUT")
+	outDir := os.Getenv("RAWROOM_DEVELOP_OUT")
 	for _, f := range sampleFiles(t) {
 		name := strings.TrimSuffix(filepath.Base(f), filepath.Ext(f))
 		im := loadSample(t, f)
@@ -326,7 +326,7 @@ func TestSamplesDemosaicPSNR(t *testing.T) {
 // -h -H 0: camera WB, sRGB, linear 16-bit, half size) on the same file.
 // Both use Adobe's matrices, so the mean per-channel ratio should be ~1.
 func TestSamplesVsLibRaw(t *testing.T) {
-	outDir := os.Getenv("PIXCLIA_DEVELOP_OUT")
+	outDir := os.Getenv("RAWROOM_DEVELOP_OUT")
 	tmp := t.TempDir()
 	for _, f := range sampleFiles(t) {
 		name := filepath.Base(f)
@@ -359,7 +359,7 @@ func TestSamplesVsLibRaw(t *testing.T) {
 // TestSamplesDNGColour compares the DNG colour pipeline (calibrations
 // interpolated for the as-shot white, ForwardMatrix, Bradford) with the
 // single D65 matrix it replaced, both against dcraw_emu -w -o 1, on DNGs
-// decoded by pixclia's own decoder (OpcodeList3 skipped: LibRaw does not
+// decoded by rawroom's own decoder (OpcodeList3 skipped: LibRaw does not
 // warp). It only reports: LibRaw uses one matrix, so it measures the size
 // of the change, it is not ground truth.
 func TestSamplesDNGColour(t *testing.T) {
@@ -516,13 +516,13 @@ func readTIFF16(path string) (*raster.Image, error) {
 
 // TestSamplesBrightness compares the brightness of the default rendering
 // with the camera's own JPEG embedded in the raw file (extracted to
-// PIXCLIA_EMBEDDED/<name>.jpg, e.g. with exiftool -b -JpgFromRaw). It
+// RAWROOM_EMBEDDED/<name>.jpg, e.g. with exiftool -b -JpgFromRaw). It
 // reports the difference of the median luminance in stops; this is how
 // defaultBoost and the curve were tuned.
 func TestSamplesBrightness(t *testing.T) {
-	dir := os.Getenv("PIXCLIA_EMBEDDED")
+	dir := os.Getenv("RAWROOM_EMBEDDED")
 	if dir == "" {
-		t.Skip("PIXCLIA_EMBEDDED not set")
+		t.Skip("RAWROOM_EMBEDDED not set")
 	}
 	var sum float64
 	n := 0

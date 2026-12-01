@@ -9,11 +9,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/analyze"
-	"github.com/lostsh/pixclia/internal/lut"
-	"github.com/lostsh/pixclia/internal/raw"
-	"github.com/lostsh/pixclia/internal/recipe"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/analyze"
+	"github.com/lostsh/rawroom/internal/lut"
+	"github.com/lostsh/rawroom/internal/raw"
+	"github.com/lostsh/rawroom/internal/recipe"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // paramsSchema builds the JSON Schema of the params object from the
@@ -85,8 +85,8 @@ func recipeSchema() map[string]any {
 		}}
 	return map[string]any{
 		"$schema":     "https://json-schema.org/draft/2020-12/schema",
-		"$id":         "https://github.com/lostsh/pixclia/schema/recipe.json",
-		"title":       "pixclia recipe",
+		"$id":         "https://github.com/lostsh/rawroom/schema/recipe.json",
+		"title":       "rawroom recipe",
 		"description": "A replayable edit. Order: preset < params; geometry runs rotate, flip, angle, crop, resize, all before rendering. Render parameters may also be written at the top level (a plain params object is a valid recipe).",
 		"type":        "object",
 		"properties": map[string]any{
@@ -199,7 +199,7 @@ func formatsInfo() *Formats {
 		f.Input.Raw = []string{}
 	}
 	f.Input.RawExtensions = []string{".dng", ".cr2", ".cr3", ".arw", ".rw2", ".nef", ".raf", ".orf"}
-	f.Input.Note = "raw files need a registered raw decoder and raw development; `pixclia info` and `preview` use raw metadata and embedded previews"
+	f.Input.Note = "raw files need a registered raw decoder and raw development; `rawroom info` and `preview` use raw metadata and embedded previews"
 	f.Output = recipe.FormatNames()
 	f.LUT = lut.Extensions()
 	f.Presets = []string{".xmp (Lightroom / Camera Raw)", ".lrtemplate", ".pp3 (RawTherapee)", ".costyle (Capture One)", ".dtstyle (darktable)"}
@@ -233,6 +233,6 @@ func versionInfo() map[string]string {
 func cmdVersion(e *env, args []string) error {
 	v := versionInfo()
 	return e.emit(v, func(w io.Writer) {
-		fmt.Fprintf(w, "pixclia %s (%s %s/%s)\n", v["version"], v["go"], v["os"], v["arch"])
+		fmt.Fprintf(w, "rawroom %s (%s %s/%s)\n", v["version"], v["go"], v["os"], v["arch"])
 	})
 }

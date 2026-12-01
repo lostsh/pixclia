@@ -3,8 +3,8 @@ package main
 // End-to-end benchmarks of the edit path on real files. They need sample
 // files and are skipped otherwise:
 //
-//	PIXCLIA_SAMPLES=/path/to/samples-raw go test -run '^$' -bench . -benchtime 3x
-//	PIXCLIA_BENCH_JPEG=/path/to/24mp.jpg  (optional, for the JPEG benchmarks)
+//	RAWROOM_SAMPLES=/path/to/samples-raw go test -run '^$' -bench . -benchtime 3x
+//	RAWROOM_BENCH_JPEG=/path/to/24mp.jpg  (optional, for the JPEG benchmarks)
 //
 // docs/performance.md records the results.
 
@@ -15,17 +15,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/raw"
-	"github.com/lostsh/pixclia/internal/recipe"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/raw"
+	"github.com/lostsh/rawroom/internal/recipe"
 )
 
 const benchRaw = "Sony_ILCE-7M3___DSC0009.ARW" // 24 MP, the reference size
 
 func benchSample(b *testing.B, name string) string {
-	dir := os.Getenv("PIXCLIA_SAMPLES")
+	dir := os.Getenv("RAWROOM_SAMPLES")
 	if dir == "" {
-		b.Skip("PIXCLIA_SAMPLES not set")
+		b.Skip("RAWROOM_SAMPLES not set")
 	}
 	p := filepath.Join(dir, name)
 	if _, err := os.Stat(p); err != nil {
@@ -46,7 +46,7 @@ func benchJob(b *testing.B, in, out string, r *recipe.Recipe) job {
 	return job{In: in, Out: out, Recipe: r, C: c, Format: f}
 }
 
-// BenchmarkEditRaw is `pixclia edit X.ARW -o out.jpg --quality 90`, with
+// BenchmarkEditRaw is `rawroom edit X.ARW -o out.jpg --quality 90`, with
 // the stage times reported as metrics.
 func BenchmarkEditRaw(b *testing.B) {
 	in := benchSample(b, benchRaw)
@@ -88,7 +88,7 @@ func BenchmarkRawPhases(b *testing.B) {
 	b.ReportMetric(dev.Seconds()/float64(b.N), "develop-s")
 }
 
-// BenchmarkPreviewRaw is `pixclia edit X.ARW -o out.jpg --resize 1024`:
+// BenchmarkPreviewRaw is `rawroom edit X.ARW -o out.jpg --resize 1024`:
 // the half-size development path.
 func BenchmarkPreviewRaw(b *testing.B) {
 	in := benchSample(b, benchRaw)
@@ -105,14 +105,14 @@ func BenchmarkPreviewRaw(b *testing.B) {
 }
 
 func benchJPEG(b *testing.B) string {
-	p := os.Getenv("PIXCLIA_BENCH_JPEG")
+	p := os.Getenv("RAWROOM_BENCH_JPEG")
 	if p == "" {
-		b.Skip("PIXCLIA_BENCH_JPEG not set")
+		b.Skip("RAWROOM_BENCH_JPEG not set")
 	}
 	return p
 }
 
-// BenchmarkEditJPEG is `pixclia edit X.jpg -o out.jpg` at full size.
+// BenchmarkEditJPEG is `rawroom edit X.jpg -o out.jpg` at full size.
 func BenchmarkEditJPEG(b *testing.B) {
 	j := benchJob(b, benchJPEG(b), filepath.Join(b.TempDir(), "o.jpg"), &recipe.Recipe{})
 	for b.Loop() {
@@ -122,7 +122,7 @@ func BenchmarkEditJPEG(b *testing.B) {
 	}
 }
 
-// BenchmarkEditJPEGResize is `pixclia edit X.jpg -o out.jpg --resize 2048`.
+// BenchmarkEditJPEGResize is `rawroom edit X.jpg -o out.jpg --resize 2048`.
 func BenchmarkEditJPEGResize(b *testing.B) {
 	r := &recipe.Recipe{}
 	if err := r.SetParam("resize", "2048"); err != nil {
@@ -136,7 +136,7 @@ func BenchmarkEditJPEGResize(b *testing.B) {
 	}
 }
 
-// BenchmarkAuto is `pixclia auto X.jpg` (solve only, no render).
+// BenchmarkAuto is `rawroom auto X.jpg` (solve only, no render).
 func BenchmarkAuto(b *testing.B) {
 	in := benchJPEG(b)
 	for b.Loop() {
@@ -146,7 +146,7 @@ func BenchmarkAuto(b *testing.B) {
 	}
 }
 
-// BenchmarkAnalyze is `pixclia analyze X.jpg`.
+// BenchmarkAnalyze is `rawroom analyze X.jpg`.
 func BenchmarkAnalyze(b *testing.B) {
 	in := benchJPEG(b)
 	for b.Loop() {

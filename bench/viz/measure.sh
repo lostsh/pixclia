@@ -9,13 +9,13 @@
 #   4. payload sizes: bytes of the --json output an agent reads per step
 #
 # Needs bench/run.sh to have prepared bench/.work/inputs. Usage:
-#   PIXCLIA_BIN=/path/to/pixclia bench/viz/measure.sh
+#   RAWROOM_BIN=/path/to/rawroom bench/viz/measure.sh
 set -euo pipefail
 B=$(cd "$(dirname "$0")/.." && pwd)
 W=$B/.work
 IN=$W/inputs
 OUT=$W/viz
-P=${PIXCLIA_BIN:-$W/pixclia-final}
+P=${RAWROOM_BIN:-$W/rawroom-final}
 mkdir -p "$OUT"
 cores=$(nproc)
 runs=${RUNS:-5}

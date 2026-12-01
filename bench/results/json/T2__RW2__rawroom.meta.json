@@ -1,0 +1,1 @@
+{"task":"T2","case":"RW2","tool":"rawroom","version":"679f703","notes":"half-size develop or embedded preview, whichever is valid","command":"\"$RAWROOM\" preview \"$IN\" \"$OUT\" --max 1024 --quality 90","input":"bench/.work/inputs/RW2.RW2","runs":3,"status":"ok","rss_kb":73712,"out_bytes":104028,"out_dims":"1024x683","out_files":1,"outdir":"bench/results/raw/T2/RW2/rawroom"}

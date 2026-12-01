@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Spec is the geometry part of a recipe. The zero value changes nothing.

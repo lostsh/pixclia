@@ -4,7 +4,7 @@ about: Something else does not work as documented
 labels: bug
 ---
 
-**pixclia version** (`pixclia version`):
+**rawroom version** (`rawroom version`):
 **OS / CPU:**
 **Command and recipe:**
 

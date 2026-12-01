@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Resize describes the output size. Set one of Long, Short, Width,

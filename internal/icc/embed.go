@@ -102,7 +102,7 @@ func FromPNG(data []byte) []byte {
 }
 
 // Embedded returns the profile of a JPEG or PNG file's bytes: nil, nil
-// when there is none, an error when there is one pixclia cannot use.
+// when there is none, an error when there is one rawroom cannot use.
 func Embedded(data []byte) (*Profile, error) {
 	b := FromJPEG(data)
 	if b == nil {

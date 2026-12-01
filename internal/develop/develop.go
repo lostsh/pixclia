@@ -24,8 +24,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/lostsh/pixclia/internal/raster"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/raster"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // Options controls raw development. The zero value gives the default

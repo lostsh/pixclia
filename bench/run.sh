@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# bench/run.sh — run the pixclia comparison benchmark end to end.
+# bench/run.sh — run the rawroom comparison benchmark end to end.
 #
 #   bench/run.sh                 # setup check, all tasks, report
 #   bench/run.sh T3 T4n          # only these tasks (report still covers all results on disk)
-#   ONLY_TOOLS="pixclia imagemagick" bench/run.sh T3
+#   ONLY_TOOLS="rawroom imagemagick" bench/run.sh T3
 #
 # Environment:
-#   PIXCLIA_BIN      pixclia binary (default: build the repo into bench/.work/pixclia)
-#   PIXCLIA_SAMPLES  raw samples dir (default: samples/ at the repository root)
+#   RAWROOM_BIN      rawroom binary (default: build the repo into bench/.work/rawroom)
+#   RAWROOM_SAMPLES  raw samples dir (default: samples/ at the repository root)
 #   RUNS             hyperfine runs for single-image tasks (default 5; raw tasks use RUNS_RAW)
 #   RUNS_RAW         runs for raw tasks T1/T2/T6 (default 3)
 #   RUNS_BATCH       runs for batch tasks T5/T5n (default 2)
@@ -26,7 +26,7 @@ ROOT=$(cd "$B/.." && pwd)
 W=$B/.work
 R=$B/results
 TOOLS=$B/.tools
-SAMPLES=${PIXCLIA_SAMPLES:-$(cd "$B/.." && pwd)/samples}
+SAMPLES=${RAWROOM_SAMPLES:-$(cd "$B/.." && pwd)/samples}
 NPROC=$(nproc)
 RUNS=${RUNS:-5}
 RUNS_RAW=${RUNS_RAW:-3}
@@ -52,15 +52,15 @@ done
 
 mkdir -p "$W" "$R/json" "$R/raw" "$R/charts" "$R/contact" "$W/cmd" "$W/inputs"
 
-if [[ -z ${PIXCLIA_BIN:-} ]]; then
-	log "building pixclia from $ROOT"
-	(cd "$ROOT" && go build -o "$W/pixclia" .) || die "go build failed"
-	PIXCLIA_BIN=$W/pixclia
+if [[ -z ${RAWROOM_BIN:-} ]]; then
+	log "building rawroom from $ROOT"
+	(cd "$ROOT" && go build -o "$W/rawroom" .) || die "go build failed"
+	RAWROOM_BIN=$W/rawroom
 fi
-PIXCLIA=$(readlink -f "$PIXCLIA_BIN")
-[[ -x $PIXCLIA ]] || die "PIXCLIA_BIN=$PIXCLIA_BIN is not executable"
-PIXCLIA_VERSION=$( (cd "$ROOT" && git describe --always --dirty 2>/dev/null) || echo unknown)
-[[ $PIXCLIA_BIN == "$W/pixclia" ]] || PIXCLIA_VERSION="$PIXCLIA_VERSION (PIXCLIA_BIN=$PIXCLIA_BIN)"
+RAWROOM=$(readlink -f "$RAWROOM_BIN")
+[[ -x $RAWROOM ]] || die "RAWROOM_BIN=$RAWROOM_BIN is not executable"
+RAWROOM_VERSION=$( (cd "$ROOT" && git describe --always --dirty 2>/dev/null) || echo unknown)
+[[ $RAWROOM_BIN == "$W/rawroom" ]] || RAWROOM_VERSION="$RAWROOM_VERSION (RAWROOM_BIN=$RAWROOM_BIN)"
 
 # ---------------------------------------------------------------- inputs
 # T1/T2/T6 raw cases: one representative file per format (+ the GX80 RW2).
@@ -120,16 +120,16 @@ DTOPT="--apply-custom-presets false --core --configdir $W/dtcfg --library :memor
 	printf '  "kernel": "%s",\n' "$(uname -r)"
 	printf '  "go": "%s",\n' "$(go version 2>/dev/null | awk '{print $3}')"
 	printf '  "loadavg_start": "%s",\n' "$(cut -d' ' -f1-3 /proc/loadavg)"
-	printf '  "pixclia": "%s",\n' "$PIXCLIA_VERSION"
+	printf '  "rawroom": "%s",\n' "$RAWROOM_VERSION"
 	printf '  "runs": {"jpeg": %s, "raw": %s, "batch": %s, "warmup": %s}\n' "$RUNS" "$RUNS_RAW" "$RUNS_BATCH" "$WARMUP"
 	printf '}\n'
 } >"$R/machine.json"
 cp "$TOOLS/versions.tsv" "$R/versions.tsv"
-printf 'pixclia\t%s\t%s\n' "$PIXCLIA_VERSION" "built from source" >>"$R/versions.tsv"
+printf 'rawroom\t%s\t%s\n' "$RAWROOM_VERSION" "built from source" >>"$R/versions.tsv"
 
 toolver() {
 	case $1 in
-	pixclia) echo "$PIXCLIA_VERSION" ;;
+	rawroom) echo "$RAWROOM_VERSION" ;;
 	imagemagick) awk -F'\t' '$1=="imagemagick7"{print $2}' "$R/versions.tsv" | awk '{print $1, $2}' ;;
 	libvips) echo "$(awk -F'\t' '$1=="libvips"{print $2}' "$R/versions.tsv") + pyvips $(awk -F'\t' '$1=="pyvips"{print $2}' "$R/versions.tsv")" ;;
 	*) awk -F'\t' -v t="$1" '$1==t{print $2}' "$R/versions.tsv" ;;
@@ -195,8 +195,8 @@ measure() { # task case tool status cmd notes prep in
 	{
 		echo "set -eo pipefail"
 		echo "export PATH=$(printf %q "$PATH") RT_SETTINGS=$(printf %q "$RT_SETTINGS") RT_CACHE=$(printf %q "$RT_CACHE")"
-		printf 'B=%q W=%q IN=%q OUT=%q OUTDIR=%q LIST=%q INDIR=%q NPROC=%q LUT=%q HALD=%q PIXCLIA=%q DTOPT=%q\n' \
-			"$B" "$W" "$in" "$outdir/out.$ext" "$outdir" "$W/inputs/batch20.txt" "$BATCH" "$NPROC" "$LUT" "$HALD" "$PIXCLIA" "$DTOPT"
+		printf 'B=%q W=%q IN=%q OUT=%q OUTDIR=%q LIST=%q INDIR=%q NPROC=%q LUT=%q HALD=%q RAWROOM=%q DTOPT=%q\n' \
+			"$B" "$W" "$in" "$outdir/out.$ext" "$outdir" "$W/inputs/batch20.txt" "$BATCH" "$NPROC" "$LUT" "$HALD" "$RAWROOM" "$DTOPT"
 	} >"$s.vars"
 	{ cat "$s.vars"; echo "$cmd"; } >"$s"
 	printf 'rm -rf %q && mkdir -p %q\n' "$outdir" "$outdir" >"$p"
@@ -247,11 +247,11 @@ input_for() {
 
 WANT_TASKS=" $* "
 [[ -z ${*:-} ]] && WANT_TASKS=" support T1 T2 T3 T4 T4n T5 T5n T6 "
-WANT_TOOLS=" ${ONLY_TOOLS:-pixclia imagemagick libvips darktable rawtherapee libraw rawpy} "
+WANT_TOOLS=" ${ONLY_TOOLS:-rawroom imagemagick libvips darktable rawtherapee libraw rawpy} "
 
 if [[ $WANT_TASKS == *" support "* ]]; then
 	log "raw support matrix (all samples x all raw tools)"
-	bash "$B/lib/support.sh" "$SAMPLES" "$R/support.tsv" "$W" "$PIXCLIA" "$DTOPT"
+	bash "$B/lib/support.sh" "$SAMPLES" "$R/support.tsv" "$W" "$RAWROOM" "$DTOPT"
 fi
 
 while IFS=$'\t' read -r task tool status cmd notes prep; do
@@ -267,7 +267,7 @@ done <"$B/tasks.tsv"
 for task in T1 T3 T4n; do
 	for c in $(cases_for "$task"); do
 		args=()
-		for tool in pixclia darktable rawtherapee imagemagick libraw rawpy libvips; do
+		for tool in rawroom darktable rawtherapee imagemagick libraw rawpy libvips; do
 			f=$R/raw/$task/$c/$tool/out.jpg
 			[[ -s $f ]] && args+=(-label "$tool" "$f")
 		done

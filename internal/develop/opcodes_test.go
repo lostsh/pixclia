@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // opList builds a big-endian DNG opcode list.

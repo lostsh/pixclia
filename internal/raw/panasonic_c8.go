@@ -1,7 +1,7 @@
 // Panasonic RawFormat 8 decoder.
 //
 // Copyright (C) 2022 Alex Tutubalin, LibRaw LLC.
-// Go port Copyright (C) 2026 pixclia authors.
+// Go port Copyright (C) 2026 rawroom authors.
 //
 // This file is a port of src/decoders/pana8.cpp and of the RawFormat 8 tag
 // parsing in src/metadata/tiff.cpp from LibRaw 0.22.3
@@ -9,8 +9,8 @@
 // CDDL-1.0; this file is used and distributed under the terms of the
 // COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0 only
 // (https://opensource.org/licenses/CDDL-1.0). It is NOT covered by
-// pixclia's MIT licence. The Source Code Form of this file is available in
-// the pixclia repository. See NOTICE.
+// rawroom's MIT licence. The Source Code Form of this file is available in
+// the rawroom repository. See NOTICE.
 //
 // Changes from the original: translated to Go; each stripe is read into
 // memory at once instead of through a windowed buffer; the stripe decode

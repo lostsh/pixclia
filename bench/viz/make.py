@@ -5,7 +5,7 @@ Inputs: bench/results/json/*.hf.json and *.meta.json (bench/run.sh) and
 bench/results/viz.json (bench/viz/measure.sh). Standard library only.
 
 Every SVG carries its own light and dark colours (a prefers-color-scheme
-media query), so it reads on GitHub in either theme. Colours: pixclia is the
+media query), so it reads on GitHub in either theme. Colours: rawroom is the
 one accent (blue); other tools are de-emphasised gray and always carry a
 visible name and value, so identity never rests on colour alone. The
 speed-up matrix uses a single-hue ordinal blue ramp (validated with the
@@ -21,8 +21,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RES = os.path.join(ROOT, "bench", "results")
 OUT = os.path.join(ROOT, "docs", "assets")
 
-TOOLS = ["pixclia", "rawpy", "libraw", "libvips", "imagemagick", "darktable", "rawtherapee"]
-NAMES = {"pixclia": "pixclia", "libraw": "LibRaw", "libvips": "libvips",
+TOOLS = ["rawroom", "rawpy", "libraw", "libvips", "imagemagick", "darktable", "rawtherapee"]
+NAMES = {"rawroom": "rawroom", "libraw": "LibRaw", "libvips": "libvips",
          "imagemagick": "ImageMagick", "darktable": "darktable", "rawtherapee": "RawTherapee",
          "rawpy": "rawpy"}
 FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -142,7 +142,7 @@ def panels(name, title, subtitle, items, d, cols=3, note=""):
         bw = pw - 104 - 62
         for j, (t, v) in enumerate(rows):
             y = py + 40 + j * row
-            acc = t == "pixclia"
+            acc = t == "rawroom"
             s.text(lx, y + 12, NAMES[t], 12, "f-ink" if acc else "f-ink2", weight=650 if acc else 400)
             w = max(3, bw * v / mx)
             s.bar(bx, y + 2, w, 13, "f-acc" if acc else "f-oth")
@@ -164,22 +164,22 @@ def speedup(d):
             ("T3", "jpeg24", "24 MP JPEG + .cube LUT"), ("T4", "jpeg24", "Edit + resize 2048 px"),
             ("T4n", "jpeg24", "Edit, full size"), ("T5", "batch20", "Batch 20 × 24 MP, resize"),
             ("T5n", "batch20", "Batch 20 × 24 MP, full size")]
-    cols = [t for t in TOOLS if t != "pixclia"]
+    cols = [t for t in TOOLS if t != "rawroom"]
     bins = [2, 3, 5, 10]
     cw, rh, lx, top = 112, 30, 250, 128
     W = lx + len(cols) * cw + 32
     H = top + len(rows) * rh + 70
-    s = SVG(W, H, "How many times faster pixclia is, per task and tool",
-            "Each cell is the other tool's mean time divided by pixclia's. Higher is better for pixclia.")
-    s.text(32, 44, "How many times faster pixclia is", 22, weight=650)
-    s.text(32, 70, "Other tool's mean wall time ÷ pixclia's, same task, same machine. Every cell is > 1×.", 13.5,
+    s = SVG(W, H, "How many times faster rawroom is, per task and tool",
+            "Each cell is the other tool's mean time divided by rawroom's. Higher is better for rawroom.")
+    s.text(32, 44, "How many times faster rawroom is", 22, weight=650)
+    s.text(32, 70, "Other tool's mean wall time ÷ rawroom's, same task, same machine. Every cell is > 1×.", 13.5,
            "f-ink2")
     for j, t in enumerate(cols):
         s.text(lx + j * cw + cw / 2, top - 14, NAMES[t], 12.5, "f-ink2", "middle", 600)
     for i, (task, case, label) in enumerate(rows):
         y = top + i * rh
         s.text(32, y + 19, label, 12.5)
-        p = d.get((task, case, "pixclia"))
+        p = d.get((task, case, "rawroom"))
         for j, t in enumerate(cols):
             x = lx + j * cw
             o = d.get((task, case, t))
@@ -278,10 +278,10 @@ def memory(d):
         s.line(L, y, R, y)
         s.text(L - 8, y + 4, f"{ymax * k / 4:.1f} GB", 11, "f-muted tab", "end")
     s.text((L + R) / 2, H - 22, "mean wall time", 11.5, "f-muted", "middle")
-    for t, m in sorted(pts, key=lambda p: p[0] == "pixclia"):
+    for t, m in sorted(pts, key=lambda p: p[0] == "rawroom"):
         x = L + (R - L) * m["mean"] / xmax
         y = B - (B - T) * m["rss"] / ymax
-        acc = t == "pixclia"
+        acc = t == "rawroom"
         s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{7 if acc else 5.5}" class="{"f-acc" if acc else "f-oth"} s-bg" '
               f'stroke-width="2"/>')
         lab = f"{NAMES[t]}  {fmt_s(m['mean'])} · {m['rss'] * 1000:.0f} MB"
@@ -346,12 +346,12 @@ def arrow(s, x1, y1, x2, y2):
 
 def agent_loop(v, d):
     W, H = 1240, 420
-    s = SVG(W, H, "The agent loop", "The pixclia commands an AI agent chains, with measured latency for each.")
+    s = SVG(W, H, "The agent loop", "The rawroom commands an AI agent chains, with measured latency for each.")
     s.text(32, 44, "The agent loop: decide with numbers, look once, ship", 22, weight=650)
     s.text(32, 70, "Each step is one command (or one MCP tool call) with --json output. Latencies measured on "
                    "24 MP inputs on the benchmark machine.", 13.5, "f-ink2")
-    edit = d.get(("T1", "ARW", "pixclia"), {}).get("mean", 0)
-    batch = d.get(("T5", "batch20", "pixclia"), {}).get("mean", 0)
+    edit = d.get(("T1", "ARW", "rawroom"), {}).get("mean", 0)
+    batch = d.get(("T5", "batch20", "rawroom"), {}).get("mean", 0)
     steps = [
         ("info", ["metadata, no pixel decode", f"{v['info_raw'] * 1000:.1f} ms (exiftool "
                                                 f"{v['info_exiftool'] * 1000:.0f} ms)", f"{v['bytes_info']} B of JSON"]),
@@ -380,7 +380,7 @@ def agent_loop(v, d):
            "f-ink2", "middle")
     # interfaces strip
     iy = 318
-    items = [("CLI", "pixclia edit IMG.CR3 -o out.jpg --json"), ("MCP", "claude mcp add pixclia -- pixclia mcp"),
+    items = [("CLI", "rawroom edit IMG.CR3 -o out.jpg --json"), ("MCP", "claude mcp add rawroom -- rawroom mcp"),
              ("Recipe", '{"params":{"exposure":0.4},"resize":2048}')]
     iw = (W - 64 - 2 * 16) / 3
     for i, (k, cmd) in enumerate(items):
@@ -395,7 +395,7 @@ def agent_loop(v, d):
 
 def architecture():
     W, H = 1040, 470
-    s = SVG(W, H, "Where pixclia runs in parallel",
+    s = SVG(W, H, "Where rawroom runs in parallel",
             "Every stage of one image is split across cores, and a batch keeps several images in flight.")
     s.text(32, 44, "Parallel at every stage, one static binary", 22, weight=650)
     s.text(32, 70, "Pure Go, standard library only, no cgo: the same binary runs on Linux, macOS, Windows and "
@@ -445,17 +445,17 @@ def architecture():
 
 def hero(d, v):
     W, H = 1040, 250
-    s = SVG(W, H, "pixclia: the photo editor built for AI agents",
+    s = SVG(W, H, "rawroom: the photo editor built for AI agents",
             "Headline numbers from the benchmark against darktable, RawTherapee, ImageMagick, libvips and LibRaw.")
-    s.text(32, 54, "pixclia", 34, weight=700)
-    s.text(32 + tw("pixclia", 34) + 8, 54, "the photo editor built for AI agents", 18, "f-ink2")
+    s.text(32, 54, "rawroom", 34, weight=700)
+    s.text(32 + len("rawroom") * 34 * 0.68 + 10, 54, "the photo editor built for AI agents", 18, "f-ink2")
     s.text(32, 84, "RAW + JPEG · LUTs + presets · JSON + MCP · one static binary, every stage parallel", 13.5,
            "f-muted")
-    t1 = [d[("T1", c, "pixclia")]["mean"] for c in ["ARW", "CR2", "CR3", "DNG", "RW2", "RW2-GX80"]]
+    t1 = [d[("T1", c, "rawroom")]["mean"] for c in ["ARW", "CR2", "CR3", "DNG", "RW2", "RW2-GX80"]]
     best = []
     for c in ["ARW", "CR2", "CR3", "DNG", "RW2", "RW2-GX80"]:
         o = [d[("T1", c, t)]["mean"] for t in TOOLS[1:] if ("T1", c, t) in d]
-        best.append(min(o) / d[("T1", c, "pixclia")]["mean"])
+        best.append(min(o) / d[("T1", c, "rawroom")]["mean"])
     tiles = [(f"{min(best):.1f}–{max(best):.1f}×", "faster RAW → JPEG", "than the next-fastest tool"),
              (f"{v['info_raw'] * 1000:.0f} ms", "RAW metadata for an agent",
               f"{v['info_exiftool'] / v['info_raw']:.0f}× faster than exiftool"),
@@ -486,7 +486,7 @@ def main():
            "Each tool's fastest legitimate path to a preview an agent (or a person) can look at.",
            [("T2", "ARW", "Sony ARW"), ("T2", "CR3", "Canon CR3"), ("T2", "CR2", "Canon CR2"),
             ("T2", "DNG", "DNG"), ("T2", "RW2", "Panasonic RW2"), ("T2", "RW2-GX80", "Panasonic GX80")], d,
-           note="pixclia uses the embedded preview when it is large enough, else a half-size develop.")
+           note="rawroom uses the embedded preview when it is large enough, else a half-size develop.")
     panels("bench-jpeg.svg", "JPEG workflows: LUT, edit, batch",
            "24 MP JPEG inputs. Batches: 20 files, each tool using all cores the way a user would.",
            [("T3", "jpeg24", "33³ .cube LUT · 24 MP"), ("T4", "jpeg24", "Edit + resize 2048 px"),

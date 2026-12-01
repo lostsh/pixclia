@@ -26,7 +26,7 @@ jobs:
         if: runner.os == 'Linux'
       - run: go test ./...
         if: runner.os != 'Linux'
-      - run: go build -trimpath -o pixclia${{ runner.os == 'Windows' && '.exe' || '' }} .
+      - run: go build -trimpath -o rawroom${{ runner.os == 'Windows' && '.exe' || '' }} .
   samples:
     # Decoder accuracy on real raw files (CC0, raw.pixls.us). Cached.
     runs-on: ubuntu-latest
@@ -41,14 +41,14 @@ jobs:
           path: samples
           key: samples-${{ hashFiles('scripts/samples.txt') }}
       - run: scripts/fetch-samples.sh
-      - run: PIXCLIA_SAMPLES=$PWD/samples go test ./internal/raw/... ./internal/develop/...
+      - run: RAWROOM_SAMPLES=$PWD/samples go test ./internal/raw/... ./internal/develop/...
   packaging:
     # Install script, npm launcher, MCP Registry entry and plugin manifests.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - run: shellcheck -s sh install.sh
-      - run: node --check npm/bin/pixclia.js
+      - run: node --check npm/bin/rawroom.js
       - name: npm package contents
         working-directory: npm
         run: npm pack --dry-run
@@ -60,5 +60,5 @@ jobs:
         run: |
           test "$(jq -r .mcpName npm/package.json)" = "$(jq -r .name server.json)"
           test "$(jq -r .name npm/package.json)" = "$(jq -r '.packages[0].identifier' server.json)"
-          jq -e '.mcpServers.pixclia.args == ["-y", "pixclia", "mcp"]' .claude-plugin/plugin.json
+          jq -e '.mcpServers.rawroom.args == ["-y", "rawroom", "mcp"]' .claude-plugin/plugin.json
 

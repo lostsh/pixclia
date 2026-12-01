@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/icc"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/icc"
 )
 
 // withICCP inserts an iCCP chunk after IHDR.

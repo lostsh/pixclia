@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Black-box reference outputs from OpenColorIO for pixclia's LUT readers.
+"""Black-box reference outputs from OpenColorIO for rawroom's LUT readers.
 
 usage: ocio_ref.py OUTDIR [--synth] LUTFILE[:lo:hi] ...
        ocio_ref.py --golden OUT.tsv LUTFILE ...
@@ -10,13 +10,13 @@ step plus 4096 random colours, spread over [lo, hi] (default [0, 1]).
 Each run writes OUTDIR/<n>.f32 (int32 count, then inputs and outputs as
 float32 RGB) and a line "<n>\t<interp>\t<path>" in OUTDIR/manifest.tsv,
 for both tetrahedral and trilinear interpolation. The Go test
-TestAgainstOCIO (internal/lut, PIXCLIA_OCIO_REF=OUTDIR) reads them.
+TestAgainstOCIO (internal/lut, RAWROOM_OCIO_REF=OUTDIR) reads them.
 
 Also writes synthetic samples with colour-science into OUTDIR/synth when
 called with --synth (cinespace 1D/3D with pre-LUTs, spi1d 3-component,
 spi3d, an IRIDAS .look), so formats without upstream samples are covered.
 
-Setup (scratch venv, not part of pixclia):
+Setup (scratch venv, not part of rawroom):
   uv venv v && VIRTUAL_ENV=v uv pip install opencolorio numpy colour-science
 """
 import os
@@ -40,7 +40,7 @@ def run(path, interp):
     base = path.split("#")[0]
     if base.lower().endswith((".cc", ".ccc", ".cdl")):
         # OCIO's FileTransform defaults CDLs to its no-clamp style; ASC CDL
-        # v1.2 (and pixclia) clamp, so ask for the ASC style explicitly.
+        # v1.2 (and rawroom) clamp, so ask for the ASC style explicitly.
         cc = path.split("#")[1] if "#" in path else ""
         t = ocio.CDLTransform.CreateFromFile(os.path.abspath(base), cc)
         t.setStyle(ocio.CDL_ASC)

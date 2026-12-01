@@ -3,7 +3,7 @@ package render
 import (
 	"math"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // gaussianBlur returns a blurred copy of p. Small radii use an exact

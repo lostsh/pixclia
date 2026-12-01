@@ -478,9 +478,9 @@ type sampleCase struct {
 }
 
 func checkSamples(t *testing.T, cases []sampleCase) {
-	dir := os.Getenv("PIXCLIA_SAMPLES")
+	dir := os.Getenv("RAWROOM_SAMPLES")
 	if dir == "" {
-		t.Skip("set PIXCLIA_SAMPLES to the raw samples directory")
+		t.Skip("set RAWROOM_SAMPLES to the raw samples directory")
 	}
 	for _, c := range cases {
 		t0 := time.Now()

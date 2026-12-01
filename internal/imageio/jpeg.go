@@ -5,8 +5,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/lostsh/pixclia/internal/jpegx"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/jpegx"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // JPEG input and output go through internal/jpegx rather than image/jpeg:

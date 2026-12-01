@@ -3,8 +3,8 @@ package render
 import (
 	"math"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // sharpen applies an unsharp mask to the luma of a gamma-space image.

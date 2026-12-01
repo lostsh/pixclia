@@ -3,9 +3,9 @@ package imageio
 import (
 	"os"
 
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/raster"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/raster"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // Raw camera files (DNG, CR2, CR3, ARW, RW2, ...) are decoded by package

@@ -4,9 +4,9 @@ import (
 	"image"
 	"io"
 
-	"github.com/lostsh/pixclia/internal/icc"
-	"github.com/lostsh/pixclia/internal/jpegx"
-	"github.com/lostsh/pixclia/internal/recipe"
+	"github.com/lostsh/rawroom/internal/icc"
+	"github.com/lostsh/rawroom/internal/jpegx"
+	"github.com/lostsh/rawroom/internal/recipe"
 )
 
 // The output stage uses internal/jpegx (parallel encoding, optimised

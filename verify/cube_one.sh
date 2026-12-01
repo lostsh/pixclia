@@ -2,7 +2,7 @@
 # usage: cube_one.sh V lut.cube image.png -> TSV:
 #  cube image | trunc(px16tet)~ff8tet | trunc(px16tri)~ff8tri | px8tet~ff8tet | px16tet~float64 | px16tri~float64
 V=$1; L=$2; I=$3
-P=${PIXCLI:-pixclia}
+P=${PIXCLI:-rawroom}
 FF=${FFMPEG:-ffmpeg}
 cn=$(basename $L .cube); in=$(basename $I .png); o=$V/out/cube/$cn/$in; mkdir -p $o
 oned=$(grep -c '^LUT_1D_SIZE' $L)

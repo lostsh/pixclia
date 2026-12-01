@@ -18,14 +18,14 @@ import (
 // engine and littlecms read v4; old v2-only readers fall back to treating
 // the image as sRGB, which is what it is.
 func SRGBProfile() []byte {
-	srgbOnce.Do(func() { srgbBytes = Build(SRGB, "sRGB (pixclia)") })
+	srgbOnce.Do(func() { srgbBytes = Build(SRGB, "sRGB (rawroom)") })
 	return srgbBytes
 }
 
 // DisplayP3Profile returns a compact ICC v4.3 profile for Display P3 (DCI-P3
 // primaries, D65, sRGB curve), as written by Apple devices.
 func DisplayP3Profile() []byte {
-	p3Once.Do(func() { p3Bytes = Build(DisplayP3, "Display P3 (pixclia)") })
+	p3Once.Do(func() { p3Bytes = Build(DisplayP3, "Display P3 (rawroom)") })
 	return p3Bytes
 }
 

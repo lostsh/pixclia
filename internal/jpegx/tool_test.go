@@ -74,7 +74,7 @@ func TestMatchesLibjpeg(t *testing.T) {
 		makeWithTool(t, smoothImage(301, 203), f, "-sampling-factor", sub, "-quality", "85")
 		files = append(files, f)
 	}
-	if pat := os.Getenv("PIXCLIA_JPEGS"); pat != "" {
+	if pat := os.Getenv("RAWROOM_JPEGS"); pat != "" {
 		more, _ := filepath.Glob(pat)
 		files = append(files, more...)
 	}

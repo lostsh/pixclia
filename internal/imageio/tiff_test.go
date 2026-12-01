@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/icc"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/icc"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 func samePix(t *testing.T, what string, got, want *raster.Image, tol float32) {
@@ -32,7 +32,7 @@ func samePix(t *testing.T, what string, got, want *raster.Image, tol float32) {
 
 // The testdata TIFFs were written by ImageMagick 6.9.11 from one
 // synthetic plasma image (see testdata/SOURCES.txt), each with a PNG of
-// ImageMagick's own decode next to it. pixclia must read the same code
+// ImageMagick's own decode next to it. rawroom must read the same code
 // values: LZW (with and without predictor), Deflate in tiles, PackBits,
 // big-endian planar, grey, RGBA and an orientation tag.
 func TestTIFFAgainstImageMagick(t *testing.T) {

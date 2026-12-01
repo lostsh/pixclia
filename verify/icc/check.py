@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Black-box check of pixclia's ICC handling against littlecms.
+"""Black-box check of rawroom's ICC handling against littlecms.
 
-usage: check.py PIXCLIA WORKDIR PROFILE.icc...
+usage: check.py RAWROOM WORKDIR PROFILE.icc...
 
 For each profile, an 8-bit lattice chart (every 5th code value, 52^3
 colours) is written as a PNG with the profile embedded (iCCP), and as a
 TIFF with it embedded (tag 34675). littlecms (through Pillow's ImageCms)
 converts the chart to its built-in sRGB with relative colorimetric intent,
-which for matrix/TRC profiles is the matrix path. pixclia decodes the
+which for matrix/TRC profiles is the matrix path. rawroom decodes the
 files and writes a 16-bit sRGB PNG (`--depth 16`, neutral parameters).
 Out-of-gamut colours are clipped by both. Reports mean and max absolute
 difference in 8-bit levels.
@@ -22,7 +22,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageCms
 
-pixclia, work = sys.argv[1], sys.argv[2]
+rawroom, work = sys.argv[1], sys.argv[2]
 os.makedirs(work, exist_ok=True)
 
 levels = np.arange(0, 256, 5, dtype=np.uint8)
@@ -45,7 +45,7 @@ for path in sys.argv[3:]:
             src.save(inp, icc_profile=data)
         else:
             src.save(inp, icc_profile=data, compression="tiff_deflate")
-        subprocess.run([pixclia, inp, out, "--depth", "16"], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([rawroom, inp, out, "--depth", "16"], check=True, stdout=subprocess.DEVNULL)
         got = np.asarray(Image.open(out)).astype(np.float64)
         if got.dtype != np.float64 or got.max() > 255:
             got = got / 257.0

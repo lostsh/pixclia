@@ -10,10 +10,10 @@ import (
 	"testing"
 )
 
-// Benchmarks use $PIXCLIA_BENCH_JPEG when set (for example a 24 MP camera
+// Benchmarks use $RAWROOM_BENCH_JPEG when set (for example a 24 MP camera
 // JPEG), else a synthetic 6000x4000 image encoded at quality 90:
 //
-//	PIXCLIA_BENCH_JPEG=photo.jpg go test ./internal/jpegx -bench . -benchtime 10x
+//	RAWROOM_BENCH_JPEG=photo.jpg go test ./internal/jpegx -bench . -benchtime 10x
 
 var benchOnce sync.Once
 var benchData []byte
@@ -21,7 +21,7 @@ var benchRGBA *image.RGBA
 
 func benchInput(b *testing.B) ([]byte, *image.RGBA) {
 	benchOnce.Do(func() {
-		if f := os.Getenv("PIXCLIA_BENCH_JPEG"); f != "" {
+		if f := os.Getenv("RAWROOM_BENCH_JPEG"); f != "" {
 			benchData, _ = os.ReadFile(f)
 		}
 		if benchData == nil {

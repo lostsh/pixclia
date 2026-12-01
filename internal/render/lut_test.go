@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/lut"
+	"github.com/lostsh/rawroom/internal/lut"
 )
 
 // allLevels is an 8-bit image where every channel takes every value.

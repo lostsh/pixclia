@@ -6,8 +6,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/lostsh/pixclia/internal/exif"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/exif"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // FormatError reports malformed JPEG data.
@@ -657,7 +657,7 @@ func (d *decoder) decodeRestartParallel(layout []mcuBlock, mcusX, total int, buf
 	// Group small intervals so each task covers at least ~256 MCUs.
 	per := max(1, 256/ri)
 	tasks := (nIntervals + per - 1) / per
-	// When intervals cover whole MCU rows (as pixclia's encoder writes
+	// When intervals cover whole MCU rows (as rawroom's encoder writes
 	// them), finished rows feed the colour pipeline straight away instead
 	// of waiting for a separate pass.
 	mcusY := (total + mcusX - 1) / mcusX

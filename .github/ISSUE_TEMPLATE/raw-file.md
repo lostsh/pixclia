@@ -6,7 +6,7 @@ labels: raw
 
 **Camera make / model:**
 **Format** (CR2, CR3, ARW, RW2, DNG, ...) and compression mode, if known:
-**`pixclia info --json <file>` output:**
+**`rawroom info --json <file>` output:**
 
 **What happens:**
 

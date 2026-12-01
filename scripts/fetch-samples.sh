@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Download the CC0 raw samples used by the raw decoder tests and the
-# benchmark from raw.pixls.us into $PIXCLIA_SAMPLES (default: ./samples).
+# benchmark from raw.pixls.us into $RAWROOM_SAMPLES (default: ./samples).
 set -euo pipefail
-dir=${PIXCLIA_SAMPLES:-$(dirname "$0")/../samples}
+dir=${RAWROOM_SAMPLES:-$(dirname "$0")/../samples}
 mkdir -p "$dir"
 base=https://raw.pixls.us/data
 while read -r p; do

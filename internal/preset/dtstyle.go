@@ -111,7 +111,7 @@ func f32(b []byte, off int) float64 {
 
 func i32(b []byte, off int) int32 { return int32(binary.LittleEndian.Uint32(b[off:])) }
 
-// ConvertDTStyle maps a darktable style to pixclia parameters.
+// ConvertDTStyle maps a darktable style to rawroom parameters.
 func ConvertDTStyle(data []byte) (*Result, error) {
 	name, plugins, err := ParseDTStyle(data)
 	if err != nil {
@@ -147,7 +147,7 @@ func ConvertDTStyle(data []byte) (*Result, error) {
 				b.warn("unsupported: exposure black level correction %g (raise blacks/curves instead)", bl)
 			}
 			if p.Version == 6 && i32(p.Params, 20) != 0 {
-				b.warn("darktable exposure compensates the camera exposure bias; pixclia does not, so add the camera's bias to exposure by hand")
+				b.warn("darktable exposure compensates the camera exposure bias; rawroom does not, so add the camera's bias to exposure by hand")
 			}
 		case "colisa":
 			// float contrast, brightness, saturation, each -1..1.

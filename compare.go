@@ -5,8 +5,8 @@ import (
 	"io"
 	"math"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/imageio"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/imageio"
 )
 
 // CompareResult holds difference metrics between two images of the same

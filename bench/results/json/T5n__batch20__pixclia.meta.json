@@ -1,1 +1,0 @@
-{"task":"T5n","case":"batch20","tool":"pixclia","version":"v0.1.0","notes":"one process, N worker goroutines","command":"\"$PIXCLIA\" --batch \"$W/jobs-T5n.json\" --jobs \"$NPROC\"","input":"bench/.work/inputs/batch20","runs":2,"status":"ok","rss_kb":7743280,"out_bytes":157466300,"out_dims":"3024x4032","out_files":20,"outdir":"bench/results/raw/T5n/batch20/pixclia"}

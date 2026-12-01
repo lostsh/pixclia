@@ -8,7 +8,7 @@ import (
 )
 
 // TestRestartMarkersAnyWorkerCount decodes files with restart markers (as
-// pixclia's own encoder writes them) on 1, 2 and 8 workers: every scale
+// rawroom's own encoder writes them) on 1, 2 and 8 workers: every scale
 // and subsampling must give the same pixels. One worker used to ignore
 // the markers and garble everything after the first interval, which is
 // what a single-CPU machine runs.

@@ -4,12 +4,12 @@
 //
 //	Copyright (C) 2018-2019 Alexey Danilchenko
 //	Copyright (C) 2019 Alex Tutubalin, LibRaw LLC
-//	Go port Copyright (C) 2026 pixclia authors
+//	Go port Copyright (C) 2026 rawroom authors
 //
 // LibRaw is dual licensed under LGPL-2.1 or CDDL-1.0. This file is used and
 // distributed under the COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL)
 // Version 1.0 only, and remains under CDDL-1.0 as a whole; it is NOT under
-// the MIT licence of the rest of pixclia. You may not use this file except
+// the MIT licence of the rest of rawroom. You may not use this file except
 // in compliance with the CDDL-1.0. A copy of the licence is available at
 // https://opensource.org/license/cddl-1-0 and in the LibRaw distribution
 // (LICENSE.CDDL). Software distributed under the CDDL is distributed on an

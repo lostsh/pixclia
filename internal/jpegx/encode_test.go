@@ -131,7 +131,7 @@ func TestEncodeMetadata(t *testing.T) {
 func TestEncodeWithTools(t *testing.T) {
 	needTool(t, "convert")
 	var src image.Image = smoothImage(640, 427)
-	if f := os.Getenv("PIXCLIA_BENCH_JPEG"); f != "" {
+	if f := os.Getenv("RAWROOM_BENCH_JPEG"); f != "" {
 		data, _ := os.ReadFile(f)
 		m, _, err := Decode(data, &Options{MaxDim: 1500})
 		if err == nil {

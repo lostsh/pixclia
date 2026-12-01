@@ -296,11 +296,11 @@ func TestTruncated(t *testing.T) {
 }
 
 // TestRealPhotos compares against image/jpeg on camera JPEGs listed in
-// $PIXCLIA_JPEGS (a glob); skipped when unset.
+// $RAWROOM_JPEGS (a glob); skipped when unset.
 func TestRealPhotos(t *testing.T) {
-	pat := os.Getenv("PIXCLIA_JPEGS")
+	pat := os.Getenv("RAWROOM_JPEGS")
 	if pat == "" {
-		t.Skip("PIXCLIA_JPEGS not set")
+		t.Skip("RAWROOM_JPEGS not set")
 	}
 	files, _ := filepath.Glob(pat)
 	for _, f := range files {

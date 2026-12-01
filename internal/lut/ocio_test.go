@@ -12,12 +12,12 @@ import (
 
 // TestAgainstOCIO compares every LUT reader with OpenColorIO, black box:
 // verify/ocio/ocio_ref.py writes inputs and OCIO's outputs, this test
-// applies pixclia to the same inputs. It runs only when PIXCLIA_OCIO_REF
-// names that output directory (OCIO is not a dependency of pixclia).
+// applies rawroom to the same inputs. It runs only when RAWROOM_OCIO_REF
+// names that output directory (OCIO is not a dependency of rawroom).
 func TestAgainstOCIO(t *testing.T) {
-	dir := os.Getenv("PIXCLIA_OCIO_REF")
+	dir := os.Getenv("RAWROOM_OCIO_REF")
 	if dir == "" {
-		t.Skip("set PIXCLIA_OCIO_REF to the output of verify/ocio/ocio_ref.py")
+		t.Skip("set RAWROOM_OCIO_REF to the output of verify/ocio/ocio_ref.py")
 	}
 	f, err := os.Open(filepath.Join(dir, "manifest.tsv"))
 	if err != nil {

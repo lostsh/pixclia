@@ -1,0 +1,1 @@
+{"task":"T1","case":"DNG","tool":"rawroom","version":"679f703","notes":"raw auto-detected; default development (RCD demosaic, camera WB)","command":"\"$RAWROOM\" \"$IN\" \"$OUT\" --quality 90","input":"bench/.work/inputs/DNG.DNG","runs":3,"status":"ok","rss_kb":656120,"out_bytes":6944310,"out_dims":"6000x4000","out_files":1,"outdir":"bench/results/raw/T1/DNG/rawroom"}

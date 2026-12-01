@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 //
-// Adapted for pixclia from Go's image/jpeg/scan.go (BSD-3-Clause, see
+// Adapted for rawroom from Go's image/jpeg/scan.go (BSD-3-Clause, see
 // NOTICE): the successive-approximation refinement logic follows the Go
-// implementation; pixclia rewrote it over its unstuffed bit reader so that
+// implementation; rawroom rewrote it over its unstuffed bit reader so that
 // restart intervals of a scan can be decoded concurrently.
 
 package jpegx

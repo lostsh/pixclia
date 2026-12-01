@@ -54,12 +54,12 @@ func hashU16(d []uint16) uint64 {
 
 func near(a, b float32) bool { return a-b < 1e-4 && b-a < 1e-4 }
 
-// TestCR3Samples decodes real files; it runs only when PIXCLIA_SAMPLES
+// TestCR3Samples decodes real files; it runs only when RAWROOM_SAMPLES
 // names the sample directory.
 func TestCR3Samples(t *testing.T) {
-	dir := os.Getenv("PIXCLIA_SAMPLES")
+	dir := os.Getenv("RAWROOM_SAMPLES")
 	if dir == "" {
-		t.Skip("PIXCLIA_SAMPLES not set")
+		t.Skip("RAWROOM_SAMPLES not set")
 	}
 	for _, s := range cr3Samples {
 		t.Run(s.file, func(t *testing.T) {
@@ -119,9 +119,9 @@ func TestCR3Samples(t *testing.T) {
 }
 
 func BenchmarkCR3(b *testing.B) {
-	dir := os.Getenv("PIXCLIA_SAMPLES")
+	dir := os.Getenv("RAWROOM_SAMPLES")
 	if dir == "" {
-		b.Skip("PIXCLIA_SAMPLES not set")
+		b.Skip("RAWROOM_SAMPLES not set")
 	}
 	for _, s := range cr3Samples {
 		b.Run(s.file, func(b *testing.B) {

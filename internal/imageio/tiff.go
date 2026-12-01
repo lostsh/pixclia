@@ -16,9 +16,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/icc"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/icc"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // TIFF support follows the TIFF 6.0 specification (Adobe, 1992) and its
@@ -837,7 +837,7 @@ func EncodeTIFF(w io.Writer, img image.Image, opt TIFFOptions) error {
 		{tagYResolution, 5, 1, long(72, 1)},
 		{tagPlanarConfig, 3, 1, short(1)},
 		{tagResolutionUnit, 3, 1, short(2)},
-		{tagSoftware, 2, 8, []byte("pixclia\x00")},
+		{tagSoftware, 2, 8, []byte("rawroom\x00")},
 	}
 	if deflate {
 		ents = append(ents, ent{tagPredictor, 3, 1, short(2)})

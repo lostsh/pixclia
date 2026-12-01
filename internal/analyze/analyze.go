@@ -6,8 +6,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Report is the output of Analyze. Keys are stable: agents parse them.
@@ -603,7 +603,7 @@ func hints(r *Report) []string {
 		ev := math.Log2(colour.SRGBToLinear(target) / colour.SRGBToLinear(ref))
 		switch {
 		case ev > 0.4:
-			h = append(h, fmt.Sprintf("underexposed: %s %.2f; try exposure %+.1f (or run pixclia auto)", what, ref, math.Min(ev*0.8, 3)))
+			h = append(h, fmt.Sprintf("underexposed: %s %.2f; try exposure %+.1f (or run rawroom auto)", what, ref, math.Min(ev*0.8, 3)))
 		case ev < -0.4:
 			h = append(h, fmt.Sprintf("bright: %s %.2f; try exposure %+.1f or highlights -30", what, ref, math.Max(ev*0.8, -2)))
 		}

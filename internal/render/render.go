@@ -8,9 +8,9 @@ import (
 	"image"
 	"math"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/lut"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/lut"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // pipeline holds every parameter converted into the form the per-pixel

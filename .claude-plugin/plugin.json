@@ -1,13 +1,13 @@
 {
-  "name": "pixclia",
+  "name": "rawroom",
   "version": "0.1.0",
   "description": "Fast offline photo editor for AI agents: develop RAW (CR2, CR3, ARW, RW2, DNG) and JPEG, apply LUTs and presets, batch-edit and review with contact sheets, through an MCP server and a skill.",
   "author": {
     "name": "lostsh",
     "url": "https://github.com/lostsh"
   },
-  "homepage": "https://github.com/lostsh/pixclia",
-  "repository": "https://github.com/lostsh/pixclia",
+  "homepage": "https://github.com/lostsh/rawroom",
+  "repository": "https://github.com/lostsh/rawroom",
   "license": "MIT",
   "keywords": [
     "photo",
@@ -20,11 +20,11 @@
     "mcp"
   ],
   "mcpServers": {
-    "pixclia": {
+    "rawroom": {
       "command": "npx",
       "args": [
         "-y",
-        "pixclia",
+        "rawroom",
         "mcp"
       ]
     }

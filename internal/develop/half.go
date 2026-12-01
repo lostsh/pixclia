@@ -3,7 +3,7 @@ package develop
 import (
 	"math"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // runHalf is the superpixel path: every bs×bs block of photosites (2×2 for

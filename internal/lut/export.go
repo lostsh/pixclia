@@ -159,7 +159,7 @@ func cubeHeader(bw *bufio.Writer, title string) {
 	if title != "" {
 		fmt.Fprintf(bw, "TITLE \"%s\"\n", strings.ReplaceAll(title, "\"", "'"))
 	}
-	fmt.Fprintf(bw, "# written by pixclia\n")
+	fmt.Fprintf(bw, "# written by rawroom\n")
 }
 
 func writeRows(bw *bufio.Writer, d []float32) {

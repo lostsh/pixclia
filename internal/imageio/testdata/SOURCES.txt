@@ -1,4 +1,4 @@
-All files here are synthetic and made for pixclia (no third-party content;
+All files here are synthetic and made for rawroom (no third-party content;
 same licence as the project). They were written by ImageMagick 6.9.11-60
 Q16 from one generated image, `convert -seed 7 -size 40x30 plasma:fractal
 -depth 16 src16.png`:

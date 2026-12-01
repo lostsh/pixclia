@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // PP3 is a parsed RawTherapee processing profile: an INI file of
@@ -76,7 +76,7 @@ var pp3Silent = map[string]bool{
 }
 
 // pp3Raw sections only matter when RawTherapee develops a raw file itself
-// (demosaicing, raw black levels, input profiles). pixclia has its own
+// (demosaicing, raw black levels, input profiles). rawroom has its own
 // raw development, so they are summarised in one warning.
 var pp3Raw = map[string]bool{
 	"RAW": true, "RAW Bayer": true, "RAW X-Trans": true, "Color Management": true,
@@ -130,9 +130,9 @@ func isPP3Neutral(sec, k, v string) bool {
 	return false
 }
 
-// ConvertPP3 maps a RawTherapee profile to pixclia parameters. dir is the
+// ConvertPP3 maps a RawTherapee profile to rawroom parameters. dir is the
 // profile's folder, used to resolve a relative film simulation CLUT. Most
-// RawTherapee tools differ in algorithm from pixclia's sliders, so every
+// RawTherapee tools differ in algorithm from rawroom's sliders, so every
 // mapping that is not one-to-one says so in a warning.
 func ConvertPP3(data []byte, dir string) (*Result, error) {
 	p, err := ParsePP3(data)
@@ -195,7 +195,7 @@ func ConvertPP3(data []byte, dir string) (*Result, error) {
 			}
 			if v, ok := num(s, "Contrast"); ok && v != 0 {
 				b.set("contrast", v, "Exposure/Contrast")
-				b.warn("Exposure/Contrast=%g mapped to contrast=%g (RawTherapee's contrast curve differs from pixclia's; approximate)", v, v)
+				b.warn("Exposure/Contrast=%g mapped to contrast=%g (RawTherapee's contrast curve differs from rawroom's; approximate)", v, v)
 			}
 			if v, ok := num(s, "Saturation"); ok {
 				b.set("saturation", v, "Exposure/Saturation")
@@ -212,13 +212,13 @@ func ConvertPP3(data []byte, dir string) (*Result, error) {
 				"Itcwb_alg", "Itcwb_prim", "Itcwb_sampling", "CompatibilityVersion")
 			switch {
 			case setting == "" || setting == "Camera":
-				// As shot: neutral for pixclia. Temperature is the camera's.
+				// As shot: neutral for rawroom. Temperature is the camera's.
 			case strings.HasPrefix(setting, "auto") || strings.HasPrefix(setting, "Auto"):
 				b.warn("White Balance/Setting=%s not supported (no auto white balance)", setting)
 			case hasK && k > 0:
 				t := tempFromKelvin(k)
 				b.set("temp", t, "White Balance/Temperature")
-				b.warn("absolute white balance %s (%.0f K) approximated as temp=%.0f, assuming the photo was shot at 5500 K (pixclia has relative sliders only)", setting, k, t)
+				b.warn("absolute white balance %s (%.0f K) approximated as temp=%.0f, assuming the photo was shot at 5500 K (rawroom has relative sliders only)", setting, k, t)
 				if g, ok := num(s, "Green"); ok && g != 1 {
 					b.set("tint", (1-g)*100, "White Balance/Green")
 					b.warn("White Balance/Green=%g approximated as tint=%.0f", g, (1-g)*100)
@@ -232,7 +232,7 @@ func ConvertPP3(data []byte, dir string) (*Result, error) {
 			sat, _ := num(s, "Saturated")
 			b.set("vibrance", pastels, "Vibrance/Pastels")
 			if sat != 0 && sat != pastels {
-				b.warn("Vibrance/Saturated=%g not mapped (pixclia's vibrance follows Pastels=%g)", sat, pastels)
+				b.warn("Vibrance/Saturated=%g not mapped (rawroom's vibrance follows Pastels=%g)", sat, pastels)
 			}
 			if pastels != 0 {
 				b.warn("Vibrance/Pastels=%g mapped to vibrance (approximate: different algorithm)", pastels)
@@ -343,7 +343,7 @@ func ConvertPP3(data []byte, dir string) (*Result, error) {
 		b.warn("%s", g)
 	}
 	if len(raw) > 0 {
-		b.warn("raw development / colour management sections ignored (pixclia develops raws itself and works in sRGB): %s", strings.Join(raw, ", "))
+		b.warn("raw development / colour management sections ignored (rawroom develops raws itself and works in sRGB): %s", strings.Join(raw, ", "))
 	}
 	return b.finish(), nil
 }
@@ -385,7 +385,7 @@ func pp3Curve(v string) (typ int, pts [][2]float64, err error) {
 }
 
 // pp3ToneCurves maps [Exposure] Curve and Curve2, applied one after the
-// other in RawTherapee, to pixclia's rgb curve. When both are set they are
+// other in RawTherapee, to rawroom's rgb curve. When both are set they are
 // composed by sampling 17 points (piecewise linear between the control
 // points), which loses some smoothness.
 func pp3ToneCurves(b *builder, p *PP3, used map[string]bool) {
@@ -454,7 +454,7 @@ func linInterp(pts [][2]float64, x float64) float64 {
 }
 
 // pp3FilmSim maps the film simulation CLUT. RawTherapee stores the name
-// relative to its own CLUT folder, which pixclia cannot know, so the file
+// relative to its own CLUT folder, which rawroom cannot know, so the file
 // is used only when it resolves as given or next to the profile.
 func pp3FilmSim(b *builder, name, dir string) {
 	if name == "" {
@@ -483,7 +483,7 @@ func pp3FilmSim(b *builder, name, dir string) {
 
 // pp3HSV approximates the HSV equalizer. Its three curves are "flat"
 // curves (type;x;y;left;right;... with y = 0.5 neutral) over hue x in 0..1
-// (red at 0). They are sampled at pixclia's eight band centres with
+// (red at 0). They are sampled at rawroom's eight band centres with
 // periodic linear interpolation; y-0.5 of ±0.5 becomes ±100. RawTherapee
 // interpolates smoothly and its hue shift range differs, so this is
 // approximate.

@@ -13,7 +13,7 @@
 <line x1="670.0" x2="670.0" y1="34" y2="268" class="grid"/>
 <text x="670.0" y="282" class="ax" text-anchor="middle">14 s</text>
 <text x="8" y="52" class="case">jpeg12</text>
-<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="71" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="58" width="18.4" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="208.1" x2="208.8" y1="67" y2="67" class="err"/>
 <text x="214.4" y="71" class="val">0.52 s</text>
@@ -30,7 +30,7 @@
 <line x1="403.3" x2="437.2" y1="133" y2="133" class="err"/>
 <text x="426.3" y="137" class="val">6.56 s</text>
 <text x="8" y="166" class="case">jpeg24</text>
-<text x="184" y="185" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="185" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="172" width="43.3" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="232.5" x2="234.0" y1="181" y2="181" class="err"/>
 <text x="239.3" y="185" class="val">1.23 s</text>

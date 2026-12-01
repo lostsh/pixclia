@@ -17,10 +17,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lostsh/pixclia/internal/geom"
-	"github.com/lostsh/pixclia/internal/imageio"
-	"github.com/lostsh/pixclia/internal/recipe"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/geom"
+	"github.com/lostsh/rawroom/internal/imageio"
+	"github.com/lostsh/rawroom/internal/recipe"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // Timing records the seconds spent in each stage for one image.
@@ -492,7 +492,7 @@ func process(j job) EditResult {
 		if isRawExt(j.In) && res.Error.Code == "unsupported_format" {
 			// A raw container or compression variant the decoders do not
 			// handle (e.g. Canon sRAW). The embedded preview usually works.
-			res.Error.Hint = "this raw variant is not supported yet; pixclia preview IN OUT uses the embedded JPEG preview, and pixclia info shows what was detected"
+			res.Error.Hint = "this raw variant is not supported yet; rawroom preview IN OUT uses the embedded JPEG preview, and rawroom info shows what was detected"
 		}
 		t.Error = res.Error.Message
 		t.Decode, t.Render, t.Encode = round3(t.Decode), round3(t.Render), round3(t.Encode)
@@ -668,7 +668,7 @@ func saveJPEGRows(path string, f *render.Frame, o recipe.Output) (int64, int, er
 // writeAtomic writes data to a temporary file renamed into place, so a
 // reader never sees half a file.
 func writeAtomic(path string, data []byte) error {
-	tmp, err := os.CreateTemp(filepath.Dir(path), ".pixclia-*")
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".rawroom-*")
 	if err != nil {
 		return err
 	}

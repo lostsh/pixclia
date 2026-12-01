@@ -18,10 +18,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/exif"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/exif"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Decoder is a registered input format. Formats other than JPEG and PNG

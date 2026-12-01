@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/lut"
+	"github.com/lostsh/rawroom/internal/lut"
 )
 
 // slider describes one scalar parameter: default value and allowed range.
@@ -249,7 +249,7 @@ func Range(name string) (lo, hi, def float64, ok bool) {
 }
 
 // ParamInfo describes one parameter for machine consumers (the JSON
-// Schema printed by `pixclia schema`, the MCP list_params tool and agent
+// Schema printed by `rawroom schema`, the MCP list_params tool and agent
 // documentation). It is derived from the same registry that validates
 // values, so it cannot drift from what Set accepts.
 type ParamInfo struct {

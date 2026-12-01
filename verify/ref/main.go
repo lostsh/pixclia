@@ -1,5 +1,5 @@
 // ref: float64 reference HaldCLUT application (trilinear and tetrahedral),
-// written independently of pixclia, and error statistics of tool outputs.
+// written independently of rawroom, and error statistics of tool outputs.
 // usage: ref in.png hald.png interp out1.png [out2.png ...]
 package main
 

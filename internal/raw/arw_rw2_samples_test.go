@@ -10,15 +10,15 @@ import (
 	"time"
 )
 
-// arwSamplesDir returns the raw sample directory when PIXCLIA_SAMPLES is set
+// arwSamplesDir returns the raw sample directory when RAWROOM_SAMPLES is set
 // (its value, or the default location when the value is not a directory).
 func arwSamplesDir(t *testing.T) string {
-	v := os.Getenv("PIXCLIA_SAMPLES")
+	v := os.Getenv("RAWROOM_SAMPLES")
 	if v == "" {
-		t.Skip("PIXCLIA_SAMPLES not set")
+		t.Skip("RAWROOM_SAMPLES not set")
 	}
 	if st, err := os.Stat(v); err != nil || !st.IsDir() {
-		t.Skipf("PIXCLIA_SAMPLES=%s is not a directory", v)
+		t.Skipf("RAWROOM_SAMPLES=%s is not a directory", v)
 	}
 	return v
 }

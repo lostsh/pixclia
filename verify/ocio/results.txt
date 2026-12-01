@@ -1,7 +1,7 @@
-# pixclia internal/lut vs OpenColorIO 2.6.0 (PyOpenColorIO, FileTransform, OPTIMIZATION_NONE;
+# rawroom internal/lut vs OpenColorIO 2.6.0 (PyOpenColorIO, FileTransform, OPTIMIZATION_NONE;
 # CDLs via CDLTransform with style CDL_ASC). 54 LUT files (OCIO test data, colour-science cubes,
 # synthetic csp/spi/look), 4828 colours each over [0,1]. Absolute errors on float outputs.
-# Reproduce: ocio_ref.py OUT --synth <files>; PIXCLIA_OCIO_REF=OUT go test ./internal/lut -run AgainstOCIO -v
+# Reproduce: ocio_ref.py OUT --synth <files>; RAWROOM_OCIO_REF=OUT go test ./internal/lut -run AgainstOCIO -v
 discreet-3d-lut.3dl                      tetrahedral 3dl    mean 8.89e-09  max 1.19e-07  (max |out| 1)
 discreet-3d-lut.3dl                      trilinear   3dl    mean 1.64e-08  max 1.79e-07  (max |out| 1)
 lustre_33x33x33.3dl                      tetrahedral 3dl    mean 8.99e-09  max 1.19e-07  (max |out| 1)

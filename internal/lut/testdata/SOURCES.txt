@@ -12,6 +12,6 @@ Test LUTs copied unmodified from:
   matrix_3x4_example.clf, lut1d_example.clf (tests/data/files/clf/)
     https://github.com/AcademySoftwareFoundation/OpenColorIO, main branch, downloaded 2026-11-27, unmodified
     BSD-3-Clause, see LICENSE.opencolorio
-Synthetic files written for pixclia by verify/ocio/ocio_ref.py --synth (MIT, like pixclia):
+Synthetic files written for rawroom by verify/ocio/ocio_ref.py --synth (MIT, like rawroom):
   synth_prelut.csp, synth_1d.csp, synth.look, synth_3c.spi1d
 ocio_golden.tsv: OpenColorIO 2.6.0 outputs for the files above (verify/ocio/ocio_ref.py --golden)

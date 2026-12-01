@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // scene builds a synthetic photo: a grey-ish background with a gradient,

@@ -275,7 +275,7 @@ func (s *Server) call(ctx context.Context, t Tool, args json.RawMessage) (res *R
 	return t.Handler(ctx, args)
 }
 
-// errorJSON lets an error type provide its own JSON form (e.g. pixclia's
+// errorJSON lets an error type provide its own JSON form (e.g. rawroom's
 // {"code","message","hint"}).
 func errorJSON(err error) ([]byte, bool) {
 	var m json.Marshaler

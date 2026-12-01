@@ -2,7 +2,7 @@
 # usage: hald_one.sh V clut.png image.png -> one TSV line (MAE in %, max in 8-bit levels):
 #  clut image | px8tri~im8 | px16tri~im16 | trunc(px16tri)~im8 | trunc(px16tri)~ff8tri | trunc(px16tet)~ff8tet | px16tri~float64 | px16tet~float64
 V=$1; H=$2; I=$3
-P=${PIXCLI:-pixclia}
+P=${PIXCLI:-rawroom}
 FF=${FFMPEG:-ffmpeg}
 hn=$(basename $H .png); in=$(basename $I .png); o=$V/out/hald/$hn/$in; mkdir -p $o
 convert $I -depth 16 $o/in16.png

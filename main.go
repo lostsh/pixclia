@@ -1,11 +1,11 @@
-// Command pixclia is a fast photo editor for scripts and AI agents.
+// Command rawroom is a fast photo editor for scripts and AI agents.
 //
-//	pixclia edit in.jpg -o out.jpg --set exposure=0.3 --resize 2048
-//	pixclia batch --recipe look.json --out-dir out/ 'photos/*.jpg'
-//	pixclia info | analyze | auto | preview | contact | compare | schema | formats | mcp | version
+//	rawroom edit in.jpg -o out.jpg --set exposure=0.3 --resize 2048
+//	rawroom batch --recipe look.json --out-dir out/ 'photos/*.jpg'
+//	rawroom info | analyze | auto | preview | contact | compare | schema | formats | mcp | version
 //
-// The original forms keep working: `pixclia in.jpg out.jpg --set ...`,
-// `pixclia --batch jobs.json`, `pixclia --list-params`, `xmp2json` and
+// The original forms keep working: `rawroom in.jpg out.jpg --set ...`,
+// `rawroom --batch jobs.json`, `rawroom --list-params`, `xmp2json` and
 // `hald2cube`. Every command accepts --json: results go to stdout as one
 // JSON document with stable keys, and errors go to stderr as
 // {"error":{"code","message","hint"}} with a documented exit status (see
@@ -23,8 +23,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // Exit codes. Agents branch on these, so they never change meaning.
@@ -41,22 +41,22 @@ const (
 // version is set at release time with -ldflags "-X main.version=v1.2.3".
 var version = "dev"
 
-const usage = `pixclia — photo editor for scripts and AI agents
+const usage = `rawroom — photo editor for scripts and AI agents
 
 usage:
-  pixclia edit IN... (-o OUT | --out-dir DIR) [edit options]
-  pixclia batch JOBS.json | --recipe R.json --out-dir DIR INPUTS...
-  pixclia info FILE...            metadata without decoding pixels
-  pixclia analyze FILE...         exposure, clipping, cast, colour, noise, skin (JSON)
-  pixclia auto FILE... [--look natural] [-o recipe.json]   solve exposure/WB/tones to targets
-  pixclia preview IN OUT [--max 1024] [edit options]       fast small render
-  pixclia contact FILES... -o sheet.jpg [--cell 256] [--cols N]   labelled contact sheet
-  pixclia compare A B             difference metrics
-  pixclia schema | params | formats | version
-  pixclia mcp                     Model Context Protocol server on stdio
-  pixclia preset import P.xmp     preset (.xmp .lrtemplate .pp3 .costyle .dtstyle) -> params; alias xmp2json
-  pixclia lut convert IN OUT.cube [--size 33]   any supported LUT format -> .cube
-  pixclia hald2cube in.png out.cube [--size N]
+  rawroom edit IN... (-o OUT | --out-dir DIR) [edit options]
+  rawroom batch JOBS.json | --recipe R.json --out-dir DIR INPUTS...
+  rawroom info FILE...            metadata without decoding pixels
+  rawroom analyze FILE...         exposure, clipping, cast, colour, noise, skin (JSON)
+  rawroom auto FILE... [--look natural] [-o recipe.json]   solve exposure/WB/tones to targets
+  rawroom preview IN OUT [--max 1024] [edit options]       fast small render
+  rawroom contact FILES... -o sheet.jpg [--cell 256] [--cols N]   labelled contact sheet
+  rawroom compare A B             difference metrics
+  rawroom schema | params | formats | version
+  rawroom mcp                     Model Context Protocol server on stdio
+  rawroom preset import P.xmp     preset (.xmp .lrtemplate .pp3 .costyle .dtstyle) -> params; alias xmp2json
+  rawroom lut convert IN OUT.cube [--size 33]   any supported LUT format -> .cube
+  rawroom hald2cube in.png out.cube [--size N]
 
 edit options:
   --recipe R.json  --params P.json  --preset P.xmp  --set k=v,...  --lut F.cube|F.png
@@ -68,8 +68,8 @@ edit options:
   --dry-run  --save-recipe R.json  --times T.json  --json
 
 legacy:
-  pixclia IN OUT [edit options]      pixclia --batch JOBS.json [--times T] [--jobs N]
-  pixclia --list-params
+  rawroom IN OUT [edit options]      rawroom --batch JOBS.json [--times T] [--jobs N]
+  rawroom --list-params
 
 exit codes: 0 ok, 1 failure, 2 usage, 3 invalid recipe/params, 4 not found,
 5 unsupported, 6 batch partly failed. Docs: AGENTS.md, docs/cli.md.`
@@ -88,7 +88,7 @@ func (e *cliError) Error() string { return e.Message }
 func (e *cliError) Unwrap() error { return e.cause }
 
 func usageErr(format string, a ...any) *cliError {
-	return &cliError{Code: "usage", Message: fmt.Sprintf(format, a...), Hint: "run pixclia --help", exit: exitUsage}
+	return &cliError{Code: "usage", Message: fmt.Sprintf(format, a...), Hint: "run rawroom --help", exit: exitUsage}
 }
 
 func invalidErr(err error) *cliError {
@@ -97,7 +97,7 @@ func invalidErr(err error) *cliError {
 		return ce
 	}
 	return &cliError{Code: "invalid_recipe", Message: err.Error(),
-		Hint: "pixclia params lists every parameter with its range; pixclia schema prints the recipe JSON Schema",
+		Hint: "rawroom params lists every parameter with its range; rawroom schema prints the recipe JSON Schema",
 		exit: exitInvalid, cause: err}
 }
 
@@ -113,10 +113,10 @@ func classify(err error) *cliError {
 		return &cliError{Code: "not_found", Message: msg, Hint: "check the path (globs must match at least one file)", exit: exitNotFound, cause: err}
 	case errors.Is(err, develop.ErrNotImplemented):
 		return &cliError{Code: "not_implemented", Message: msg,
-			Hint: "this raw development feature is not implemented; try the default --raw-* options, or `pixclia preview` (embedded preview)", exit: exitUnsupported, cause: err}
+			Hint: "this raw development feature is not implemented; try the default --raw-* options, or `rawroom preview` (embedded preview)", exit: exitUnsupported, cause: err}
 	case errors.Is(err, raw.ErrUnsupported), errors.Is(err, image.ErrFormat),
 		strings.Contains(msg, "invalid JPEG format"), strings.Contains(msg, "not a PNG file"):
-		return &cliError{Code: "unsupported_format", Message: msg, Hint: "pixclia formats lists the supported inputs", exit: exitUnsupported, cause: err}
+		return &cliError{Code: "unsupported_format", Message: msg, Hint: "rawroom formats lists the supported inputs", exit: exitUnsupported, cause: err}
 	case strings.Contains(msg, "unknown parameter"), strings.Contains(msg, "out of range"),
 		strings.Contains(msg, "parameter "), strings.Contains(msg, "recipe"), strings.Contains(msg, "output."):
 		return invalidErr(err)
@@ -143,7 +143,7 @@ func runMain(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		b, _ := json.Marshal(map[string]any{"error": ce})
 		fmt.Fprintf(stderr, "%s\n", b)
 	} else {
-		fmt.Fprintln(stderr, "pixclia:", ce.Message)
+		fmt.Fprintln(stderr, "rawroom:", ce.Message)
 		if ce.Hint != "" && ce.exit != exitFailure {
 			fmt.Fprintln(stderr, "hint:", ce.Hint)
 		}

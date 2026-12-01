@@ -9,12 +9,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/analyze"
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/geom"
-	"github.com/lostsh/pixclia/internal/imageio"
-	"github.com/lostsh/pixclia/internal/raster"
-	"github.com/lostsh/pixclia/internal/recipe"
+	"github.com/lostsh/rawroom/internal/analyze"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/geom"
+	"github.com/lostsh/rawroom/internal/imageio"
+	"github.com/lostsh/rawroom/internal/raster"
+	"github.com/lostsh/rawroom/internal/recipe"
 )
 
 // loadSmall decodes a picture for measurement: the decoder may return a
@@ -184,7 +184,7 @@ func autoFile(path string, req autoRequest) (*AutoOutput, error) {
 	rec.Preset = ""
 	rec.Look = res.Look
 	rec.Params = recipe.ParamsFromMap(res.Params)
-	rec.Doc = fmt.Sprintf("pixclia auto, look %s, for %s", res.Look, filepath.Base(path))
+	rec.Doc = fmt.Sprintf("rawroom auto, look %s, for %s", res.Look, filepath.Base(path))
 	return &AutoOutput{File: path, Recipe: rec, AutoResult: res}, nil
 }
 

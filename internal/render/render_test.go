@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // testPhoto builds a deterministic synthetic "photo" in 8-bit sRGB: hue

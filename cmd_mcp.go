@@ -10,11 +10,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lostsh/pixclia/internal/analyze"
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/mcp"
-	"github.com/lostsh/pixclia/internal/recipe"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/analyze"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/mcp"
+	"github.com/lostsh/rawroom/internal/recipe"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // MarshalJSON gives errors the same shape in MCP tool results as on the
@@ -28,7 +28,7 @@ func (e *cliError) MarshalJSON() ([]byte, error) {
 	return json.Marshal(plain{e.Code, e.Message, e.Hint})
 }
 
-const mcpInstructions = `pixclia edits photos and camera RAW files (CR2, CR3, ARW, RW2, DNG) locally and fast. Typical loop: info -> analyze (numbers, no pixels) -> auto (solved params for a look) -> preview with return_preview to look at a small render -> edit at full size -> contact_sheet to review a batch in one image.
+const mcpInstructions = `rawroom edits photos and camera RAW files (CR2, CR3, ARW, RW2, DNG) locally and fast. Typical loop: info -> analyze (numbers, no pixels) -> auto (solved params for a look) -> preview with return_preview to look at a small render -> edit at full size -> contact_sheet to review a batch in one image.
 Rules of thumb: do not sharpen camera JPEGs (already sharpened); set exposure from skin brightness, not walls (pass a face box to analyze/auto); keep some warmth under tungsten (neutral b* 7-10); check limits_hit in auto results; never overwrite originals.
 Paths are local files. Results are small JSON with output paths; images are only returned (as small JPEG previews) when return_preview is true.`
 
@@ -58,7 +58,7 @@ func newMCPServer() *mcp.Server {
 	ro := map[string]any{"readOnlyHint": true}
 	wr := map[string]any{"readOnlyHint": false, "destructiveHint": false}
 	return &mcp.Server{
-		Name: "pixclia", Version: versionInfo()["version"], Instructions: mcpInstructions,
+		Name: "rawroom", Version: versionInfo()["version"], Instructions: mcpInstructions,
 		Tools: []mcp.Tool{
 			{Name: "info", Title: "Image metadata", Annotations: ro,
 				Description: "Use first on any photo or camera RAW file (CR2, CR3, ARW, RW2, DNG, JPEG, PNG, TIFF): format, size, orientation, colour space/ICC, JPEG quality estimate, EXIF and raw metadata, read from headers (no pixel decoding).",
@@ -356,7 +356,7 @@ func toolPreview(_ context.Context, args json.RawMessage) (*mcp.Result, error) {
 		return nil, err
 	}
 	if a.Output == "" {
-		f, err := os.CreateTemp("", "pixclia-preview-*.jpg")
+		f, err := os.CreateTemp("", "rawroom-preview-*.jpg")
 		if err != nil {
 			return nil, err
 		}

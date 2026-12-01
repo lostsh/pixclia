@@ -7,6 +7,6 @@
   "kernel": "7.3.0",
   "go": "go1.27.4",
   "loadavg_start": "0.93 1.32 1.18",
-  "pixclia": "679f703",
+  "rawroom": "679f703",
   "runs": {"jpeg": 5, "raw": 3, "batch": 2, "warmup": 1}
 }

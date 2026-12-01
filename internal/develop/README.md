@@ -131,7 +131,7 @@ matrix interpolated for their own white. Non-DNG files keep the D65 path
 above. Not implemented: ProfileHueSatMap / ProfileLookTable, dual-illuminant
 `Other` (IlluminantData), BaselineExposureOffset.
 
-Mean ΔE76 against `dcraw_emu -w -o 1 -h` on the DNGs decoded by pixclia
+Mean ΔE76 against `dcraw_emu -w -o 1 -h` on the DNGs decoded by rawroom
 (`TestSamplesDNGColour`; LibRaw uses one matrix and no ForwardMatrix, so
 this measures the size of the change, not an error):
 
@@ -202,7 +202,7 @@ it is exact to 1e-4 from 2^-14 to the white point.
 
 Unit tests use synthetic mosaics (flat fields, tiling seams, orientation,
 blown highlights, X-Trans, linear raw, kelvin WB, camera lookup). Sample
-tests run only with `PIXCLIA_SAMPLES` set; they decode through LibRaw as a
+tests run only with `RAWROOM_SAMPLES` set; they decode through LibRaw as a
 black box (`testdata/librawdump/librawdump.c`, built on the fly) so the
-developer can be checked independently of pixclia's decoders. See the top
+developer can be checked independently of rawroom's decoders. See the top
 of samples_test.go for the environment variables.

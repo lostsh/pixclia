@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 func load(t *testing.T, path string) *Result {

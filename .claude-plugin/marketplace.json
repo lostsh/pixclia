@@ -1,13 +1,13 @@
 {
-  "name": "pixclia",
+  "name": "rawroom",
   "owner": {
     "name": "lostsh",
     "url": "https://github.com/lostsh"
   },
-  "description": "pixclia: photo editing tools for AI agents",
+  "description": "rawroom: photo editing tools for AI agents",
   "plugins": [
     {
-      "name": "pixclia",
+      "name": "rawroom",
       "source": "./",
       "description": "Fast offline photo editor for AI agents: develop RAW (CR2, CR3, ARW, RW2, DNG) and JPEG, apply LUTs and presets, batch-edit and review with contact sheets, through an MCP server and a skill.",
       "category": "media",

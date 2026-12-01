@@ -1,7 +1,7 @@
-# pixclia command-line reference
+# rawroom command-line reference
 
 ```
-pixclia COMMAND [args] [--json]
+rawroom COMMAND [args] [--json]
 ```
 
 Flags can go anywhere on the line, in the form `--k v` or `--k=v`; `--` ends the flags. With `--json`, each command
@@ -11,10 +11,10 @@ with one of the codes in [Exit codes](#exit-codes). Without `--json`, output is 
 ## edit
 
 ```
-pixclia edit IN -o OUT [options]
-pixclia edit IN OUT [options]
-pixclia edit IN... --out-dir DIR [--name TEMPLATE] [options]
-pixclia IN OUT [options]                      # original form
+rawroom edit IN -o OUT [options]
+rawroom edit IN OUT [options]
+rawroom edit IN... --out-dir DIR [--name TEMPLATE] [options]
+rawroom IN OUT [options]                      # original form
 ```
 
 | option | meaning |
@@ -68,9 +68,9 @@ images give `{ok, failed, seconds, results: [...]}`.
 ## batch
 
 ```
-pixclia batch JOBS.json [options]
-pixclia batch --recipe R.json --out-dir DIR [--name T] INPUTS...
-pixclia --batch JOBS.json [--times T] [--jobs N]          # original form
+rawroom batch JOBS.json [options]
+rawroom batch --recipe R.json --out-dir DIR [--name T] INPUTS...
+rawroom --batch JOBS.json [--times T] [--jobs N]          # original form
 ```
 
 A jobs file is either an array (the original format) or an object:
@@ -89,11 +89,11 @@ others, and the batch exits with code 6.
 
 ## info
 
-`pixclia info FILE...` reads the file headers only. It reports `format`, `bytes`, stored and display size, `orientation`,
+`rawroom info FILE...` reads the file headers only. It reports `format`, `bytes`, stored and display size, `orientation`,
 `bit_depth`, `color_model` and `color_space` (`srgb`, `display-p3`, `adobe-rgb`, `prophoto`, `camera`, `other` or
 `unknown`). Depending on the file it also gives:
 
-- `icc`: description, version, whether the profile is equivalent to sRGB, and whether pixclia can use it;
+- `icc`: description, version, whether the profile is equivalent to sRGB, and whether rawroom can use it;
 - `jpeg`: estimated quality, progressive or not, chroma subsampling;
 - `exif`: make, model, lens, ISO, shutter, aperture, focal length, date;
 - `raw`: format, compression, bits, CFA, black and white levels, as-shot white balance, crop, embedded preview size.
@@ -101,7 +101,7 @@ others, and the batch exits with code 6.
 ## analyze
 
 ```
-pixclia analyze FILE... [--max-dim 1024] [--face x0,y0,x1,y1] [--no-skin]
+rawroom analyze FILE... [--max-dim 1024] [--face x0,y0,x1,y1] [--no-skin]
 ```
 
 All measurements are made on display-encoded 8-bit values.
@@ -124,7 +124,7 @@ Noise and sharpness depend on the analysis scale. Use `--max-dim 0` to judge the
 ## auto
 
 ```
-pixclia auto FILE... [--look neutral|natural|crisp|moody|film] [--target k=v,...]
+rawroom auto FILE... [--look neutral|natural|crisp|moody|film] [--target k=v,...]
              [--face box | --faces faces.json | --detect-skin] [--style R.json] [--max-dim 400]
              [-o recipe.json | --out-dir DIR] [--render OUT | --render-dir DIR] [--jobs N]
 ```
@@ -161,13 +161,13 @@ with `contact`.
 
 ## preview
 
-`pixclia preview IN OUT [--max 1024] [edit options]` renders a small result. With no edits, a raw file's embedded JPEG
+`rawroom preview IN OUT [--max 1024] [edit options]` renders a small result. With no edits, a raw file's embedded JPEG
 preview is used. The result includes `source`: `embedded` or `render`.
 
 ## contact
 
 ```
-pixclia contact FILES... -o sheet.jpg [--cell 256] [--cols N] [--label name|index|none] [--title T] [recipe options]
+rawroom contact FILES... -o sheet.jpg [--cell 256] [--cols N] [--label name|index|none] [--title T] [recipe options]
 ```
 
 Builds a grid on a dark background. Under each picture it prints the 1-based index and the file name in a built-in 5×7

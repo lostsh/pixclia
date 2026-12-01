@@ -284,7 +284,7 @@ func TestSchemaFormatsVersionParams(t *testing.T) {
 	}
 }
 
-// TestMCPServer drives `pixclia mcp` over pipes with real tools.
+// TestMCPServer drives `rawroom mcp` over pipes with real tools.
 func TestMCPServer(t *testing.T) {
 	dir := t.TempDir()
 	in := filepath.Join(dir, "in.jpg")
@@ -327,7 +327,7 @@ func TestMCPServer(t *testing.T) {
 		return v, content
 	}
 	init := call("initialize", map[string]any{"protocolVersion": "2025-06-18", "capabilities": map[string]any{}, "clientInfo": map[string]any{"name": "test", "version": "0"}})
-	if init["serverInfo"].(map[string]any)["name"] != "pixclia" {
+	if init["serverInfo"].(map[string]any)["name"] != "rawroom" {
 		t.Fatalf("initialize %v", init)
 	}
 	tools := call("tools/list", nil)["tools"].([]any)

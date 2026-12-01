@@ -1,6 +1,6 @@
 // Package analyze measures pictures so an agent can decide edits without
 // looking at them, and solves per-photo corrections toward look targets
-// (pixclia auto).
+// (rawroom auto).
 //
 // Every measurement is made on 8-bit sRGB-encoded pixels — the values a
 // viewer sees — so that a target such as "median luma 0.45" means the
@@ -13,8 +13,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Frame holds whole-picture statistics used as solver targets.

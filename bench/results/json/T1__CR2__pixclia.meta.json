@@ -1,1 +1,0 @@
-{"task":"T1","case":"CR2","tool":"pixclia","version":"679f703","notes":"raw auto-detected; default development (RCD demosaic, camera WB)","command":"\"$PIXCLIA\" \"$IN\" \"$OUT\" --quality 90","input":"bench/.work/inputs/CR2.CR2","runs":3,"status":"ok","rss_kb":800432,"out_bytes":4054496,"out_dims":"6720x4480","out_files":1,"outdir":"bench/results/raw/T1/CR2/pixclia"}

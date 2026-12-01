@@ -8,13 +8,13 @@ import (
 )
 
 // TestMakeFixtures regenerates testdata/*.jpg with ImageMagick. It only
-// runs when PIXCLIA_MAKE_FIXTURES=1; the files are committed so the
+// runs when RAWROOM_MAKE_FIXTURES=1; the files are committed so the
 // normal test run does not depend on external tools. The pixels are the
 // synthetic testImage pattern, so the fixtures carry no third-party
 // content.
 func TestMakeFixtures(t *testing.T) {
-	if os.Getenv("PIXCLIA_MAKE_FIXTURES") != "1" {
-		t.Skip("set PIXCLIA_MAKE_FIXTURES=1 to regenerate")
+	if os.Getenv("RAWROOM_MAKE_FIXTURES") != "1" {
+		t.Skip("set RAWROOM_MAKE_FIXTURES=1 to regenerate")
 	}
 	needTool(t, "convert")
 	os.MkdirAll("testdata", 0o755)

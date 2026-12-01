@@ -9,7 +9,7 @@ import (
 
 // The standard flag package stops at the first positional argument and
 // has no long/short aliases; agents write flags after the files
-// ("pixclia edit a.jpg -o b.jpg --json"), so pixclia uses this small
+// ("rawroom edit a.jpg -o b.jpg --json"), so rawroom uses this small
 // parser instead: flags anywhere, --k v or --k=v, repeatable values, and
 // "--" to end flags.
 

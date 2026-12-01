@@ -3,7 +3,7 @@ package geom
 import (
 	"math"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // StraightenSize returns the size of the largest axis-aligned rectangle

@@ -1,10 +1,10 @@
 // Copyright 2019-2025 LibRaw LLC (info@libraw.org)
-// Go port (data only) for pixclia, 2026.
+// Go port (data only) for rawroom, 2026.
 //
 // This file is licensed under the COMMON DEVELOPMENT AND DISTRIBUTION
 // LICENSE (CDDL) Version 1.0, the CDDL option of LibRaw's LGPL-2.1 /
 // CDDL-1.0 dual licence (https://opensource.org/license/cddl-1-0). It is
-// NOT covered by pixclia's MIT licence; see NOTICE.
+// NOT covered by rawroom's MIT licence; see NOTICE.
 //
 // Source: LibRaw 0.22.3, src/tables/colordata.cpp (adobe_coeff table:
 // "All matrices are from Adobe DNG Converter unless otherwise noted") and

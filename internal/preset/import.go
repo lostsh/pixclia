@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // Import reads a preset file and converts it, choosing the parser by
@@ -48,7 +48,7 @@ func Import(path string) (*Result, error) {
 }
 
 // builder collects parameters and warnings for the non-Adobe formats with
-// the same discipline as Convert: values are clamped to pixclia's ranges
+// the same discipline as Convert: values are clamped to rawroom's ranges
 // (with a warning), defaults are dropped, and every approximation is said.
 type builder struct {
 	res     *Result
@@ -76,7 +76,7 @@ func (b *builder) set(param string, v float64, from string) {
 	}
 	if v < lo || v > hi {
 		c := math.Min(math.Max(v, lo), hi)
-		b.warn("%s=%g is outside pixclia's %s range [%g, %g]; clamped to %g", from, v, param, lo, hi, c)
+		b.warn("%s=%g is outside rawroom's %s range [%g, %g]; clamped to %g", from, v, param, lo, hi, c)
 		v = c
 	}
 	v = math.Round(v*1000) / 1000
@@ -147,7 +147,7 @@ func (b *builder) finish() *Result {
 // hue in degrees and a saturation in 0..100. The hue is that of the gain
 // vector read as a colour; the saturation is its spread, scaled so that a
 // spread of 0.5 (for example 1.25, 1, 0.75) is full strength. This is an
-// approximation: pixclia's grading tints toward a hue, it does not
+// approximation: rawroom's grading tints toward a hue, it does not
 // multiply channels.
 func gainsToGrade(r, g, bl float64) (hue, sat float64) {
 	mx := math.Max(r, math.Max(g, bl))
@@ -170,7 +170,7 @@ func gainsToGrade(r, g, bl float64) (hue, sat float64) {
 	return math.Round(hue), math.Min(100, d*200)
 }
 
-// tempFromKelvin converts an absolute white balance to pixclia's relative
+// tempFromKelvin converts an absolute white balance to rawroom's relative
 // temp slider the same way Convert does for Lightroom: a shift from an
 // assumed 5500 K shot, one unit per mired.
 func tempFromKelvin(k float64) float64 { return 1e6/5500 - 1e6/k }

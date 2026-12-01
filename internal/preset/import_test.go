@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/lut"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/lut"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // imp imports a preset through Import and checks the renderer accepts the
@@ -73,7 +73,7 @@ func TestPP3(t *testing.T) {
 		"Missing Film.png\" not found",
 		"[Gradient] Degree=30, Strength=0.6",
 		"[Dehaze] (disabled)",
-		"raw development / colour management sections ignored (pixclia develops raws itself and works in sRGB): RAW Bayer, Color Management",
+		"raw development / colour management sections ignored (rawroom develops raws itself and works in sRGB): RAW Bayer, Color Management",
 		"absolute white balance Custom (6500 K)",
 	)
 	for _, w := range res.Warnings {

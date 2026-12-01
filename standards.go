@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/lut"
-	"github.com/lostsh/pixclia/internal/recipe"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/lut"
+	"github.com/lostsh/rawroom/internal/recipe"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
-// cmdPreset: `pixclia preset import FILE` converts a preset in any
+// cmdPreset: `rawroom preset import FILE` converts a preset in any
 // supported format (.xmp, .lrtemplate, .pp3, .costyle, .dtstyle) to
 // params JSON; `xmp2json` is the historical name of the same command.
 func cmdPreset(e *env, args []string) error {
@@ -24,7 +24,7 @@ func cmdPreset(e *env, args []string) error {
 	return cmdXMP2JSON(e, args[1:])
 }
 
-// cmdLUT: `pixclia lut convert IN OUT.cube [--size 33]` converts any LUT
+// cmdLUT: `rawroom lut convert IN OUT.cube [--size 33]` converts any LUT
 // this build reads (lut.Extensions) to a .cube file: exactly when the
 // cube format can hold it, baked at --size otherwise.
 func cmdLUT(e *env, args []string) error {
@@ -62,7 +62,7 @@ func cmdLUT(e *env, args []string) error {
 }
 
 // xmp2json converts a preset (Lightroom / Camera Raw, RawTherapee,
-// Capture One, darktable) to pixclia params JSON
+// Capture One, darktable) to rawroom params JSON
 // on out, with one warning per line on errOut for everything that could
 // not be mapped exactly.
 func xmp2json(path string, out, errOut io.Writer) error {

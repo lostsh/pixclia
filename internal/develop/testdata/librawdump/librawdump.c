@@ -1,9 +1,9 @@
 /*
  * librawdump: test-only helper that uses LibRaw as a black box to dump the
  * unprocessed sensor data and the metadata package develop needs, so it
- * can be tested on real raw files independently of pixclia's own decoders.
+ * can be tested on real raw files independently of rawroom's own decoders.
  * It only calls LibRaw's public API (no LibRaw code is copied) and is never
- * built into pixclia. Copyright (c) 2026 pixclia authors, MIT licence.
+ * built into rawroom. Copyright (c) 2026 rawroom authors, MIT licence.
  *
  * Build:
  *   gcc -O2 -o librawdump librawdump.c -I$LIBRAW/include \

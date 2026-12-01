@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 //
-// Adapted for pixclia from Go's image/jpeg/dct.go (BSD-3-Clause, see
+// Adapted for rawroom from Go's image/jpeg/dct.go (BSD-3-Clause, see
 // NOTICE): the integer LLM transforms are unchanged so that decoded pixels
-// and encoded coefficients match image/jpeg exactly; pixclia added the
+// and encoded coefficients match image/jpeg exactly; rawroom added the
 // zero-row shortcut, fused dequantisation / level shift / clamping, and
 // the reduced-size inverse transforms used for DCT-domain scaling.
 

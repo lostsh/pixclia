@@ -10,8 +10,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 func matNear(t *testing.T, what string, got, want Mat3, tol float64) {
@@ -130,7 +130,7 @@ func TestBuildRoundTrip(t *testing.T) {
 	if !mustParse(t, SRGBProfile()).IsSRGB() || mustParse(t, DisplayP3Profile()).IsSRGB() {
 		t.Error("IsSRGB wrong on built profiles")
 	}
-	if p := mustParse(t, SRGBProfile()); p.Description != "sRGB (pixclia)" {
+	if p := mustParse(t, SRGBProfile()); p.Description != "sRGB (rawroom)" {
 		t.Errorf("desc %q", p.Description)
 	}
 }
@@ -269,6 +269,6 @@ func TestDumpProfiles(t *testing.T) {
 	if dir == "" {
 		t.Skip("ICC_DUMP_DIR not set")
 	}
-	os.WriteFile(dir+"/pixclia-sRGB.icc", SRGBProfile(), 0o644)
-	os.WriteFile(dir+"/pixclia-DisplayP3.icc", DisplayP3Profile(), 0o644)
+	os.WriteFile(dir+"/rawroom-sRGB.icc", SRGBProfile(), 0o644)
+	os.WriteFile(dir+"/rawroom-DisplayP3.icc", DisplayP3Profile(), 0o644)
 }

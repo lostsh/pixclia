@@ -8,9 +8,9 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/lostsh/pixclia/internal/geom"
-	"github.com/lostsh/pixclia/internal/raster"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/geom"
+	"github.com/lostsh/rawroom/internal/raster"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // Targets are what the solver aims for, measured on the rendered result.

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/lut"
+	"github.com/lostsh/rawroom/internal/lut"
 )
 
 func writeJPEG(t *testing.T, path string) {

@@ -1,6 +1,6 @@
 # Security and robustness
 
-pixclia is driven by AI agents on files they did not choose: camera raws,
+rawroom is driven by AI agents on files they did not choose: camera raws,
 JPEG/PNG/TIFF images, LUTs, presets and recipes downloaded from anywhere.
 A crash, hang or excessive memory use on a crafted file is a security bug
 (see [SECURITY.md](../SECURITY.md) for reporting).
@@ -11,14 +11,14 @@ A crash, hang or excessive memory use on a crafted file is a security bug
 ARW, RW2), JPEG, PNG, TIFF, embedded ICC profiles and EXIF, LUTs (.cube,
 HaldCLUT PNG, .3dl, .spi1d/.spi3d/.spimtx, .csp, CLF/CTF, CDL .cc/.ccc/.cdl,
 .look), presets (.xmp, .lrtemplate, .pp3, .costyle, .dtstyle), recipe
-JSON, and the JSON-RPC messages of `pixclia mcp`.
+JSON, and the JSON-RPC messages of `rawroom mcp`.
 
-**Trusted:** the command line and the MCP tool arguments' *paths*. pixclia
+**Trusted:** the command line and the MCP tool arguments' *paths*. rawroom
 reads and writes the paths it is given, with the permissions of the user
 running it; it is not a sandbox. An agent host that wants to confine
-pixclia to a directory must do so itself.
+rawroom to a directory must do so itself.
 
-**Goal:** for any untrusted input, pixclia returns a result or an error
+**Goal:** for any untrusted input, rawroom returns a result or an error
 within time and memory roughly proportional to the input size (bounded by
 the limits below). It never executes or evaluates input content (the
 .lrtemplate reader parses a Lua table literal; it does not run Lua).
@@ -28,7 +28,7 @@ the limits below). It never executes or evaluates input content (the
 * A recipe's `preset`, `lut` and `hald` are file paths that are **read**.
   Relative paths are resolved next to the recipe when the file exists
   there, otherwise against the current directory; absolute paths are used
-  as given. Recipes contain no output path and cannot make pixclia write
+  as given. Recipes contain no output path and cannot make rawroom write
   anywhere.
 * A RawTherapee .pp3 may name a film-simulation CLUT; it is used only if it
   exists as given or next to the .pp3 (read only).

@@ -10,10 +10,10 @@ import (
 	"os"
 	"sync"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/exif"
-	"github.com/lostsh/pixclia/internal/icc"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/exif"
+	"github.com/lostsh/rawroom/internal/icc"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // PNG files that need more than the built-in 8-bit sRGB path, 16-bit

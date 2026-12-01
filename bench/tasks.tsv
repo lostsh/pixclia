@@ -1,4 +1,4 @@
-# pixclia benchmark task table — ONE place for every tool's command.
+# rawroom benchmark task table — ONE place for every tool's command.
 # Columns (TAB-separated): task	tool	status	command	notes	[prep]
 #   status: run     = must succeed (failure is reported as FAIL)
 #           pending = attempted; failure or wrong output is reported as "pending", never fails the run
@@ -7,55 +7,55 @@
 #     $IN $OUT          single input / output file      $OUTDIR  per-measurement output dir (emptied before every run)
 #     $LIST $INDIR      batch inputs (file list / dir)   $NPROC   number of CPUs
 #     $B  bench dir     $W  work dir (bench/.work)       $LUT     .cube LUT     $HALD  matching HaldCLUT .png
-#     $PIXCLIA          pixclia binary (env PIXCLIA_BIN) $DTOPT   darktable-cli --core options (configdir, :memory: library, q90)
-#   prep runs once, untimed, before the measurement (e.g. writing a pixclia batch jobs file).
+#     $RAWROOM          rawroom binary (env RAWROOM_BIN) $DTOPT   darktable-cli --core options (configdir, :memory: library, q90)
+#   prep runs once, untimed, before the measurement (e.g. writing a rawroom batch jobs file).
 #   Tools on PATH: darktable-cli rawtherapee-cli magick vips vipsheader vips-edit dcraw_emu rawpy-dev parallel (wrappers in bench/.tools/bin).
 # Every tool's command lives in this file only; change a command here.
-T1	pixclia	run	"$PIXCLIA" "$IN" "$OUT" --quality 90	raw auto-detected; default development (RCD demosaic, camera WB)
+T1	rawroom	run	"$RAWROOM" "$IN" "$OUT" --quality 90	raw auto-detected; default development (RCD demosaic, camera WB)
 T1	darktable	run	darktable-cli "$IN" "$OUT" $DTOPT	default scene-referred pipeline (sigmoid, exposure +0.7 auto preset), CPU only (no OpenCL)
 T1	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUT" -j90 -js1 -d -c "$IN"	built-in default raw profile (-d), AMaZE demosaic
 T1	imagemagick	run	magick "$IN" -sampling-factor 2x2 -quality 90 "$OUT"	IM7 built-in LibRaw coder, default settings
 T1	libraw	run	dcraw_emu -w -Z - "$IN" | vips copy stdin "$OUT[Q=90,subsample-mode=on]"	dcraw_emu (AHD, camera WB, single-threaded) piped as PPM to vips for JPEG encoding
 T1	rawpy	run	rawpy-dev full "$IN" "$OUT"	rawpy (LibRaw for Python): postprocess with camera WB (LibRaw defaults, AHD), Pillow JPEG q90; includes Python start-up
 T1	libvips	na		libvips 8.14 has no raw loader (dcrawload arrives in 8.17)
-T2	pixclia	run	"$PIXCLIA" preview "$IN" "$OUT" --max 1024 --quality 90	half-size develop or embedded preview, whichever is valid
+T2	rawroom	run	"$RAWROOM" preview "$IN" "$OUT" --max 1024 --quality 90	half-size develop or embedded preview, whichever is valid
 T2	darktable	run	darktable-cli "$IN" "$OUT" --width 1024 --height 1024 --hq false $DTOPT	--hq false: pipeline runs at reduced size after demosaic (darktable's fast export)
 T2	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUT" -j90 -js1 -d -p "$B/profiles/rt-t2-preview.pp3" -c "$IN"	no fast path in the CLI: full-size development + Lanczos resize at the end
 T2	imagemagick	run	magick "$IN" -filter Lanczos -resize 1024x1024 -sampling-factor 2x2 -quality 90 "$OUT"	no half-size option in IM's raw coder: full decode + resize
 T2	libraw	run	dcraw_emu -h -w -Z - "$IN" | vips thumbnail_source "[descriptor=0]" "$OUT[Q=90,subsample-mode=on]" 1024	half-size decode (-h, no demosaic) + vips Lanczos3 thumbnail
 T2	rawpy	run	rawpy-dev preview "$IN" "$OUT"	rawpy half-size develop + Pillow Lanczos thumbnail to 1024 px, JPEG q90
 T2	libvips	na		vips thumbnail cannot read raw files in 8.14
-T3	pixclia	run	"$PIXCLIA" "$IN" "$OUT" --set lut="$LUT" --quality 90	33^3 .cube, trilinear
+T3	rawroom	run	"$RAWROOM" "$IN" "$OUT" --set lut="$LUT" --quality 90	33^3 .cube, trilinear
 T3	rawpy	na	-	rawpy develops raw files only (no JPEG input, LUT or edit)
 T3	imagemagick	run	magick "$IN" "cube:$LUT" -hald-clut -sampling-factor 2x2 -quality 90 "$OUT"	IM7 reads the .cube directly (as a Hald image) — quality reference for T3
 T3	darktable	run	darktable-cli "$IN" "$W/dt-lut.xmp" "$OUT" $DTOPT --conf "plugins/darkroom/lut3d/def_path=$(dirname "$LUT")"	lut3d module (sRGB, tetrahedral) via generated XMP sidecar (lib/dt_xmp.py)
 T3	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUT" -j90 -js1 -p "$W/rt-t3-lut.pp3" -c "$IN"	Film Simulation with the matching HaldCLUT PNG (RT cannot read .cube)
 T3	libvips	na		no 3D LUT operation in libvips (maplut is 1D only)
-T4	pixclia	run	"$PIXCLIA" "$IN" "$OUT" --set exposure=0.3,contrast=10,saturation=10,sharpAmount=25 --resize 2048 --quality 90	Lanczos-3 resize
+T4	rawroom	run	"$RAWROOM" "$IN" "$OUT" --set exposure=0.3,contrast=10,saturation=10,sharpAmount=25 --resize 2048 --quality 90	Lanczos-3 resize
 T4	rawpy	na	-	rawpy develops raw files only (no JPEG input, LUT or edit)
 T4	imagemagick	run	magick "$IN" -filter Lanczos -resize 2048x2048 -colorspace RGB -evaluate multiply 1.2311 -colorspace sRGB -sigmoidal-contrast 1.5x50% -modulate 100,110 -unsharp 0x0.75+0.6+0.008 -sampling-factor 2x2 -quality 90 "$OUT"	resize first (savvy order), exposure in linear light
 T4	libvips	run	vips-edit "$IN" "$OUT" 2048	pyvips pipeline (lib/vips_edit.py): resize first, scRGB exposure, linear contrast, LCh chroma, sharpen
 T4	darktable	run	darktable-cli "$IN" "$W/dt-edit.xmp" "$OUT" --width 2048 --height 2048 $DTOPT	exposure + colisa (contrast/saturation) + sharpen via XMP; --hq true (full-res pipeline, Lanczos downscale)
 T4	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUT" -j90 -js1 -p "$B/profiles/rt-t4-edit.pp3" -c "$IN"	Exposure/Contrast/Saturation + USM + Lanczos resize at the end of the pipe
-T4n	pixclia	run	"$PIXCLIA" "$IN" "$OUT" --set exposure=0.3,contrast=10,saturation=10,sharpAmount=25 --quality 90	T4 without resize (works today)
+T4n	rawroom	run	"$RAWROOM" "$IN" "$OUT" --set exposure=0.3,contrast=10,saturation=10,sharpAmount=25 --quality 90	T4 without resize (works today)
 T4n	rawpy	na	-	rawpy develops raw files only (no JPEG input, LUT or edit)
 T4n	imagemagick	run	magick "$IN" -colorspace RGB -evaluate multiply 1.2311 -colorspace sRGB -sigmoidal-contrast 1.5x50% -modulate 100,110 -unsharp 0x0.75+0.6+0.008 -sampling-factor 2x2 -quality 90 "$OUT"	full resolution
 T4n	libvips	run	vips-edit "$IN" "$OUT" 0	full resolution
 T4n	darktable	run	darktable-cli "$IN" "$W/dt-edit.xmp" "$OUT" $DTOPT	full resolution
 T4n	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUT" -j90 -js1 -p "$B/profiles/rt-t4n-edit.pp3" -c "$IN"	full resolution
-T5	pixclia	run	"$PIXCLIA" --batch "$W/jobs-T5.json" --jobs "$NPROC"	one process, N worker goroutines	"$B/lib/mkjobs.sh" "$LIST" "$OUTDIR" 90 '"params":{"exposure":0.3,"contrast":10,"saturation":10,"sharpAmount":25,"resize":2048}' > "$W/jobs-T5.json"
+T5	rawroom	run	"$RAWROOM" --batch "$W/jobs-T5.json" --jobs "$NPROC"	one process, N worker goroutines	"$B/lib/mkjobs.sh" "$LIST" "$OUTDIR" 90 '"params":{"exposure":0.3,"contrast":10,"saturation":10,"sharpAmount":25,"resize":2048}' > "$W/jobs-T5.json"
 T5	rawpy	na	-	rawpy develops raw files only (no JPEG input, LUT or edit)
 T5	imagemagick	run	MAGICK_THREAD_LIMIT=1 parallel -j "$NPROC" magick {} -filter Lanczos -resize 2048x2048 -colorspace RGB -evaluate multiply 1.2311 -colorspace sRGB -sigmoidal-contrast 1.5x50% -modulate 100,110 -unsharp 0x0.75+0.6+0.008 -sampling-factor 2x2 -quality 90 "$OUTDIR/{/}" :::: "$LIST"	GNU parallel, one single-threaded magick per core
 T5	libvips	run	VIPS_CONCURRENCY=1 parallel -j "$NPROC" vips-edit {} "$OUTDIR/{/}" 2048 :::: "$LIST"	GNU parallel, one single-threaded pyvips process per core
 T5	darktable	run	darktable-cli "$INDIR" "$W/dt-edit.xmp" "$OUTDIR/\$(FILE_NAME)" --out-ext jpg --width 2048 --height 2048 $DTOPT	folder mode: one process, images in sequence, each multi-threaded
 T5	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUTDIR" -j90 -js1 -p "$B/profiles/rt-t4-edit.pp3" -c "$INDIR"	batch mode: one process, images in sequence, each multi-threaded
-T5n	pixclia	run	"$PIXCLIA" --batch "$W/jobs-T5n.json" --jobs "$NPROC"	one process, N worker goroutines	"$B/lib/mkjobs.sh" "$LIST" "$OUTDIR" 90 '"params":{"exposure":0.3,"contrast":10,"saturation":10,"sharpAmount":25}' > "$W/jobs-T5n.json"
+T5n	rawroom	run	"$RAWROOM" --batch "$W/jobs-T5n.json" --jobs "$NPROC"	one process, N worker goroutines	"$B/lib/mkjobs.sh" "$LIST" "$OUTDIR" 90 '"params":{"exposure":0.3,"contrast":10,"saturation":10,"sharpAmount":25}' > "$W/jobs-T5n.json"
 T5n	rawpy	na	-	rawpy develops raw files only (no JPEG input, LUT or edit)
 T5n	imagemagick	run	MAGICK_THREAD_LIMIT=1 parallel -j "$NPROC" magick {} -colorspace RGB -evaluate multiply 1.2311 -colorspace sRGB -sigmoidal-contrast 1.5x50% -modulate 100,110 -unsharp 0x0.75+0.6+0.008 -sampling-factor 2x2 -quality 90 "$OUTDIR/{/}" :::: "$LIST"	GNU parallel, one single-threaded magick per core
 T5n	libvips	run	VIPS_CONCURRENCY=1 parallel -j "$NPROC" vips-edit {} "$OUTDIR/{/}" 0 :::: "$LIST"	GNU parallel, one single-threaded pyvips process per core
 T5n	darktable	run	darktable-cli "$INDIR" "$W/dt-edit.xmp" "$OUTDIR/\$(FILE_NAME)" --out-ext jpg $DTOPT	folder mode, sequential, each image multi-threaded
 T5n	rawtherapee	run	rawtherapee-cli -q -Y -o "$OUTDIR" -j90 -js1 -p "$B/profiles/rt-t4n-edit.pp3" -c "$INDIR"	batch mode, sequential, each image multi-threaded
-T6	pixclia	na	"$PIXCLIA" rawdecode "$IN" "$OUT"	no decode-only command; raw decode is timed inside T1
+T6	rawroom	na	"$RAWROOM" rawdecode "$IN" "$OUT"	no decode-only command; raw decode is timed inside T1
 T6	libraw	run	cd "$OUTDIR" && ln -s "$IN" in.raw && unprocessed_raw -q in.raw && mv in.raw.pgm "$OUT" && rm in.raw	LibRaw unprocessed_raw: unpack CFA values (no black subtraction, no demosaic), write 16-bit PGM
 T6	rawpy	run	rawpy-dev unpack "$IN" "$OUT"	rawpy raw_image_visible (unpacked CFA values, no demosaic) written as 16-bit PGM
 T6	darktable	na		no decode-only mode in darktable-cli

@@ -232,7 +232,7 @@ func (l *LUT) WriteCube(w io.Writer) error {
 	if l.Title != "" {
 		fmt.Fprintf(bw, "TITLE \"%s\"\n", strings.ReplaceAll(l.Title, "\"", "'"))
 	}
-	fmt.Fprintf(bw, "# written by pixclia\nLUT_3D_SIZE %d\n", t.N)
+	fmt.Fprintf(bw, "# written by rawroom\nLUT_3D_SIZE %d\n", t.N)
 	if t.Min != [3]float32{} || t.Max != [3]float32{1, 1, 1} {
 		fmt.Fprintf(bw, "DOMAIN_MIN %g %g %g\nDOMAIN_MAX %g %g %g\n", t.Min[0], t.Min[1], t.Min[2], t.Max[0], t.Max[1], t.Max[2])
 	}

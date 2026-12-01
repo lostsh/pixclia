@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lostsh/pixclia",
-  "title": "pixclia",
+  "name": "io.github.lostsh/rawroom",
+  "title": "rawroom",
   "description": "Fast offline photo editor for AI agents: RAW and JPEG edits, LUTs, presets, batch, contact sheets",
   "repository": {
-    "url": "https://github.com/lostsh/pixclia",
+    "url": "https://github.com/lostsh/rawroom",
     "source": "github"
   },
   "version": "0.1.0",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "pixclia",
+      "identifier": "rawroom",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

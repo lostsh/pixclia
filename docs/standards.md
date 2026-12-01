@@ -1,11 +1,11 @@
 # Colour standards: LUTs and presets
 
-What pixclia reads, how each format maps onto the pipeline, and how the
+What rawroom reads, how each format maps onto the pipeline, and how the
 LUT results were verified against ImageMagick, ffmpeg and OpenColorIO.
 
 ## Standards
 
-pixclia reads three open, documented formats for colour recipes. Downloaded
+rawroom reads three open, documented formats for colour recipes. Downloaded
 example recipes that may be redistributed are in [`standards/`](../standards/),
 with their licences and source URLs.
 
@@ -39,32 +39,32 @@ A level-L HaldCLUT is a square image of L³×L³ pixels. It holds an N³ table
 with N = L². Pixel i, in raster order, is the output for lattice point
 r + N·g + N²·b = i, so red changes fastest, as in a cube. This is the
 layout used by ImageMagick `-hald-clut`, G'MIC, darktable, RawTherapee
-"Film Simulation" and ffmpeg `haldclut`. pixclia reads PNG (8 or 16 bit,
+"Film Simulation" and ffmpeg `haldclut`. rawroom reads PNG (8 or 16 bit,
 RGB, grey or palette) for levels 2..16. Level 12 (1728×1728, a 144³
 table) is the RawTherapee standard. TIFF HaldCLUTs must be converted to
 PNG first, because the Go standard library has no TIFF decoder. The table
 is applied exactly like a 3D cube on [0,1], with the same interpolation
 choice.
 
-`pixclia hald2cube in.png out.cube --size 33` writes a HaldCLUT (or a
+`rawroom hald2cube in.png out.cube --size 33` writes a HaldCLUT (or a
 1D/3D cube) as a standard 3D cube. This lets the same recipe run in
 ffmpeg, Resolve or OCIO.
 
 ### Lightroom / Camera Raw presets (`xmp2json`)
 
-`pixclia xmp2json preset.xmp > params.json` reads the `crs:` namespace
+`rawroom xmp2json preset.xmp > params.json` reads the `crs:` namespace
 (`http://ns.adobe.com/camera-raw-settings/1.0/`). It accepts settings
 written as attributes or as child elements, tone curves as `rdf:Seq`, and
 the profile as a nested `crs:Look`. It also reads the older Lua-literal
 `.lrtemplate` format (literals only; nothing is evaluated). The output is
-pixclia params JSON that `--params` and batch jobs accept unchanged. Only
+rawroom params JSON that `--params` and batch jobs accept unchanged. Only
 non-neutral values are written. Warnings go to stderr:
 
 * every setting that is not supported and has a non-neutral value, with
   its panel (calibration, B&W mix, lens, geometry, ...);
 * one summary line listing the unsupported settings that sit at their
   neutral value (they have no effect);
-* any value clamped to pixclia's range, any approximation, the profile
+* any value clamped to rawroom's range, any approximation, the profile
   (`crs:Look`), and structured settings such as masks or local
   adjustments.
 
@@ -73,7 +73,7 @@ Only preset metadata is skipped silently: `Name`, `UUID`, `Group`,
 `HasSettings`, `Copyright`, `ContactInfo`, `ShortName`, `SortName`,
 `Description`, `RequiresRenditionBehavior` and `CameraModelRestriction`.
 
-| XMP field(s) | pixclia | conversion |
+| XMP field(s) | rawroom | conversion |
 |---|---|---|
 | Exposure2012 | exposure | stops, 1:1 |
 | Contrast2012, Highlights2012, Shadows2012, Whites2012, Blacks2012 | contrast, highlights, shadows, whites, blacks | 1:1 (−100..100) |
@@ -101,8 +101,8 @@ files, so many presets carry them. They are mapped, and a note is printed.
 
 **These are approximations.** Lightroom's slider semantics are not
 published, and no Lightroom reference was available offline. The mapping
-only carries each number to the pixclia slider with the same purpose and
-range. Each pixclia slider follows its own documented algorithm (see
+only carries each number to the rawroom slider with the same purpose and
+range. Each rawroom slider follows its own documented algorithm (see
 [the pipeline](pipeline.md)), so a converted preset gives the
 same kind of edit, not Lightroom's exact pixels. The parser and the mapping
 are unit-tested on 4 real public presets (MIT) and on synthetic XMP and
@@ -115,7 +115,7 @@ hald -hald-clut out`, trilinear) and ffmpeg 7.0.2 static
 (johnvansickle.com, MD5 verified against the published `.md5`):
 `haldclut=interp=…`, `lut3d=file=…:interp=…` and `lut1d`. There is also an
 independent float64 implementation (`verify/ref`, written separately from
-pixclia), which follows the spec for DOMAIN handling. Test images: three
+rawroom), which follows the spec for DOMAIN handling. Test images: three
 synthetic charts (a 52³ lattice of every 5th code value, hue/value/
 saturation ramps with a grey ramp, and 262,144 random colours) plus three
 751×1000 photos, decoded once to PNG so every tool reads identical pixels.
@@ -124,19 +124,19 @@ as ImageMagick's normalised `compare -metric MAE`), and max as the largest
 channel difference in 8-bit levels (`-metric PAE`). The scripts and raw
 results are in [`verify/`](../verify/).
 
-**Quantisation.** Both references *truncate* to 8 bits, and pixclia rounds
+**Quantisation.** Both references *truncate* to 8 bits, and rawroom rounds
 to nearest. ffmpeg's packed 8-bit path uses
 `av_clip_uint8(v * 255.0f)`, a float-to-int conversion. ImageMagick's
 `-hald-clut` result is exact in Q16 (it agrees with the float64 reference
 to 0.002 levels), but its 8-bit PNG writer keeps the high byte. So
 comparing the files as written mixes two rounding rules: every pixel
 agrees within 1 level, and about 45 % of the values differ by exactly 1
-level. The **matched** columns remove this. pixclia writes 16 bits
+level. The **matched** columns remove this. rawroom writes 16 bits
 (`--depth 16`), which is then reduced to 8 bits with the same truncation.
 
 HaldCLUTs: means over the 6 images, max over the 6 images.
 
-| recipe (licence) | level | vs ImageMagick 8-bit as written, trilinear: MAE / max | vs ImageMagick 16-bit, trilinear: MAE / max | vs ImageMagick 8-bit, matched | vs ffmpeg haldclut 8-bit, matched, trilinear / tetrahedral: MAE / max | pixclia vs float64: max |
+| recipe (licence) | level | vs ImageMagick 8-bit as written, trilinear: MAE / max | vs ImageMagick 16-bit, trilinear: MAE / max | vs ImageMagick 8-bit, matched | vs ffmpeg haldclut 8-bit, matched, trilinear / tetrahedral: MAE / max | rawroom vs float64: max |
 |---|---|---|---|---|---|---|
 | RawTherapee Fuji Provia 100F (CC BY-SA) | 12 | 0.176 % / 1 | 0.0001 % / 0.00 | 0.0000 % / 1 | 0.0003 % / 0.0005 % / 1 | 0.01 |
 | RawTherapee Fuji Velvia 100 Generic | 12 | 0.158 % / 1 | 0.0001 % / 0.00 | 0.0000 % / 1 | 0.0001 % / 0.0009 % / 1 | 0.01 |
@@ -150,12 +150,12 @@ HaldCLUTs: means over the 6 images, max over the 6 images.
 | Pat David Fuji Provia 100F, 16-bit PNG (CC BY-SA) | 8 | 0.189 % / 1 | 0.0001 % / 0.01 | 0.0000 % / 1 | 0.114 % / 0.115 % / 1 ¹ | 0.01 |
 
 ¹ ffmpeg converts the 16-bit CLUT to the 8-bit stream format before using
-it. ImageMagick and pixclia use all 16 bits.
+it. ImageMagick and rawroom use all 16 bits.
 
 Cube LUTs against ffmpeg (`lut3d`, or `lut1d` for 1D tables), means over the
 6 images and max over the 6 images:
 
-| cube (licence) | type | matched, tetrahedral: MAE / max | matched, trilinear: MAE / max | 8-bit as written, tetrahedral: MAE / max | pixclia vs float64: max |
+| cube (licence) | type | matched, tetrahedral: MAE / max | matched, trilinear: MAE / max | 8-bit as written, tetrahedral: MAE / max | rawroom vs float64: max |
 |---|---|---|---|---|---|
 | colour-science `Colour_Correct` (BSD-3) | 3D 4³, outputs outside 0..1 | 0.0027 % / 1 | 0.0008 % / 1 | 0.18 % / 1 | 0.01 |
 | colour-science `RGB_1_0.5_0.25` (BSD-3) | 3D 4³ | 0.113 % / 1 ² | 0.112 % / 1 ² | 0.17 % / 1 | 0.00 |
@@ -172,22 +172,22 @@ Cube LUTs against ffmpeg (`lut3d`, or `lut1d` for 1D tables), means over the
 
 ² Ties. These tables produce output values that sit exactly on an 8-bit
 level (e.g. g/2 for even g). Truncation then depends on the last float bit:
-pixclia's 16-bit value rounds to the exact level, and ffmpeg's float32
-result lands just below it. The float64 column shows pixclia is exact.
+rawroom's 16-bit value rounds to the exact level, and ffmpeg's float32
+result lands just below it. The float64 column shows rawroom is exact.
 
 ³ **ffmpeg does not implement DOMAIN_MIN.** ffmpeg 7.0 `vf_lut3d.c` sets
 `scale = av_clipf(1/(max − min), 0, 1)` and never subtracts `min`. It also
 cannot widen a domain narrower than 1. The Cube specification (5.6, 7.1)
-maps DOMAIN_MIN to the first sample. pixclia does that and matches the
+maps DOMAIN_MIN to the first sample. rawroom does that and matches the
 float64 reference and the unit tests, which include the spec's own Annex A
 samples.
 
-**Result.** With matched quantisation, pixclia reproduces ImageMagick and
+**Result.** With matched quantisation, rawroom reproduces ImageMagick and
 ffmpeg on every HaldCLUT and every in-spec cube: mean error ≤ 0.003 %
 (0.115 % where ffmpeg quantises a 16-bit CLUT, 0.11 % on exact-tie
 tables), and never more than 1 level. Files as written differ by
 0.15–0.20 % MAE and at most 1 level, all from round-to-nearest against
-truncation. That is under the 0.5 % / 1-level target. At 16 bits, pixclia
+truncation. That is under the 0.5 % / 1-level target. At 16 bits, rawroom
 agrees with ImageMagick's Q16 HaldCLUT result to 0.02 levels and with the
 float64 reference to 0.03 levels. Tetrahedral and trilinear differ by only
 0.01–0.03 % MAE (max 0.7 levels) on the film CLUTs, because those tables

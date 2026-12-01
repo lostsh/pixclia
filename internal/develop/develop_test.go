@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // synthRGB makes a w×h test image (interleaved RGB, 0..1) with the

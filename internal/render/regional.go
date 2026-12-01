@@ -4,8 +4,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/lostsh/pixclia/internal/colour"
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/colour"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // regionMap is a coarse, edge-aware estimate of the brightness of the

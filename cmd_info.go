@@ -13,18 +13,18 @@ import (
 	"strings"
 	"unicode/utf16"
 
-	"github.com/lostsh/pixclia/internal/icc"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/icc"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
-// Info is what `pixclia info` reports. It is read from file headers only:
+// Info is what `rawroom info` reports. It is read from file headers only:
 // no pixel data is decoded, so it takes milliseconds even on raw files.
 type Info struct {
 	Path   string `json:"path"`
 	Format string `json:"format"` // jpeg, png, tiff, or a raw format name (DNG, CR3, ...)
 	Bytes  int64  `json:"bytes"`
 	// Width and Height are the stored size; DisplayWidth/Height apply the
-	// EXIF orientation (what pixclia decodes to).
+	// EXIF orientation (what rawroom decodes to).
 	Width         int    `json:"width"`
 	Height        int    `json:"height"`
 	DisplayWidth  int    `json:"display_width"`
@@ -50,7 +50,7 @@ type ICCInfo struct {
 	Space       string `json:"space,omitempty"` // data colour space, "RGB ", "GRAY", ...
 	// SRGB reports a profile equivalent to sRGB (any vendor's copy).
 	SRGB bool `json:"srgb_equivalent"`
-	// Usable reports whether pixclia's colour engine (package icc) can
+	// Usable reports whether rawroom's colour engine (package icc) can
 	// convert from this profile (matrix/TRC profiles); LUT-based profiles
 	// are described but not converted.
 	Usable bool `json:"usable"`
@@ -178,9 +178,9 @@ func probe(path string) (*Info, error) {
 			err = probeTIFF(f, st.Size(), in)
 		} else if isRawExt(path) {
 			return nil, &cliError{Code: "unsupported_format", Message: fmt.Sprintf("%s: raw format not supported by this build (registered raw formats: %v)", path, raw.Formats()),
-				Hint: "pixclia formats lists the supported inputs", exit: exitUnsupported}
+				Hint: "rawroom formats lists the supported inputs", exit: exitUnsupported}
 		} else {
-			return nil, &cliError{Code: "unsupported_format", Message: path + ": unknown image format", Hint: "pixclia formats lists the supported inputs", exit: exitUnsupported}
+			return nil, &cliError{Code: "unsupported_format", Message: path + ": unknown image format", Hint: "rawroom formats lists the supported inputs", exit: exitUnsupported}
 		}
 	}
 	if err != nil {

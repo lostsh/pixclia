@@ -1,4 +1,4 @@
-# Contributing to pixclia
+# Contributing to rawroom
 
 ## Ground rules
 
@@ -12,7 +12,7 @@
 
 ## Licensing and clean-room policy
 
-pixclia is MIT licensed. Raw decoding is an area where most existing code is
+rawroom is MIT licensed. Raw decoding is an area where most existing code is
 GPL or LGPL, so these rules are strict:
 
 1. **Allowed sources:** published specifications (TIFF 6.0, Adobe DNG
@@ -39,7 +39,7 @@ GPL or LGPL, so these rules are strict:
 
 | path | what |
 |---|---|
-| `main.go`, `*.go` | the `pixclia` command |
+| `main.go`, `*.go` | the `rawroom` command |
 | `internal/raw` | raw containers and decompressors (one file per format, self-registering) |
 | `internal/develop` | raw development: black/white levels, white balance, highlight recovery, demosaicing, camera colour |
 | `internal/imageio` | decoder/encoder registry, JPEG/PNG/TIFF I/O, orientation |

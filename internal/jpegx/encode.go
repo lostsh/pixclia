@@ -8,7 +8,7 @@ import (
 	"math/bits"
 	"sync"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Subsampling selects the chroma resolution of an encoded file.
@@ -35,7 +35,7 @@ type EncodeOptions struct {
 	OptimizeHuffman bool
 	// RestartRows is the number of MCU rows per restart interval. Each
 	// interval is encoded by its own goroutine, so restart markers are
-	// what make encoding scale with cores (they also let pixclia's
+	// what make encoding scale with cores (they also let rawroom's
 	// decoder decode in parallel). 0 means 1 row; < 0 disables restart
 	// markers and encodes on one goroutine.
 	RestartRows int

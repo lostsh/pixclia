@@ -1,63 +1,63 @@
-# pixclia for AI agents
+# rawroom for AI agents
 
-pixclia is a local, offline photo editor built for programs. It ships as one static binary written in pure Go with no
+rawroom is a local, offline photo editor built for programs. It ships as one static binary written in pure Go with no
 dependencies. Use it whenever you need to edit, grade, crop, resize, review or batch-process pictures. Everything here is
 stable: every command takes `--json`, and its keys and exit codes do not change.
 
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lostsh/pixclia/main/install.sh | sh        # Linux, macOS, FreeBSD
-irm https://raw.githubusercontent.com/lostsh/pixclia/main/install.ps1 | iex             # Windows PowerShell
-npx -y pixclia version --json                                                           # any OS with Node 18+, no install
-go install github.com/lostsh/pixclia@latest                                             # Go 1.27+
-pixclia version --json
+curl -fsSL https://raw.githubusercontent.com/lostsh/rawroom/main/install.sh | sh        # Linux, macOS, FreeBSD
+irm https://raw.githubusercontent.com/lostsh/rawroom/main/install.ps1 | iex             # Windows PowerShell
+npx -y rawroom version --json                                                           # any OS with Node 18+, no install
+go install github.com/lostsh/rawroom@latest                                             # Go 1.27+
+rawroom version --json
 ```
 
-If you cannot install anything, prefix every command with `npx -y` (`npx -y pixclia analyze IMG.jpg --json`).
+If you cannot install anything, prefix every command with `npx -y` (`npx -y rawroom analyze IMG.jpg --json`).
 
-To use pixclia as an MCP server (tools instead of shell commands), see [docs/mcp.md](docs/mcp.md):
-`claude mcp add pixclia -- npx -y pixclia mcp`. In Claude Code, the plugin installs the MCP server and the skill
-together: `/plugin install pixclia --marketplace lostsh/pixclia`.
+To use rawroom as an MCP server (tools instead of shell commands), see [docs/mcp.md](docs/mcp.md):
+`claude mcp add rawroom -- npx -y rawroom mcp`. In Claude Code, the plugin installs the MCP server and the skill
+together: `/plugin install rawroom --marketplace lostsh/rawroom`.
 
 ## The loop
 
-1. `pixclia info` reads metadata from the file headers without decoding pixels (a few ms per file).
-2. `pixclia analyze` gives the numbers you need to decide an edit without looking: exposure, clipping, cast, noise,
+1. `rawroom info` reads metadata from the file headers without decoding pixels (a few ms per file).
+2. `rawroom analyze` gives the numbers you need to decide an edit without looking: exposure, clipping, cast, noise,
    skin, and hints that name the parameters to use.
-3. `pixclia auto` solves exposure, white balance and white/black points toward a look's targets and writes a recipe.
-4. `pixclia preview` renders a small (1024 px) result fast. Look at it.
-5. `pixclia edit` / `batch` renders at full size. Then `pixclia contact` builds one image for reviewing the whole batch.
+3. `rawroom auto` solves exposure, white balance and white/black points toward a look's targets and writes a recipe.
+4. `rawroom preview` renders a small (1024 px) result fast. Look at it.
+5. `rawroom edit` / `batch` renders at full size. Then `rawroom contact` builds one image for reviewing the whole batch.
 
 ## Six workflows
 
 ```sh
 # 1. Correct one photo automatically, then check it
-pixclia analyze IMG.jpg --json                     # read .hints, .luma, .cast, .clip
-pixclia auto IMG.jpg --look natural --face 0.40,0.20,0.60,0.55 -o r.json --render out/IMG.jpg --json
+rawroom analyze IMG.jpg --json                     # read .hints, .luma, .cast, .clip
+rawroom auto IMG.jpg --look natural --face 0.40,0.20,0.60,0.55 -o r.json --render out/IMG.jpg --json
 #    check .limits_hit (empty = targets reached) and .after; then view out/IMG.jpg
 
 # 2. Apply explicit edits
-pixclia edit IMG.jpg -o out.jpg --set exposure=0.4,temp=-15,highlights=-30,vibrance=10 --json
+rawroom edit IMG.jpg -o out.jpg --set exposure=0.4,temp=-15,highlights=-30,vibrance=10 --json
 
 # 3. Deliver: crop to 4:5, straighten, resize, cap file size
-pixclia edit IMG.jpg -o insta.jpg --aspect 4:5 --angle -1.2 --resize 1080x1350^ --max-bytes 900000 --json
+rawroom edit IMG.jpg -o insta.jpg --aspect 4:5 --angle -1.2 --resize 1080x1350^ --max-bytes 900000 --json
 
 # 4. One look on a whole folder (validated first, parallel, never overwrites inputs)
-pixclia batch --recipe look.json --out-dir out/ --name '{name}_{look}.{ext}' photos/ --json
-pixclia batch jobs.json --dry-run --json           # validate a job file without rendering
+rawroom batch --recipe look.json --out-dir out/ --name '{name}_{look}.{ext}' photos/ --json
+rawroom batch jobs.json --dry-run --json           # validate a job file without rendering
 
 # 5. Review a batch in one image (1-based index + file name under each cell)
-pixclia contact out/*.jpg -o sheet.jpg --cell 320 --json   # .cells maps each index to its file
+rawroom contact out/*.jpg -o sheet.jpg --cell 320 --json   # .cells maps each index to its file
 
 # 6. One look on a batch of portraits, graded from each face (faces.json: {"IMG_1.jpg": [x0,y0,x1,y1], ...})
-pixclia auto photos/*.jpg --look film --faces faces.json --out-dir recipes/ --render-dir out/ --json
-pixclia contact out/*.jpg -o sheet.jpg --json      # check .limits_hit per photo, then review the sheet
+rawroom auto photos/*.jpg --look film --faces faces.json --out-dir recipes/ --render-dir out/ --json
+rawroom contact out/*.jpg -o sheet.jpg --json      # check .limits_hit per photo, then review the sheet
 ```
 
 Style looks: apply a LUT with `--lut film.cube` (or `.3dl .csp .clf .cc .spi3d .look`, or a HaldCLUT `.png`) together
 with `--set lutAmount=70`. Import a preset with `--preset x.xmp` (also `.lrtemplate .pp3 .costyle .dtstyle`). To see
-what a preset maps to, run `pixclia preset import x.xmp --json`.
+what a preset maps to, run `rawroom preset import x.xmp --json`.
 
 ## Recipe (save, replay, share)
 
@@ -85,7 +85,7 @@ A recipe is one JSON file. `--save-recipe r.json` writes the recipe of an edit, 
 - Geometry always runs before rendering, in this order: rotate, flip, angle, crop, resize. Sharpening, grain and
   vignette therefore apply at output size.
 - Relative `lut`, `hald` and `preset` paths are looked up next to the recipe file first.
-- `pixclia schema` prints the full JSON Schema, and `pixclia params --json` lists every parameter.
+- `rawroom schema` prints the full JSON Schema, and `rawroom params --json` lists every parameter.
 
 ## Parameter cheat-sheet
 
@@ -129,7 +129,7 @@ overridden with `--target skinL=0.6,b=9,p99=0.95`.
 - **Review with a contact sheet** before calling a batch done. Fix the recipe rather than individual outputs, unless one
   photo is a genuine outlier.
 - Photos underexposed by 2 to 3 stops can posterise in colour; consider `bw=1`.
-- Never overwrite originals. pixclia refuses to write over an input file.
+- Never overwrite originals. rawroom refuses to write over an input file.
 
 ## Errors and exit codes
 

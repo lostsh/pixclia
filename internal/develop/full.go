@@ -3,7 +3,7 @@ package develop
 import (
 	"sync"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // Full-resolution development works in two passes:

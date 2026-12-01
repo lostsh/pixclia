@@ -18,9 +18,9 @@ var coMetadata = map[string]bool{
 	"Author": true, "Copyright": true, "Version": true, "Engine": true,
 }
 
-// coDirect maps sliders that have a pixclia counterpart. scale converts
+// coDirect maps sliders that have a rawroom counterpart. scale converts
 // the value; the "recovery" sliders work in the opposite direction to
-// pixclia's highlights/whites sliders.
+// rawroom's highlights/whites sliders.
 var coDirect = []struct {
 	keys  []string
 	param string
@@ -89,7 +89,7 @@ func ParseCOStyle(data []byte) (map[string]string, []string, []string, error) {
 	return kv, order, extra, nil
 }
 
-// ConvertCOStyle maps a Capture One style to pixclia parameters.
+// ConvertCOStyle maps a Capture One style to rawroom parameters.
 func ConvertCOStyle(data []byte) (*Result, error) {
 	kv, order, extra, err := ParseCOStyle(data)
 	if err != nil {

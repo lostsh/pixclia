@@ -5,7 +5,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/lostsh/pixclia/internal/colour"
+	"github.com/lostsh/rawroom/internal/colour"
 )
 
 // whiteBalance returns linear-light channel gains for relative temp/tint

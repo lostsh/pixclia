@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/raster"
+	"github.com/lostsh/rawroom/internal/raster"
 )
 
 // ramp returns an image whose red channel encodes x and green encodes y,

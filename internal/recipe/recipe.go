@@ -33,10 +33,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lostsh/pixclia/internal/develop"
-	"github.com/lostsh/pixclia/internal/geom"
-	"github.com/lostsh/pixclia/internal/preset"
-	"github.com/lostsh/pixclia/internal/render"
+	"github.com/lostsh/rawroom/internal/develop"
+	"github.com/lostsh/rawroom/internal/geom"
+	"github.com/lostsh/rawroom/internal/preset"
+	"github.com/lostsh/rawroom/internal/render"
 )
 
 // Raw holds raw development options (passed to develop.Options).

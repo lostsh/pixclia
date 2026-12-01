@@ -13,7 +13,7 @@
 <line x1="670.0" x2="670.0" y1="34" y2="988" class="grid"/>
 <text x="670.0" y="1002" class="ax" text-anchor="middle">12 s</text>
 <text x="8" y="52" class="case">ARW</text>
-<text x="184" y="71" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="71" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="58" width="4.8" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="194.7" x2="194.9" y1="67" y2="67" class="err"/>
 <text x="200.8" y="71" class="val">0.12 s</text>
@@ -38,7 +38,7 @@
 <line x1="478.2" x2="482.3" y1="177" y2="177" class="err"/>
 <text x="486.2" y="181" class="val">7.34 s</text>
 <text x="8" y="210" class="case">CR2</text>
-<text x="184" y="229" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="229" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="216" width="27.3" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="216.4" x2="218.1" y1="225" y2="225" class="err"/>
 <text x="223.3" y="229" class="val">0.69 s</text>
@@ -63,7 +63,7 @@
 <line x1="653.7" x2="670.0" y1="335" y2="335" class="err"/>
 <text x="667.9" y="339" class="val">11.93 s</text>
 <text x="8" y="368" class="case">CR3</text>
-<text x="184" y="387" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="387" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="374" width="19.9" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="209.5" x2="210.2" y1="383" y2="383" class="err"/>
 <text x="215.9" y="387" class="val">0.50 s</text>
@@ -88,7 +88,7 @@
 <line x1="374.3" x2="384.0" y1="493" y2="493" class="err"/>
 <text x="385.2" y="497" class="val">4.78 s</text>
 <text x="8" y="526" class="case">DNG</text>
-<text x="184" y="545" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="545" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="532" width="23.3" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="212.8" x2="213.7" y1="541" y2="541" class="err"/>
 <text x="219.3" y="545" class="val">0.59 s</text>
@@ -113,7 +113,7 @@
 <line x1="547.1" x2="558.2" y1="651" y2="651" class="err"/>
 <text x="558.6" y="655" class="val">9.17 s</text>
 <text x="8" y="684" class="case">RW2</text>
-<text x="184" y="703" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="703" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="690" width="4.4" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="194.3" x2="194.4" y1="699" y2="699" class="err"/>
 <text x="200.4" y="703" class="val">0.11 s</text>
@@ -138,7 +138,7 @@
 <line x1="387.8" x2="393.9" y1="809" y2="809" class="err"/>
 <text x="396.9" y="813" class="val">5.08 s</text>
 <text x="8" y="842" class="case">RW2-GX80</text>
-<text x="184" y="861" class="lbl" text-anchor="end">pixclia</text>
+<text x="184" y="861" class="lbl" text-anchor="end">rawroom</text>
 <rect x="190" y="848" width="5.5" height="18" fill="#2f6fdf" rx="2"/>
 <line x1="195.2" x2="195.7" y1="857" y2="857" class="err"/>
 <text x="201.5" y="861" class="val">0.14 s</text>

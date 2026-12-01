@@ -1,1 +1,0 @@
-{"task":"T3","case":"jpeg24","tool":"pixclia","version":"v0.1.0","notes":"33^3 .cube, trilinear","command":"\"$PIXCLIA\" \"$IN\" \"$OUT\" --set lut=\"$LUT\" --quality 90","input":"bench/.work/inputs/jpeg24.jpg","runs":5,"status":"ok","rss_kb":703024,"out_bytes":9865645,"out_dims":"6024x4024","out_files":1,"outdir":"bench/results/raw/T3/jpeg24/pixclia"}

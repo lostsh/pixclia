@@ -1,25 +1,25 @@
-# pixclia MCP server
+# rawroom MCP server
 
-`pixclia mcp` serves the [Model Context Protocol](https://modelcontextprotocol.io) over stdio. It speaks JSON-RPC 2.0
+`rawroom mcp` serves the [Model Context Protocol](https://modelcontextprotocol.io) over stdio. It speaks JSON-RPC 2.0
 with one message per line and supports protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. It
 implements `initialize`, `ping`, `tools/list` and `tools/call`, and accepts the `notifications/*` messages. Requests
 run concurrently, so a ping is answered even while a long batch is running.
 
 ## Configure
 
-`npx -y pixclia mcp` runs the server on any machine with Node 18+: the npm package downloads the matching pixclia
-binary once (checked against the release checksums) and starts it. With pixclia installed, `pixclia mcp` does the same.
+`npx -y rawroom mcp` runs the server on any machine with Node 18+: the npm package downloads the matching rawroom
+binary once (checked against the release checksums) and starts it. With rawroom installed, `rawroom mcp` does the same.
 
-Claude Code, as a plugin (MCP server plus the pixclia skill):
+Claude Code, as a plugin (MCP server plus the rawroom skill):
 
 ```text
-/plugin install pixclia --marketplace lostsh/pixclia
+/plugin install rawroom --marketplace lostsh/rawroom
 ```
 
 or the MCP server alone:
 
 ```sh
-claude mcp add pixclia -- npx -y pixclia mcp
+claude mcp add rawroom -- npx -y rawroom mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`), a project `.mcp.json`, or any other MCP client:
@@ -27,14 +27,14 @@ Claude Desktop (`claude_desktop_config.json`), a project `.mcp.json`, or any oth
 ```json
 {
   "mcpServers": {
-    "pixclia": { "command": "npx", "args": ["-y", "pixclia", "mcp"] }
+    "rawroom": { "command": "npx", "args": ["-y", "rawroom", "mcp"] }
   }
 }
 ```
 
-With pixclia installed, use `"command": "pixclia", "args": ["mcp"]` instead (give the full path if it is not on the
+With rawroom installed, use `"command": "rawroom", "args": ["mcp"]` instead (give the full path if it is not on the
 `PATH` the client uses). The server is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
-`io.github.lostsh/pixclia`.
+`io.github.lostsh/rawroom`.
 
 ## Tools
 

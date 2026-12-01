@@ -1,10 +1,10 @@
 {
-  "name": "pixclia",
+  "name": "rawroom",
   "version": "0.0.0",
   "description": "Fast offline photo editor for AI agents: raw (CR2, CR3, ARW, RW2, DNG) and JPEG, LUTs, presets, JSON CLI and MCP server",
-  "mcpName": "io.github.lostsh/pixclia",
+  "mcpName": "io.github.lostsh/rawroom",
   "bin": {
-    "pixclia": "bin/pixclia.js"
+    "rawroom": "bin/rawroom.js"
   },
   "files": [
     "bin",
@@ -24,11 +24,11 @@
     "ai-agents",
     "cli"
   ],
-  "homepage": "https://github.com/lostsh/pixclia#readme",
-  "bugs": "https://github.com/lostsh/pixclia/issues",
+  "homepage": "https://github.com/lostsh/rawroom#readme",
+  "bugs": "https://github.com/lostsh/rawroom/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lostsh/pixclia.git",
+    "url": "git+https://github.com/lostsh/rawroom.git",
     "directory": "npm"
   },
   "license": "MIT"

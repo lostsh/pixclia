@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lostsh/pixclia/internal/jpegx"
-	"github.com/lostsh/pixclia/internal/raw"
+	"github.com/lostsh/rawroom/internal/jpegx"
+	"github.com/lostsh/rawroom/internal/raw"
 )
 
 // The decoders refuse images larger than their file can hold (see

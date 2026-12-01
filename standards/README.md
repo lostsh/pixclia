@@ -1,6 +1,6 @@
 # Example recipes (redistributable)
 
-Openly licensed colour recipes used to test pixclia, with their sources and
+Openly licensed colour recipes used to test rawroom, with their sources and
 licences. Each folder keeps the upstream licence file. Files were copied
 unmodified unless noted. Everything was downloaded on 2026-11-26.
 
@@ -8,7 +8,7 @@ unmodified unless noted. Everything was downloaded on 2026-11-26.
 |---|---|---|---|
 | `haldclut/rawtherapee/` | 7 film simulation HaldCLUTs (level 12, 8-bit PNG) and the collection's README | RawTherapee Film Simulation Collection 2015-09-20, <http://rawtherapee.com/shared/HaldCLUT.zip> (MD5 `4742e362a70c1a1c0fb9042a17d285e1`, as published in the SlackBuilds `rawtherapee-haldclut.info`), by Pat David, Pavlov Dmitry and Michael Ezra | CC BY-SA 4.0 (stated in its README.txt; `LICENSE-CC-BY-SA-4.0.txt`) |
 | `haldclut/patdavid-cyangraphics/` | `fuji_provia_100f.png` (level 8, 16-bit PNG) | <https://github.com/cyangraphics/clut> (colorslide/), presets by Pat David | CC BY-SA 4.0 (stated in the repository README) |
-| `cube/rawtherapee-33/` | the 7 HaldCLUTs above converted to 33×33×33 `.cube` files | **modified**: made with `pixclia hald2cube <hald>.png <name>.cube --size 33` (tetrahedral resampling of the 144³ table) | CC BY-SA 4.0 (derivative of the collection above) |
+| `cube/rawtherapee-33/` | the 7 HaldCLUTs above converted to 33×33×33 `.cube` files | **modified**: made with `rawroom hald2cube <hald>.png <name>.cube --size 33` (tetrahedral resampling of the 144³ table) | CC BY-SA 4.0 (derivative of the collection above) |
 | `cube/colour-science/` | test cubes, including the three sample files of the Adobe Cube LUT Specification Annex A (`ACES_Proxy_10_to_ACES`, `Demo`, `Three_Dimensional_Table`) | <https://github.com/colour-science/colour/tree/develop/colour/io/luts/tests/resources/iridas_cube> | BSD-3-Clause (`LICENSE`) |
 | `cube/opencolorio/` | test cubes, including DOMAIN_MIN/MAX and the Resolve 1D-shaper + 3D form | <https://github.com/AcademySoftwareFoundation/OpenColorIO/tree/main/tests/data/files> | BSD-3-Clause (`LICENSE`) |
 | `lut/opencolorio/` | 17 test LUTs in the other interchange formats: `.3dl` (Flame `discreet-3d-lut`, Lustre 33³), `.spi1d`, `.spi3d`, `.spimtx`, `.csp`, ASC CDL (`.cc`, `.ccc`, `.cdl`) and CLF process lists (LUT1D, LUT3D at 10i→12i, Matrix 3×4, Range, every Log, Exponent and ASC_CDL style, a mixed chain). Downloaded 2026-11-27 | <https://github.com/AcademySoftwareFoundation/OpenColorIO/tree/main/tests/data/files> (and `clf/`) | BSD-3-Clause (`LICENSE`) |
@@ -41,9 +41,9 @@ These files were used only locally, in a scratch directory:
 ## Using them
 
 ```sh
-pixclia in.jpg out.jpg --set "hald=standards/haldclut/rawtherapee/Fuji Provia 100F.png"
-pixclia in.jpg out.jpg --set lut=standards/cube/rawtherapee-33/kodak_kodachrome_64.cube,lutAmount=70
-pixclia xmp2json "standards/xmp/peva3/Fujifilm Classic Chrome.xmp" > cc.json && pixclia in.jpg out.jpg --params cc.json
+rawroom in.jpg out.jpg --set "hald=standards/haldclut/rawtherapee/Fuji Provia 100F.png"
+rawroom in.jpg out.jpg --set lut=standards/cube/rawtherapee-33/kodak_kodachrome_64.cube,lutAmount=70
+rawroom xmp2json "standards/xmp/peva3/Fujifilm Classic Chrome.xmp" > cc.json && rawroom in.jpg out.jpg --params cc.json
 ```
 
 `lut=` takes every format by extension (`.cube`, `.3dl`, `.spi1d`, `.spi3d`,
@@ -51,8 +51,8 @@ pixclia xmp2json "standards/xmp/peva3/Fujifilm Classic Chrome.xmp" > cc.json && 
 `#id`, IRIDAS `.look`, and `.png` HaldCLUTs):
 
 ```sh
-pixclia in.jpg out.jpg --set lut=standards/lut/opencolorio/discreet-3d-lut.3dl
-pixclia in.jpg out.jpg --set "lut=standards/lut/opencolorio/cdl_test1.ccc#cc0003"
+rawroom in.jpg out.jpg --set lut=standards/lut/opencolorio/discreet-3d-lut.3dl
+rawroom in.jpg out.jpg --set "lut=standards/lut/opencolorio/cdl_test1.ccc#cc0003"
 ```
 
 Every reader is checked black-box against OpenColorIO 2.6 on these files
@@ -63,6 +63,6 @@ ICC conversion was checked against littlecms 2 with `verify/icc/check.py`
 (`verify/icc/results.tsv`): at most 1 level in 8 bits, all from rounding.
 
 The HaldCLUTs expect an sRGB image with neutral rendering (RawTherapee's
-advice is to apply them before other creative edits). pixclia applies them
+advice is to apply them before other creative edits). rawroom applies them
 after its tone and colour sliders, so set the sliders to neutral when you
 want the recipe on its own.
