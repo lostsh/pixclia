@@ -18,7 +18,7 @@ import (
 // RawFormat 1-4: 12-bit "panasonic" block compression (panasonic_v4.go).
 // RawFormat 5:   plain bit packing in 16-byte words (panasonic_v4.go).
 // RawFormat 7:   plain bit packing, row aligned (panasonic_v4.go).
-// RawFormat 8:   Huffman-coded stripes (panasonic_c8.go, CDDL, from LibRaw).
+// RawFormat 8:   Huffman-coded stripes (panasonic_c8.go).
 // RawFormat 6 (DC-S1/S1R "pixel shift off") is not implemented.
 
 // PanasonicRaw IFD0 tags.

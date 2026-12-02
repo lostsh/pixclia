@@ -96,7 +96,7 @@ func TestPanaUnpackLSB(t *testing.T) {
 		var lo, hi uint64
 		pos := uint(0)
 		for i := range vals {
-			vals[i] = uint16((i*2654435761 + 7) & (1<<bits - 1))
+			vals[i] = uint16((uint64(i)*2654435761 + 7) & (1<<bits - 1))
 			for b := uint(0); b < bits; b++ {
 				bit := uint64(vals[i]) >> b & 1
 				if pos < 64 {
